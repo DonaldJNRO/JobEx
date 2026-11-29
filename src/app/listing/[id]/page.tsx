@@ -29,6 +29,7 @@ import {
 import { isShopWindow } from "@/lib/shop-window";
 import ListingClient from "./ListingClient";
 import { toListingSnapshot } from "@/lib/listing-snapshot";
+import { listingJsonLd, jsonLdText } from "@/lib/listing-jsonld";
 
 export const revalidate = 3600;
 
@@ -113,6 +114,11 @@ export default async function ListingPage(
 ) {
   const { id } = await params;
   let snapshot = null;
+  // WHAT A SEARCH ENGINE IS TOLD, built from the same resolve that feeds the
+  // first paint, so the markup and the visible page cannot disagree about a
+  // price. Null whenever anything is missing; see listing-jsonld.ts for what
+  // is deliberately never claimed.
+  let ld: string | null = null;
   // A LISTING THAT DOES NOT EXIST IS NOT THE SAME AS A LOOKUP THAT THREW.
   //
   // Missing means notFound(): /listing/anything answered HTTP 200 with a
@@ -128,11 +134,34 @@ export default async function ListingPage(
   try {
     const resolved = await resolveListing(id);
     if (!resolved) missing = true;
-    else snapshot = toListingSnapshot({ ...resolved.listing, slug: resolved.slug });
+    else {
+      snapshot = toListingSnapshot({ ...resolved.listing, slug: resolved.slug });
+      // Only a page a visitor is meant to land on gets marked up, the same
+      // gate generateMetadata uses for the share card.
+      if (isShopWindow(resolved.slug || id)) {
+        ld = jsonLdText(listingJsonLd(
+          resolved.listing,
+          `${SITE}/listing/${resolved.slug || id}`,
+          SITE,
+        ));
+      }
+    }
   } catch {
     // A first paint is never worth a 500. The client will fetch it.
     snapshot = null;
   }
   if (missing) notFound();
-  return <ListingClient snapshot={snapshot} />;
+  return (
+    <>
+      {ld ? (
+        <script
+          type="application/ld+json"
+          // The string is already escaped by jsonLdText, which neutralises the
+          // angle brackets an operator's own description could carry.
+          dangerouslySetInnerHTML={{ __html: ld }}
+        />
+      ) : null}
+      <ListingClient snapshot={snapshot} />
+    </>
+  );
 }
