@@ -33,6 +33,13 @@ export interface ListingSnapshot {
   services?: unknown;
   packages?: unknown;
   customPrice?: unknown;
+  /**
+   * A STAY'S PRICE. Without it the first paint of every hotel and apartment
+   * read "Price on request", because customPrice is the only other price and
+   * sixteen live stays do not carry one. It is a plain object of numbers and
+   * a currency code, so it crosses to the client as it stands.
+   */
+  roomTypesData?: unknown;
   location?: unknown;
   city?: string;
   areaSlug?: string;
@@ -45,8 +52,8 @@ export interface ListingSnapshot {
 const FIELDS = [
   "id", "role", "businessName", "title", "description", "currency", "slug",
   "imageUrls", "images", "coverImage", "logoUrl", "services", "packages",
-  "customPrice", "location", "city", "areaSlug", "policy", "menuPdfUrl",
-  "isVerifiedBusiness",
+  "customPrice", "roomTypesData", "location", "city", "areaSlug", "policy",
+  "menuPdfUrl", "isVerifiedBusiness",
 ] as const;
 
 /** Is this value safe to hand to a client component? */

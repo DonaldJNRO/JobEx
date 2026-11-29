@@ -128,6 +128,24 @@ export interface Listing {
   country?: string;
   packages?: { name?: string; price?: number }[];
   services?: { name?: string; price?: number }[];
+  /**
+   * A STAY'S FROM-PRICE, summarised onto the ad from the roomTypes
+   * subcollection by summariseRooms in functions/roomSummary.js.
+   *
+   * IT IS AN OBJECT, NOT A LIST, and leaving it off this type is why sixteen
+   * live hotels and apartments showed "Price on request" on a page that was
+   * otherwise fully rendered. It exists only when at least one room is priced,
+   * and roomCount counts the priced rooms sharing the cheapest room's
+   * currency, so minPrice and currency are already one currency. Read it
+   * through priceParts in listing-price.ts rather than reaching in.
+   */
+  roomTypesData?: {
+    minPrice?: number;
+    maxPrice?: number;
+    currency?: string;
+    roomCount?: number;
+    maxGuests?: number;
+  } | null;
 }
 
 // Founder-only dev listings should never surface on the public

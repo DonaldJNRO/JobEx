@@ -27,6 +27,100 @@ export interface PriceableListing {
   pricingUnit?: string;
   currency?: string;
   country?: string;
+  /**
+   * A STAY'S PRICE, and the reason sixteen hotels said "Price on request".
+   *
+   * This is a SUMMARY OBJECT, not a list, written by summariseRooms in
+   * functions/roomSummary.js from the roomTypes subcollection. It exists only
+   * when at least one room is priced, and `roomCount` is the number of priced
+   * rooms sharing the cheapest room's currency, so minPrice and currency are
+   * already one currency and safe to print.
+   *
+   * Measured 29 Nov 2026: sixteen live listings carry real room rates from
+   * ₦60,000 to ₦180,000 and showed no price at all on this website, because
+   * the only price read here was customPrice. Casa Gracia at ₦180,000 a
+   * night, Jaemul homes with ten rooms, the whole apartment catalogue.
+   */
+  roomTypesData?: {
+    minPrice?: number;
+    maxPrice?: number;
+    currency?: string;
+    roomCount?: number;
+  } | null;
+  services?: { price?: unknown; tiers?: { price?: unknown }[] }[];
+  packages?: { price?: unknown; tiers?: { price?: unknown }[] }[];
+}
+
+/** A positive finite number, or null. Never NaN, never a string. */
+function pos(v: unknown): number | null {
+  const n = typeof v === "number" ? v : Number(v);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/**
+ * Every price on the services and packages, rows and tiers alike.
+ *
+ * Split out of hasRange so the amount and the "from" flag are read from the
+ * same traversal. They were two separate reads of the same data, which is the
+ * arrangement where one learns about tiers and the other does not.
+ */
+function rowPrices(l: PriceableListing): number[] {
+  const out: number[] = [];
+  for (const r of [...(l.services ?? []), ...(l.packages ?? [])]) {
+    const own = pos(r?.price);
+    if (own !== null) out.push(own);
+    // PRICED ON THE TIER, NOT THE ROW. 25 of the 26 listings that have
+    // services leave the row price undefined and put the figure on a tier,
+    // which is what anything Scout captured does.
+    for (const t of r?.tiers ?? []) {
+      const tn = pos(t?.price);
+      if (tn !== null) out.push(tn);
+    }
+  }
+  return out;
+}
+
+/**
+ * The cheapest thing this listing actually sells, and in which money.
+ *
+ * ORDER MATTERS AND IS NOT ARBITRARY. It is serviceFor's order in
+ * functions/bookingDecision.js: the operator's own headline first, then the
+ * rooms, then the cheapest item. The headline wins because an operator who
+ * typed one meant it to be the number on the card.
+ *
+ * A ROOM CARRIES ITS OWN CURRENCY, which is why this returns one rather than
+ * leaving the caller to read `listing.currency`. Four live listings are not
+ * in naira, in Mauritania, Mali and London, and a room summary states the
+ * currency its own figures are in.
+ */
+function sourcePrice(
+  l: PriceableListing,
+): { amount: number; currency?: string; unit?: string; range: boolean } | null {
+  // DISTINCT prices, not how many rows there are. Two services at the same
+  // price is one price, and saying "from" about it invents a range the
+  // operator does not offer.
+  const own = pos(l.customPrice?.price);
+  if (own !== null) return { amount: own, range: hasRange(l) };
+
+  const rt = l.roomTypesData;
+  if (rt && typeof rt === "object") {
+    const min = pos(rt.minPrice);
+    if (min !== null) {
+      const max = pos(rt.maxPrice);
+      return {
+        amount: min,
+        currency: rt.currency,
+        unit: "per night",
+        range: (max !== null && max > min) || (pos(rt.roomCount) ?? 1) > 1,
+      };
+    }
+  }
+
+  const rows = rowPrices(l);
+  if (rows.length) {
+    return { amount: Math.min(...rows), range: new Set(rows).size > 1 };
+  }
+  return null;
 }
 
 /** What the visitor's own money is, when we can be sure of it. */
@@ -91,40 +185,32 @@ export function nativeCurrencyOf(listing: PriceableListing): string {
  * glancing at the card as what a set of nails costs, when her acrylics start
  * at 17,000. Airbnb never prints a bare number for the same reason.
  */
+/**
+ * Whether this listing sells more than one thing, so the price says "from".
+ *
+ * Now reads the SAME traversal the amount does, via rowPrices. A gate fee of
+ * ₦300 read as the price of the whole place when the row price alone was
+ * read, which the app fixed in GridCard.js:407 and the note there says it
+ * reached three separate surfaces.
+ */
 function hasRange(l: PriceableListing): boolean {
-  const rows = [
-    ...((l as { services?: { price?: unknown; tiers?: { price?: unknown }[] }[] }).services ?? []),
-    ...((l as { packages?: { price?: unknown; tiers?: { price?: unknown }[] }[] }).packages ?? []),
-  ];
-  const prices = new Set<number>();
-  for (const r of rows) {
-    const n = typeof r?.price === "number" ? r.price : Number(r?.price);
-    if (Number.isFinite(n) && n > 0) prices.add(n);
-    // PRICED ON THE TIER, NOT THE ROW. 25 of the 26 listings that have
-    // services leave the row price undefined and put the figure on a tier —
-    // anything Scout captured does. Reading the row alone saw one price or
-    // none, so "from" never appeared on a listing that genuinely had a range,
-    // and a gate fee of ₦300 read as the price of the whole place. The app
-    // fixed exactly this in GridCard.js:407 and the note there says it
-    // reached three separate surfaces.
-    for (const t of (r as { tiers?: { price?: unknown }[] })?.tiers ?? []) {
-      const tn = typeof t?.price === "number" ? t.price : Number(t?.price);
-      if (Number.isFinite(tn) && tn > 0) prices.add(tn);
-    }
-  }
-  return prices.size > 1;
+  return new Set(rowPrices(l)).size > 1;
 }
 
 export function priceParts(
   listing: PriceableListing,
   money?: MoneyContext,
 ): { amount: string | null; unit: string; from: boolean } {
-  const price = listing.customPrice?.price;
   // NOT A PRICE, and it must not be typeset as one. One real listing carries
   // {price: 0}, which would otherwise render "£0" and read as free.
-  if (!price) return { amount: null, unit: "", from: false };
+  const source = sourcePrice(listing);
+  if (!source) return { amount: null, unit: "", from: false };
+  const price = source.amount;
 
-  const native = nativeCurrencyOf(listing);
+  // The room summary's own currency wins over the listing's when the price
+  // came from a room, because that is the currency those figures are in.
+  const native = (source.currency || "").trim().toUpperCase()
+    || nativeCurrencyOf(listing);
   const target = money?.to || "";
   let amount = `${symbolForCurrency(native)}${price.toLocaleString("en-US")}`;
 
@@ -158,13 +244,18 @@ export function priceParts(
     }
   }
 
+  // A room is a night, and it says so without needing pricingUnit, which a
+  // Scout published stay does not carry.
+  const from = source.range;
+  if (source.unit) return { amount, unit: source.unit, from };
+
   const raw = `${listing.pricingUnit || ""} ${listing.customPrice?.model || ""}`.toLowerCase();
-  if (raw.includes("night")) return { amount, unit: "per night", from: hasRange(listing) };
-  if (raw.includes("person") || raw.includes("guest")) return { amount, unit: "per person", from: hasRange(listing) };
-  if (raw.includes("ticket")) return { amount, unit: "per ticket", from: hasRange(listing) };
-  if (raw.includes("hour")) return { amount, unit: "per hour", from: hasRange(listing) };
-  if (raw.includes("day")) return { amount, unit: "per day", from: hasRange(listing) };
-  return { amount, unit: "", from: hasRange(listing) };
+  if (raw.includes("night")) return { amount, unit: "per night", from };
+  if (raw.includes("person") || raw.includes("guest")) return { amount, unit: "per person", from };
+  if (raw.includes("ticket")) return { amount, unit: "per ticket", from };
+  if (raw.includes("hour")) return { amount, unit: "per hour", from };
+  if (raw.includes("day")) return { amount, unit: "per day", from };
+  return { amount, unit: "", from };
 }
 
 /** The one-line version, for callers that want a string. */
