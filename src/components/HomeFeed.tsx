@@ -50,6 +50,7 @@ import { getPublicCatalogue, listingPlace, categoryOf, categoryLabelOf, getListi
 import { getKnownCities, inCity, areaIndexFrom, type KnownCity } from "@/lib/listings";
 import CityPicker from "@/components/CityPicker";
 import { matchesSearch } from "@/lib/listing-search";
+import { chromeHidden } from "@/lib/scroll-chrome";
 import { DEFAULT_CITY_ID } from "@/lib/listing-place";
 
 // Built from the one table, not typed out again. A pill whose id no filter
@@ -104,6 +105,43 @@ export default function HomeFeed({
   // both ends are wrapped and the feed simply starts everywhere.
   const [tab, setTab] = useState<string>("all");
   const [term, setTerm] = useState("");
+
+  // THE FILTER BAR GETS OUT OF THE WAY WHILE YOU READ.
+  //
+  // Measured at 390x844: the fixed nav takes 64px, this bar 116px and the
+  // bottom tabs about 64px, so 244 pixels of a phone screen are spoken for
+  // and 180 of them stay spoken for all the way down the feed. The rule is
+  // in lib/scroll-chrome.ts with the reasoning and the hysteresis; it comes
+  // straight back on the first upward scroll, which is the same gesture as
+  // reaching for it.
+  const [barHidden, setBarHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      // One read per frame. A scroll handler that touches scrollY on every
+      // event reads layout dozens of times a second on the one page that
+      // must not scroll badly.
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        setBarHidden((hidden) => {
+          const next = chromeHidden({ y, lastY, hidden });
+          // lastY only moves when the move was big enough to count, or a
+          // slow drag never accumulates past the threshold and the bar
+          // never responds at all.
+          if (Math.abs(y - lastY) >= 12) lastY = y;
+          return next;
+        });
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   // ?category= comes from /explore, which redirects here and keeps its filter
   // so an old bookmark lands on the feed already narrowed rather than on a
@@ -242,7 +280,26 @@ export default function HomeFeed({
 
           Sticky, because the city and the search are how you steer a feed and
           steering it should not mean scrolling back up to find the controls. */}
-      <div data-sticky-filters className="sticky top-16 z-20 border-b border-line bg-surface/95 backdrop-blur">
+      {/* TRANSLATED, NOT UNMOUNTED. The bar is sticky, so moving it up by its
+          own height lands it entirely inside the 64px the fixed nav already
+          covers: the nav is opaque and sits above it, so the bar is simply
+          gone, and nothing below it moves because a stuck element is out of
+          the flow. Unmounting it would reflow the feed on every scroll.
+
+          motion-reduce drops the slide for anybody who has asked for less
+          movement; the bar still hides, it just does not travel.
+
+          PHONE WIDTHS ONLY. md:translate-y-0 pins it open from the tablet
+          breakpoint up, because the space this buys back is a phone problem:
+          at 1440 the feed has four columns and the bar costs a fraction of
+          the screen it costs at 390. Nothing changes on a laptop. */}
+      <div
+        data-sticky-filters
+        data-hidden={barHidden ? "true" : undefined}
+        className={`sticky top-16 z-20 border-b border-line bg-surface/95 backdrop-blur transition-transform duration-200 motion-reduce:transition-none ${
+          barHidden ? "-translate-y-full md:translate-y-0" : "translate-y-0"
+        }`}
+      >
         <div className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
           {/* ALWAYS IN THE ROW, EVEN BEFORE THE CITIES ARRIVE.
               This was gated on `cities.length > 0`, and the cities come from a
