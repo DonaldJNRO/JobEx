@@ -21,7 +21,7 @@ import { useEffect, useState } from "react";
 import { COUNT_BADGE } from "@/lib/ui-recipes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, MessageSquare, ShoppingBag, User } from "lucide-react";
+import { CalendarCheck, Home, MessageSquare, ShoppingBag, User } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { watchMyTrips } from "@/lib/trips";
 import { showsShell, showsBottomBar, showsFooter } from "@/lib/app-shell";
@@ -35,7 +35,18 @@ import { showsShell, showsBottomBar, showsFooter } from "@/lib/app-shell";
 // door into a room you are already standing in. TikTok has one because its
 // home is a video you cannot search; ours is a list of places with a box
 // over it.
-const TABS = [
+/** One entry in the bottom bar or the rail. Named, so the rail can merge
+ *  its own extra into the list without the union losing `badge`. */
+interface Tab {
+  href: string;
+  label: string;
+  icon: typeof Home;
+  exact?: boolean;
+  needsAuth?: boolean;
+  badge?: boolean;
+}
+
+const TABS: Tab[] = [
   { href: "/", label: "Home", icon: Home, exact: true },
   { href: "/trips", label: "Chat", icon: MessageSquare, needsAuth: true, badge: true },
   // CART, WHICH IS WHAT THE APP CALLS IT.
@@ -50,6 +61,41 @@ const TABS = [
   // this does too.
   { href: "/cart", label: "Cart", icon: ShoppingBag, needsAuth: true },
   { href: "/account", label: "Account", icon: User, needsAuth: true },
+];
+
+/**
+ * The rail's own extra.
+ *
+ * Bookings existed in the header and in the phone's drawer and NOWHERE in
+ * the rail, so the one place a desktop visitor looks for navigation was the
+ * one place that could not take them to what they had booked. It is not in
+ * TABS because the phone's bottom bar is five thumbs wide already and the
+ * app's own bar does not carry it either; the rail has 628 spare pixels.
+ */
+const RAIL_ONLY: Tab[] = [
+  { href: "/bookings", label: "Bookings", icon: CalendarCheck, needsAuth: true, exact: false },
+];
+
+/**
+ * The quiet half of the rail.
+ *
+ * THESE PAGES ARE UNREACHABLE FROM THE FEED ON A DESKTOP. showsFooter is
+ * isMarketingRoute, so the footer that carries them is deliberately absent
+ * from every app surface, and the header offers one of them. On a phone that
+ * is fine, the drawer is a tap away. On a desktop the rail is the whole of
+ * the navigation and it was four links and 628 pixels of nothing, 75% of its
+ * height.
+ *
+ * Not a sitemap, and not the footer moved. Five links a visitor actually
+ * asks for, at the bottom, in the quietest weight the scale has. The feed
+ * still does not end in one, which is what that rule was about.
+ */
+const RAIL_PAGES = [
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 export default function AppShell({
@@ -109,9 +155,9 @@ export default function AppShell({
           // with no rail and no sense that there is room for anything. The
           // rail is 224px, which leaves 544 on the narrowest tablet, more
           // than a phone has in total.
-          className="fixed left-0 top-16 bottom-0 z-30 hidden w-56 flex-col gap-1 border-r border-line bg-card px-3 py-5 md:flex"
+          className="fixed left-0 top-16 bottom-0 z-30 hidden w-56 flex-col gap-1 overflow-y-auto border-r border-line bg-card px-3 py-5 md:flex"
         >
-          {tabs.map((t) => {
+          {[...tabs, ...RAIL_ONLY].map((t) => {
             const active = t.exact ? pathname === t.href : pathname.startsWith(t.href);
             const Icon = t.icon;
             const href = t.needsAuth && !user
@@ -138,6 +184,26 @@ export default function AppShell({
               </Link>
             );
           })}
+
+          {/* mt-auto, so it sits on the bottom edge however tall the rail
+              is, and the 628px of nothing becomes the gap between the two
+              groups rather than a stretch of panel after the last link. */}
+          <div className="mt-auto flex flex-col gap-0.5 border-t border-line pt-3">
+            {RAIL_PAGES.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={pathname === l.href ? "page" : undefined}
+                className={`rounded-lg px-3 py-1.5 text-caption transition-colors ${
+                  pathname === l.href
+                    ? "font-semibold text-ink"
+                    : "text-ink-faint hover:text-ink"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
         </nav>
       )}
 
