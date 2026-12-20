@@ -81,5 +81,48 @@ for (const f of ["src/components/RoomGallery.tsx", "src/components/BookingReques
   );
 }
 
+// ── 3. AN INPUT UNDER 16px ZOOMS THE PAGE, AND DOES NOT ZOOM BACK ────────
+//
+// Safari zooms when a focused field's text is smaller than 16px. The usual
+// escape is maximum-scale on the viewport, which this site does not set and
+// should not: it is an accessibility anti-pattern and it would stop somebody
+// pinching to read a menu photograph.
+//
+// Nearly shipped on the home search box, dropped to 14px to quieten the
+// filter bar. It looked better in a desktop browser and would have zoomed
+// the page on every iPhone that tapped it. Padding is the lever for a
+// shorter field; the type size is not.
+console.log("\nand no field a thumb can focus is under 16px");
+// NOT A REGEX OVER THE WHOLE TAG. The obvious one, <input[^>]*className=…,
+// matches nothing useful: almost every field carries an onChange arrow
+// function and the `=>` in it ends [^>]* before className is reached. The
+// first version of this guard passed on a file that had the bug in it.
+//
+// So: find the tag, take the text up to the next element, and read the
+// className out of that.
+const everyTsx = (d) => readdirSync(d).flatMap((n) => {
+  const p = join(d, n);
+  return statSync(p).isDirectory() ? everyTsx(p) : (/\.tsx$/.test(n) ? [p] : []);
+});
+const SMALL = /\btext-(caption|small)\b|\btext-\[(?:[0-9]|1[0-5])(?:\.\d+)?px\]/;
+const NO_TEXT = /type="(checkbox|radio|hidden|range|file|color|submit|button)"/;
+const zoomers = [];
+for (const f of everyTsx("src")) {
+  const src = code(f);
+  for (const m of src.matchAll(/<(input|textarea|select)[\s>]/g)) {
+    // Up to the next tag, so a sibling's classes cannot be read as this
+    // field's. A self-closing field ends well inside that.
+    const rest = src.slice(m.index + 1);
+    const end = rest.search(/<[a-zA-Z]/);
+    const tag = end === -1 ? rest : rest.slice(0, end);
+    if (NO_TEXT.test(tag)) continue;
+    const cls = (tag.match(/className=(?:"([^"]*)"|\{`([^`]*)`\})/) || []);
+    const names = cls[1] || cls[2] || "";
+    if (SMALL.test(names)) zoomers.push(`${f.replace("src/", "")}: <${m[1]}> ${(names.match(SMALL) || [])[0]}`);
+  }
+}
+ok(zoomers.length === 0,
+  zoomers.length ? `these zoom the page on focus:\n        ${zoomers.join("\n        ")}` : "every focusable field is at least 16px");
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);

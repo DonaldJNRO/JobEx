@@ -122,11 +122,29 @@ test("the skeleton's caption is built from the card's own type classes", () => {
   // The card's caption is three lines. The skeleton must draw three.
   assert.equal((skeleton.match(/<Bar /g) ?? []).length, 3);
 
-  // And in the same type sizes, in the same order.
-  for (const cls of ["text-body leading-snug", "text-small"]) {
-    assert.ok(skeleton.includes(cls), `the skeleton must stand in ${cls}`);
-    assert.ok(card.includes(cls), `the card no longer uses ${cls}; the skeleton needs updating`);
-  }
+  // AND IN THE SAME TYPE STEPS, IN THE SAME ORDER.
+  //
+  // This used to compare class strings like "text-body leading-snug" as
+  // substrings of both files, which breaks the moment either one reorders
+  // its classes rather than its design: the card's name became
+  // `text-body text-ink leading-snug` during the redesign and the pair was
+  // still perfectly in step. It did catch the real half of that change, the
+  // card going to three levels while the skeleton stayed at two, so the
+  // check is kept and made to compare the thing it is actually about.
+  const steps = (src, from) => {
+    const block = src.slice(src.indexOf(from));
+    const seen = [];
+    for (const m of block.matchAll(/\btext-(hero|display|title|heading|body|small|caption)\b/g)) {
+      if (!seen.includes(m[1])) seen.push(m[1]);
+    }
+    return seen;
+  };
+  // The card's caption and the skeleton's both start at the same wrapper.
+  assert.deepEqual(
+    steps(skeleton, 'className="pt-2.5"'),
+    steps(card, 'className="pt-2.5"'),
+    "the skeleton stands in different type sizes from the card, so the wall will jump when the data lands",
+  );
 });
 
 console.log(`\n${n} passed`);

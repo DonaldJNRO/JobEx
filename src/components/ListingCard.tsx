@@ -123,7 +123,33 @@ export default function ListingCard({
         )}
       </div>
 
-      <div className="pt-3">
+      {/* THE CARD WAS 44% TEXT, AND ALL OF IT ONE VOICE.
+          Measured at 390px: 204px tall, 115px of photograph and 89px of
+          words. The whole feed rendered in two sizes, 16px and 14px, and two
+          weights, 600 and 400, out of a seven step scale the site already
+          defines. The name and the price were identical, 16px semibold both,
+          so there was no first thing to look at and every card read as a
+          slab. That is what "blocky" was.
+
+          Three levels now, from the scale rather than from new numbers, and
+          they are made by LOWERING things rather than raising the name. The
+          first attempt put the name up at heading, 18px, and the card came
+          out heavier than it started: in a 175px column an 18px name
+          truncates sooner and shouts louder, which is more brick and not
+          less. The name is the anchor and it was already the right size.
+          What was wrong is that everything else matched it.
+
+          So: the name stays at body, the place drops to caption in the faint
+          ink, and the price drops to small. Three sizes, the name plainly
+          first, and the text block gives about 20px a card back to the
+          photograph.
+
+          NOT IN FRAUNCES, and that is deliberate. The display face would be
+          the obvious way to give a card a voice, and globals.css rules it
+          out at this size for a good reason: "a serif at 18px and under
+          stops being a voice and starts being noise". A card name is 18px at
+          the very most in a 180px column, so it stays sans. */}
+      <div className="pt-2.5">
         {/* THE NAME GETS THE WHOLE WIDTH. The rating used to sit on this line,
             so a card with one truncated and a card without did not, and the
             most important line on the card was cut short for a reason that had
@@ -132,7 +158,7 @@ export default function ListingCard({
             of thing as the place: a fact about the listing, not its title. */}
         <h3 className="font-semibold text-body text-ink leading-snug truncate">{name}</h3>
 
-        <div className="mt-1 flex items-baseline justify-between gap-3 text-small text-ink-muted">
+        <div className="mt-0.5 flex items-baseline justify-between gap-3 text-caption text-ink-faint">
           <span className="truncate">{[location, category].filter(Boolean).join(" · ")}</span>
           {listing.rating ? (
             <span className="shrink-0 inline-flex items-center gap-1">
@@ -166,7 +192,7 @@ export default function ListingCard({
             gate. The amount keeps the weight; the unit sits beside it in the
             muted colour, so the eye reads the number first and still learns
             what it buys. */}
-        <p className="mt-1.5 text-body leading-snug">
+        <p className="mt-1 text-small leading-snug">
           {amount ? (
             <>
               {/* "from" BEFORE the number, because that is where a reader

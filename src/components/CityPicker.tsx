@@ -101,7 +101,14 @@ export default function CityPicker({
         // somebody. For the moment before they land there is no sheet worth
         // opening, so the trigger holds its place and does not respond.
         disabled={live.length === 0}
-        className="inline-flex items-center gap-1.5 rounded-full px-1 text-heading font-bold tracking-tight text-ink disabled:cursor-default"
+        /* THE LOUDEST THING ON THE HOME SCREEN WAS THE WORD "LAGOS".
+           Measured at 390px: this was text-heading at weight 700, 18px bold,
+           against listing names at 16px semibold. The control that filters
+           the feed was set heavier than any of the places in it, which is
+           the chrome shouting over the product and a good part of why the
+           page read as a brick. A step down to body puts it level with a
+           name instead of above one; it is still the anchor of the bar. */
+        className="inline-flex items-center gap-1.5 rounded-full px-1 text-body font-semibold tracking-tight text-ink disabled:cursor-default"
       >
         {current ? current.name : "Everywhere"}
         <ChevronDown className="h-4 w-4 text-ink-muted" />

@@ -244,7 +244,7 @@ export default function RoomGallery({
                 // impossible pair on screen that the guest did not create.
                 if (checkOut && e.target.value && checkOut <= e.target.value) setCheckOut(dayAfter(e.target.value));
               }}
-              className="w-full min-w-0 appearance-none rounded-xl border border-line-strong bg-card px-3 py-2.5 text-small text-ink [&::-webkit-date-and-time-value]:text-left"
+              className="w-full min-w-0 appearance-none rounded-xl border border-line-strong bg-card px-3 py-2 text-body text-ink [&::-webkit-date-and-time-value]:text-left"
             />
             {/* iOS RENDERS AN EMPTY date INPUT AS NOTHING. No placeholder,
                 no dd/mm/yyyy, just a box, so the two most important
@@ -260,7 +260,7 @@ export default function RoomGallery({
               value={checkOut}
               min={checkIn ? dayAfter(checkIn) : todayISO()}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full min-w-0 appearance-none rounded-xl border border-line-strong bg-card px-3 py-2.5 text-small text-ink [&::-webkit-date-and-time-value]:text-left"
+              className="w-full min-w-0 appearance-none rounded-xl border border-line-strong bg-card px-3 py-2 text-body text-ink [&::-webkit-date-and-time-value]:text-left"
             />
             {!checkOut && <span className="pointer-events-none -mt-9 block px-3 py-2.5 text-small text-ink-faint sm:hidden">Add a date</span>}
           </label>

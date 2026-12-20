@@ -227,7 +227,10 @@ function TripsInner() {
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Search"
               aria-label="Search your conversations"
-              className="w-full rounded-lg border border-line bg-surface py-1.5 pl-8 pr-2 text-small text-ink placeholder:text-ink-faint"
+              /* text-body, not text-small: Safari zooms the page when a
+                 focused field is under 16px and does not zoom back.
+                 ios-viewport.test.mjs guards it. */
+              className="w-full rounded-lg border border-line bg-surface py-1.5 pl-8 pr-2 text-body text-ink placeholder:text-ink-faint"
             />
           </div>
           <button

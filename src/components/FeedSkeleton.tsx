@@ -53,14 +53,14 @@ export default function FeedSkeleton() {
             <div key={i} className="animate-pulse">
               <div className="rounded-2xl bg-surface-sunken" style={{ aspectRatio: `1 / ${ratio}` }} />
               {/* ListingCard's caption, line for line. */}
-              <div className="pt-3">
+              <div className="pt-2.5">
                 <div className="font-semibold text-body leading-snug">
                   <Bar width="w-3/4" />
                 </div>
-                <div className="mt-1 text-small">
+                <div className="mt-0.5 text-caption">
                   <Bar width="w-1/2" />
                 </div>
-                <div className="mt-1.5 text-body leading-snug">
+                <div className="mt-1 text-small leading-snug">
                   <Bar width="w-1/3" />
                 </div>
               </div>

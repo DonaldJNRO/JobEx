@@ -319,7 +319,14 @@ export default function HomeFeed({
               onChange={(e) => setTerm(e.target.value)}
               placeholder="Search places, food, experiences"
               aria-label="Search places"
-              className="w-full rounded-xl border border-line bg-card py-2.5 pl-9 pr-9 text-body text-ink placeholder:text-ink-faint"
+              /* 16px, AND IT HAS TO STAY 16px. This was dropped to 14 to
+                 quieten the bar and that is a real iPhone bug: Safari zooms
+                 the page when a focused input is under 16px, and it does not
+                 zoom back. layout.tsx sets width=device-width and
+                 initialScale 1 with no maximum-scale, correctly, so nothing
+                 prevents it. The height comes down instead, which costs
+                 nothing. ios-viewport.test.mjs guards the size. */
+              className="w-full rounded-xl border border-line bg-card py-2 pl-9 pr-9 text-body text-ink placeholder:text-ink-faint"
             />
             {term && (
               <button

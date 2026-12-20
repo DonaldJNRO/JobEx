@@ -42,9 +42,13 @@ export default function MasonryFeed({ listings }: { listings: Listing[] }) {
     // out of the window; centring what is left inside another cap put the
     // feed in a narrow strip with empty space on both sides of a large
     // screen. An app fills its window.
-    <div className="flex gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
+    /* A LITTLE MORE AIR. 12px between tiles on a phone packed the wall into
+       one mass, which is the other half of why it read as a brick: the
+       photographs had no edge of their own. 16px is the gutter token, so the
+       space between two tiles matches the space to the side of them. */
+    <div className="flex gap-4 px-4 sm:gap-5 sm:px-6 lg:px-8">
       {split.map((column, i) => (
-        <div key={i} className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-4">
+        <div key={i} className="flex min-w-0 flex-1 flex-col gap-4 sm:gap-5">
           {column.map((listing, j) => (
             <ListingCard
               key={listing.id}
