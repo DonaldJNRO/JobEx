@@ -63,6 +63,17 @@ for (const f of ["businessName", "imageUrls", "customPrice", "location", "slug"]
   ok(CARD_FIELDS.includes(f), `the mask asks for ${f}`);
 }
 
+// THE ONE THAT WAS ALREADY MISSED ONCE. noPriceLabel decides between "See
+// the menu" and "Price on request" by looking at these three. They were not
+// in the mask when the label shipped, so the fields were absent from every
+// server-rendered listing, hasMenu answered false, and all 51 cafés said
+// "Price on request" exactly as before — a fix that passed its own unit test
+// and changed nothing on the screen.
+console.log("\nand what noPriceLabel reads, which the mask forgot once already");
+for (const f of ["menuPdfUrl", "menuPhotos", "menu"]) {
+  ok(CARD_FIELDS.includes(f), `the mask asks for ${f}`);
+}
+
 // ── 3. the two role lists cannot drift ──────────────────────────────────────
 //
 // A role in listings.ts and not here is a whole category missing from the

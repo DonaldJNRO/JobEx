@@ -70,6 +70,12 @@ export const CARD_FIELDS = [
   "businessName", "title", "slug",
   "imageUrls", "coverImage", "coverAspectRatio",
   "customPrice", "pricingUnit", "currency", "priceOnRequest",
+  // WHAT THE CARD SAYS WHERE THERE IS NO PRICE. Every live café has no
+  // price at all and 46 of the 51 have a menu, so noPriceLabel sends a
+  // visitor to the menu rather than telling them to ask. Leave these out of
+  // the mask and the field is simply absent, hasMenu answers false, and all
+  // 51 go back to "Price on request" with nothing to show for it.
+  "menuPdfUrl", "menuPhotos", "menu",
   "location", "city", "area",
   "likesCount", "likes", "fireCount",
   "subCategory", "subCategoryLabel",
@@ -151,6 +157,16 @@ function toCard(l: Listing): Listing {
   // One URL, not the whole gallery: the other 536 across the catalogue are
   // for the listing page, which fetches the document itself.
   if (img) card.imageUrls = [{ url: img }];
+  // THE CARD ASKS WHETHER THERE IS A MENU, never what is on it. A venue with
+  // named parts carries its whole structured menu here and a café can carry
+  // twenty photographs of its pages; the listing page reads the document
+  // itself, so sending either down with the feed is paying for something
+  // nothing on this screen renders. One element keeps hasMenu's answer and
+  // drops the rest.
+  const photos = (l as { menuPhotos?: unknown[] }).menuPhotos;
+  if (Array.isArray(photos) && photos.length) card.menuPhotos = [photos[0]];
+  const menu = (l as { menu?: unknown[] }).menu;
+  if (Array.isArray(menu) && menu.length) card.menu = [true];
   return card as unknown as Listing;
 }
 

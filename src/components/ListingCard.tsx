@@ -31,6 +31,7 @@ import { Listing, getListingImage, getListingPriceParts, getListingLocation, get
 import { useMoney } from "@/lib/useRates";
 import { heightRatioFor } from "@/lib/masonry";
 import { likeCountOf, formatCount } from "@/lib/listing-likes";
+import { noPriceLabel } from "@/lib/listing-price";
 
 export default function ListingCard({
   listing,
@@ -179,7 +180,15 @@ export default function ListingCard({
           ) : (
             // Not a price, so not set as one. It used to read "Contact host",
             // in price weight, in Airbnb's word rather than ours.
-            <span className="text-small text-ink-muted">Price on request</span>
+            //
+            // AND FOR A CAFÉ IT IS NOT "ASK", IT IS "LOOK". Every one of the
+            // 51 live Food & Drink listings has no price anywhere, because
+            // Sabię does not take payment for a plate of food and publish
+            // never writes one. 46 of them carry a menu, which the listing
+            // page already renders, so this slot was sending people off to
+            // ask for something one tap away. noPriceLabel keeps the old
+            // words for the five that genuinely have nothing.
+            <span className="text-small text-ink-muted">{noPriceLabel(listing)}</span>
           )}
         </p>
       </div>

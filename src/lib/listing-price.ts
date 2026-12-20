@@ -24,6 +24,11 @@ export type Rates = Record<string, number>;
 /** Only the fields a price needs. Listing satisfies this structurally. */
 export interface PriceableListing {
   customPrice?: { price?: number; model?: string } | null;
+  /** The three menu shapes, so the no-price line can say "See the menu"
+   *  rather than send a visitor off to ask. See noPriceLabel below. */
+  menuPdfUrl?: string | null;
+  menuPhotos?: unknown[] | null;
+  menu?: unknown[] | null;
   pricingUnit?: string;
   currency?: string;
   country?: string;
@@ -263,8 +268,10 @@ export function priceLine(listing: PriceableListing, money?: MoneyContext): stri
   const { amount, unit, from } = priceParts(listing, money);
   // "Contact host" was wrong twice over: host is Airbnb's word and Sabię's is
   // operator, and it sat in the price slot at price weight, so it read as a
-  // price. This says what it is.
-  if (!amount) return "Price on request";
+  // price. This says what it is — and for a place with a menu, what it says
+  // is look at the menu, because there is no price to request. noPriceLabel
+  // carries the reasoning.
+  if (!amount) return noPriceLabel(listing);
   // "FROM" HERE TOO, OR THE TWO SURFACES ARGUE. The grid card already says
   // "from £3" and the listing page said a bare "₦4,000" at triple the size,
   // directly above a list of services with their own prices. A visitor could
@@ -272,4 +279,57 @@ export function priceLine(listing: PriceableListing, money?: MoneyContext): stri
   // cheapest of everything.
   const head = from ? `from ${amount}` : amount;
   return unit ? `${head} ${unit}` : head;
+}
+
+/**
+ * Whether this place has a menu a visitor can actually look at.
+ *
+ * Three shapes, all of them real in the data on 20 December: a PDF the rep
+ * photographed and uploaded (33 of the 51 live cafés), photographs of the
+ * pages (20), and the structured sections publish builds for a venue with
+ * named parts (1).
+ */
+export function hasMenu(l: {
+  menuPdfUrl?: string | null;
+  menuPhotos?: unknown[] | null;
+  menu?: unknown[] | null;
+}): boolean {
+  if (String(l?.menuPdfUrl ?? "").trim()) return true;
+  if (Array.isArray(l?.menuPhotos) && l.menuPhotos.length > 0) return true;
+  if (Array.isArray(l?.menu) && l.menu.length > 0) return true;
+  return false;
+}
+
+/**
+ * What goes where the price goes, when there is no price.
+ *
+ * EVERY CAFÉ ON THE SITE SAID "PRICE ON REQUEST", and it was telling people
+ * to go and ask for something that is already on the listing.
+ *
+ * Checked against the live data: all 51 publicly visible Food & Drink
+ * listings carry no price at all. Not in customPrice, not in a service
+ * tier, not in a menu item. That is not a bug in the card and it is not
+ * going to be fixed by reading a different field, because the figure is
+ * genuinely not there: Sabię does not take payment for a plate of food, so
+ * publish never writes a headline price for one (scoutListingDraft.js says
+ * it plainly, "F&B is never payable on Sabię").
+ *
+ * But 46 of those 51 DO carry a menu, and the listing page already renders
+ * it. So the card was the only thing in the chain that did not know, and
+ * "Price on request" was both the least useful thing it could say and an
+ * instruction to do something unnecessary.
+ *
+ * The five with no menu keep the old words, because for them it is still
+ * true.
+ *
+ * Deliberately not keyed on the category. A thing with a menu is a thing
+ * whose prices you read off the menu, whatever collection it came out of,
+ * and an experience with neither a price nor a menu should still say so.
+ */
+export function noPriceLabel(l: {
+  menuPdfUrl?: string | null;
+  menuPhotos?: unknown[] | null;
+  menu?: unknown[] | null;
+}): string {
+  return hasMenu(l) ? "See the menu" : "Price on request";
 }
