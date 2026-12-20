@@ -17,7 +17,11 @@ const ok = (cond, label) => {
 const CSS = readFileSync("src/app/globals.css", "utf8");
 const SHELL = readFileSync("src/components/AppShell.tsx", "utf8");
 const NAV = readFileSync("src/components/Navbar.tsx", "utf8");
-const HOME = readFileSync("src/app/page.tsx", "utf8");
+// THE FEED MOVED, AND THE PAGE STAYED.
+// src/app/page.tsx is a server component now: it reads the catalogue and
+// hands it to the feed, so the home page arrives with places on it instead of
+// 2.8 seconds of skeleton. Everything this file is about lives in the feed.
+const HOME = readFileSync("src/components/HomeFeed.tsx", "utf8");
 
 console.log("\nthe chrome can be addressed");
 ok(/data-chrome="top"/.test(NAV), "the navbar is named");

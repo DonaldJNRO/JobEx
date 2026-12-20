@@ -28,19 +28,40 @@ const code = (f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").rep
 
 const LISTINGS = code("src/lib/listings.ts");
 const HOME = code("src/app/page.tsx");
+const FEED = code("src/components/HomeFeed.tsx");
+const SERVER = code("src/lib/catalogue-server.ts");
 
+// THE READ MOVED TO THE SERVER, and the rule moved with it. The home page no
+// longer fetches in the browser: it is a server component that reads the
+// catalogue once per revalidate window for everybody. A sampled read there
+// would hide a thin city exactly as the old one did, so the assertions
+// follow the read rather than the file it used to live in.
 console.log("\nthe page that filters reads everything");
-ok(/export async function getPublicCatalogue/.test(LISTINGS), "there is a catalogue read that does not sample");
-ok(/getPublicCatalogue\(\)/.test(HOME), "and the home page uses it");
+ok(/getCatalogueOnServer\(\)/.test(HOME), "the home page reads the catalogue on the server");
 ok(!/getFeaturedListings\(\d+\)/.test(HOME), "rather than a sampled featured read");
+ok(!/getFeaturedListings\(\d+\)/.test(FEED), "and neither does the feed it hands them to");
 
-console.log("\nand the catalogue read genuinely does not cap");
-const body = LISTINGS.slice(LISTINGS.indexOf("export async function getPublicCatalogue"));
+console.log("\nand the server read genuinely does not cap");
+const body = SERVER.slice(SERVER.indexOf("export async function getCatalogueOnServer"));
 const fn = body.slice(0, body.indexOf("\n}"));
-ok(/getAllListings\(\)/.test(fn), "it goes through getAllListings, which has no limit()");
-ok(!/limit\(/.test(fn), "and adds no limit of its own");
-ok(!/slice\(/.test(fn), "and no slice, which is the other half of the same bug");
+ok(!/\.slice\(/.test(fn), "no slice, which is half of the original bug");
+ok(!/limit/i.test(fn), "and no limit, which is the other half");
 ok(/isPublicListing/.test(fn), "while still hiding founder, test and hidden listings");
+// pageSize is the REST API's own cap and the one number that could silently
+// reintroduce this. 300 against a catalogue of 112 is room to grow; the day
+// it is not, this test is where it should be noticed.
+const PAGE_SIZE = Number((SERVER.match(/pageSize=(\d+)/) || [])[1]);
+ok(PAGE_SIZE >= 300, `the per-role page size leaves room (${PAGE_SIZE})`);
+
+console.log("\nand the browser's retry still reads everything too");
+ok(/export async function getPublicCatalogue/.test(LISTINGS), "there is a catalogue read that does not sample");
+ok(/getPublicCatalogue\(\)/.test(FEED), "and the retry after a failed read uses it");
+const cbody = LISTINGS.slice(LISTINGS.indexOf("export async function getPublicCatalogue"));
+const cfn = cbody.slice(0, cbody.indexOf("\n}"));
+ok(/getAllListings\(\)/.test(cfn), "it goes through getAllListings, which has no limit()");
+ok(!/limit\(/.test(cfn), "and adds no limit of its own");
+ok(!/slice\(/.test(cfn), "and no slice, which is the other half of the same bug");
+ok(/isPublicListing/.test(cfn), "while still hiding founder, test and hidden listings");
 
 console.log("\nand getFeaturedListings still samples, for the strip that wants one");
 ok(/export async function getFeaturedListings/.test(LISTINGS), "it still exists");

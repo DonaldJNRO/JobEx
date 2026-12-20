@@ -4,6 +4,7 @@ import { makeSlug, slugCandidates, slugForListing } from "./slug";
 import { listingPlace, type KnownCity } from "./listing-place";
 import { CATEGORY_ROLES, categoryOf, categoryLabelOf, type ListingRole } from "./categories";
 import { priceParts, priceLine, type MoneyContext as MoneyCtx } from "./listing-price";
+import { isPublicListing } from "./listing-public";
 
 export { listingPlace, citiesOf, inCity, parentCity, areaIndexFrom } from "./listing-place";
 export type { ListingPlace, CityOption, KnownCity, AreaIndex } from "./listing-place";
@@ -151,20 +152,10 @@ export interface Listing {
 // Founder-only dev listings should never surface on the public
 // marketing site. Add ad ids or owner uids here to filter them
 // out at query time.
-const FOUNDER_TEST_IDS = new Set(['founder_test_hospitality']);
-const FOUNDER_UIDS = new Set(['dYJAiyJCVQWzW13IWfGEpM1JQJE2']); // Donald
-
-export function isPublicListing(l: Listing): boolean {
-  if (FOUNDER_TEST_IDS.has(l.id)) return false;
-  // Hide anything Donald owns from the marketing site — his account
-  // is the founder dev account and everything he posts is test data.
-  // If we ever add real listings under his uid, promote them out of
-  // this filter with an explicit exception on the ad doc.
-  if (l.userId && FOUNDER_UIDS.has(l.userId)) return false;
-  // Guard against soft-deleted / hidden listings.
-  if (l.status === 'hidden' || l.status === 'deleted') return false;
-  return true;
-}
+// The rule itself lives in listing-public.ts, so the server render can ask
+// the same question without loading Firebase. Re-exported here because every
+// existing caller imports it from this file.
+export { isPublicListing };
 
 // The currency symbols and the native-currency rule moved to listing-price.ts
 // so a test can load them without Firebase. Re-exported here so every caller

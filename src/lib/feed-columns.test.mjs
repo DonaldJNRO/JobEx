@@ -97,9 +97,12 @@ test("the feed and the skeleton both take the count from the shared hook", () =>
   }
 });
 
-test("the home page no longer draws a waiting wall of its own", () => {
-  const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-  assert.match(page, /<FeedSkeleton \/>/, "the home page must use the shared skeleton");
+test("the home feed no longer draws a waiting wall of its own", () => {
+  // The feed moved out of app/page.tsx when the catalogue read moved to the
+  // server. The skeleton still exists and is still the shared one: it is what
+  // a retry after a failed read shows.
+  const page = readFileSync(new URL("./../components/HomeFeed.tsx", import.meta.url), "utf8");
+  assert.match(page, /<FeedSkeleton \/>/, "the home feed must use the shared skeleton");
   assert.doesNotMatch(
     page,
     /1\.21/,

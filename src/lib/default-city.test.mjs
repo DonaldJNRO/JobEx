@@ -22,7 +22,11 @@ const ok = (cond, label) => {
 const code = (f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
 
 const PLACE = code("src/lib/listing-place.ts");
-const HOME = code("src/app/page.tsx");
+// THE FEED MOVED, AND THE PAGE STAYED.
+// src/app/page.tsx is a server component now: it reads the catalogue and
+// hands it to the feed, so the home page arrives with places on it instead of
+// 2.8 seconds of skeleton. Everything this file is about lives in the feed.
+const HOME = code("src/components/HomeFeed.tsx");
 
 console.log("\nthe website opens where the app opens");
 ok(/DEFAULT_CITY_ID = "lagos"/.test(PLACE), "the default is written down, not typed into a component");

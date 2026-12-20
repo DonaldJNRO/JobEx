@@ -514,10 +514,15 @@ export default function WhyPage() {
                         i === 4 ? "border-action" : "border-line-strong"
                       }`}
                     >
-                      <span className="block text-[10px] leading-[1.3] text-ink-faint">
+                      {/* text-caption, not text-[10px]. Two arbitrary sizes
+                          sat here between the rungs; on-the-scale.test.mjs
+                          has been red on the first of them. The grid is five
+                          across at 390px and the labels are three letters, so
+                          12px fits: no-overflow.test.mjs is the check. */}
+                      <span className="block text-caption leading-[1.3] text-ink-faint">
                         {SHORT[i]}
                       </span>
-                      <span className="mt-0.5 block text-[11px] leading-[1.35]">
+                      <span className="mt-0.5 block text-caption leading-[1.35]">
                         <MarkText mark={cell.mark} sabie={i === 4} />
                       </span>
                     </li>
