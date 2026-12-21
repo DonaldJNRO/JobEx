@@ -102,21 +102,21 @@ export default function ProfileServices({ listing, currency, onPick, hideNames, 
     if (withItems.length === 0) return null;
     return (
       <section className="reveal">
-        <h2 className="text-heading font-bold text-ink mb-3">On the menu</h2>
+        <h2 className="t-head text-ink mb-3">On the menu</h2>
         <div className="space-y-5">
           {withItems.map((cat, i) => (
             <div key={`${cat.name ?? i}`}>
               {cat.name && (
-                <p className="text-caption font-semibold uppercase tracking-wide text-ink-muted mb-1.5">
+                <p className="text-caption font-medium uppercase tracking-wide text-ink-muted mb-1.5">
                   {cat.name}
                 </p>
               )}
-              <ul className={`divide-y divide-line overflow-hidden ${cardClass({ pad: "none" })}`}>
+              <ul className={`divide-y divide-line overflow-hidden ${cardClass({ pad:"none" })}`}>
                 {(cat.items ?? []).map((it, j) => (
                   <li key={`${it?.name ?? j}`} className="flex items-baseline justify-between gap-4 px-4 py-2.5">
-                    <span className="text-small text-ink">{it?.name}</span>
+                    <span className="text-body text-ink">{it?.name}</span>
                     {typeof it?.price === "number" && (
-                      <span className="text-small text-ink-muted whitespace-nowrap">
+                      <span className="text-body text-ink-muted whitespace-nowrap">
                         {money(it.price)}
                       </span>
                     )}
@@ -160,8 +160,8 @@ export default function ProfileServices({ listing, currency, onPick, hideNames, 
           onPick={(n, slot, day) => { setShowing(null); onPick(n, slot, day); }}
         />
       )}
-      <h2 className="text-heading font-bold text-ink mb-3">{heading}</h2>
-      <ul className={`divide-y divide-line overflow-hidden ${cardClass({ pad: "none" })}`}>
+      <h2 className="t-head text-ink mb-3">{heading}</h2>
+      <ul className={`divide-y divide-line overflow-hidden ${cardClass({ pad:"none" })}`}>
         {groups.map((g) => (
           <ServiceRow key={g.name} group={g} money={money} cta={cta} onPick={onPick} onOpen={setShowing} />
         ))}
@@ -214,18 +214,18 @@ function ServiceRow(
         className="group w-full flex items-start justify-between gap-4 px-4 py-3.5 text-left hover:bg-surface-sunken transition-colors"
       >
         {group.imageUrl ? (
-          <span data-offer-thumb className="relative block h-14 w-16 shrink-0 overflow-hidden rounded-xl bg-surface-sunken">
+          <span data-offer-thumb className="relative block h-14 w-16 shrink-0 overflow-hidden bg-surface-sunken">
             <Image src={group.imageUrl} alt="" fill sizes="64px" className="object-cover" />
           </span>
         ) : null}
         <span className="min-w-0">
-          <span className="block text-small text-ink">{group.name}</span>
+          <span className="block text-body text-ink">{group.name}</span>
           {group.description && (
             <span className="block text-caption text-ink-muted mt-0.5">{group.description}</span>
           )}
         </span>
         <span className="flex items-center gap-2 whitespace-nowrap">
-          <span className="text-small font-semibold text-ink">
+          <span className="text-body font-medium text-ink">
             {group.hasChoices ? "from " : ""}{money(group.fromPrice)}
           </span>
           {/* A ROW HAS TO LOOK LIKE THE WAY IN. Without this the list reads

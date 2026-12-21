@@ -172,7 +172,7 @@ function CardForm({ amountLabel, onPaid, onCancel }: Props) {
       <PaymentElement options={{ layout: "tabs" }} />
 
       {error && (
-        <p className="text-small text-alarm-ink bg-alarm-bg border border-alarm-line rounded-xl px-3 py-2">
+        <p className="text-body text-alarm-ink bg-alarm-bg border border-alarm-line px-3 py-2">
           {error}
         </p>
       )}
@@ -185,7 +185,7 @@ function CardForm({ amountLabel, onPaid, onCancel }: Props) {
         type="button"
         onClick={onCancel}
         disabled={busy}
-        className="w-full text-small text-ink-muted py-1 disabled:opacity-50"
+        className="w-full text-body text-ink-muted py-1 disabled:opacity-50"
       >
         Back
       </button>

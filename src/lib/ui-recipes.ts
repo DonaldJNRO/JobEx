@@ -25,9 +25,16 @@ export const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visi
 // meanings, no overlap. The old site used rounded-full for seven buttons and
 // rounded-xl for nine, so a pill and a button were the same object.
 export const RADIUS = {
-  control: "rounded-xl",
-  pill: "rounded-full",
-  card: "rounded-2xl",
+  /* ALL THREE ARE EMPTY NOW, and the map survives only so that every call
+     site keeps naming which KIND of object it is making. The system has one
+     radius and it is zero: 157 corners across eleven shapes were removed,
+     and Aman's property tiles, which are the same kind of thing as ours,
+     measure 0px. The comment above describes the problem this map was built
+     to fix, three radii for three objects, and that problem is solved by
+     having one. */
+  control: "",
+  pill: "",
+  card: "",
 } as const;
 
 // DISABLED IS NOT OPTIONAL. Thirteen of twenty-one buttons had no disabled
@@ -38,7 +45,7 @@ const DISABLED = "disabled:cursor-not-allowed disabled:bg-surface-sunken disable
 
 export const BUTTON = {
   base: cx(
-    "inline-flex items-center justify-center gap-2 font-semibold",
+    "inline-flex items-center justify-center gap-2 font-medium",
     RADIUS.control,
     "transition-colors select-none",
     FOCUS,
@@ -64,8 +71,15 @@ export const BUTTON = {
   // SIZES ARE TOUCH TARGETS, not tastes. The old site had eleven size
   // recipes between py-2.5 and h-13, several of them under 40px.
   size: {
-    sm: "h-9 px-3 text-small",   /* 36px: inside a row only, never a page action */
-    md: "h-11 px-4 text-small",  /* 44px */
+    /* text-small WAS 14px and no longer exists, so until this line these
+       three were asking for a size the stylesheet does not define and every
+       button on the site rendered at whatever it inherited. The sweep that
+       removed the rung only walked .tsx, and this is the one .ts file that
+       carries classes. 36px is chrome inside a row, so it takes the label
+       size; 44px and up are things a person presses on purpose, so they
+       take the body size. */
+    sm: "h-9 px-3 text-caption", /* 36px: inside a row only, never a page action */
+    md: "h-11 px-4 text-body",   /* 44px */
     lg: "h-13 min-h-[52px] px-5 text-body",
   },
 
@@ -73,7 +87,7 @@ export const BUTTON = {
 } as const;
 
 export const PILL = {
-  base: cx("inline-flex items-center gap-1.5 whitespace-nowrap font-semibold", RADIUS.pill),
+  base: cx("inline-flex items-center gap-1.5 whitespace-nowrap font-medium", RADIUS.pill),
   // A pill is a STATEMENT, not a control. None of these is the action fill:
   // a gold pill would compete with the one gold button on the page.
   tone: {
@@ -85,7 +99,7 @@ export const PILL = {
     // it is something that is true, so it never takes the action's gold.
     selected: "bg-primary text-white",
   },
-  size: { sm: "px-2.5 py-1 text-caption", md: "px-3.5 py-1.5 text-small" },
+  size: { sm: "px-2.5 py-1 text-caption", md: "px-3.5 py-1.5 text-caption" },
 } as const;
 
 /**
@@ -117,7 +131,7 @@ export function pillClass(opts: { tone?: keyof typeof PILL.tone; size?: keyof ty
 
 /** An unread count: never gold, because it is news and not an action. */
 export const COUNT_BADGE = cx(
-  "shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-caption font-bold text-white",
+  "shrink-0 bg-primary px-1.5 py-0.5 text-caption font-medium text-white",
 );
 
 export const CARD = {
@@ -153,7 +167,7 @@ export function cardClass(opts: { tone?: keyof typeof CARD.tone; pad?: keyof typ
 }
 
 export const FIELD = {
-  label: "block text-small font-semibold text-ink mb-1.5",
+  label: "block text-caption font-medium text-ink mb-1.5",
   input: cx(
     "w-full min-w-0 h-11 px-3 text-body text-ink",
     RADIUS.control,
@@ -169,7 +183,7 @@ export const FIELD = {
     FOCUS,
   ),
   hint: "mt-1.5 text-caption text-ink-muted",
-  error: "mt-1.5 text-caption font-semibold text-alarm-ink",
+  error: "mt-1.5 text-caption font-medium text-alarm-ink",
   invalid: "border-alarm-line",
 } as const;
 
@@ -213,7 +227,7 @@ export function fieldClass(opts: { icon?: boolean; trailing?: boolean; invalid?:
 export const ROW_ACTION = cx(
   "inline-flex items-center gap-1 shrink-0",
   RADIUS.control,
-  "border border-line-strong bg-card px-2.5 py-1.5 text-caption font-semibold text-ink",
+  "border border-line-strong bg-card px-2.5 py-1.5 text-caption font-medium text-ink",
   "transition-colors group-hover:bg-surface-sunken group-hover:border-ink-muted",
 );
 

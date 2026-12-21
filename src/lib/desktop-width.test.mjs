@@ -59,7 +59,15 @@ ck(unbounded.length === 0,
 const PANEL = readFileSync("src/components/ui/ScreenPanel.tsx", "utf8");
 ck(/md:max-w-/.test(PANEL), "the shared screen shell caps its width");
 ck(/md:max-h-\[90dvh\]/.test(PANEL), "and its height, in dvh, since a phone's vh lies");
-ck(/md:rounded-/.test(PANEL), "and reads as a panel rather than a torn-off page");
+// THIS ASSERTION USED TO READ `md:rounded-`, and it was right until the
+// design system was decided. The rule now is one radius and it is zero, so
+// a 24px curve on a modal is no longer available to say "this is a panel
+// and not a torn-off page". It does not need to be: the panel floats on a
+// dimmed scrim and carries a shadow, and those two together are what
+// separate it from the page behind. A corner was never doing that work, it
+// was decorating work already done.
+ck(/md:shadow-/.test(PANEL), "the panel is separated by its shadow, not by a corner");
+ck(!/rounded-(sm|md|lg|xl|2xl|3xl)/.test(PANEL), "and it keeps the system's one radius, which is zero");
 ck(/onClose/.test(PANEL) && /md:absolute md:inset-0/.test(PANEL),
   "and the dimmed ground closes it, which is the gesture a panel teaches");
 

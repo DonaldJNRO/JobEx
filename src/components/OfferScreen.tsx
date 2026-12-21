@@ -99,7 +99,7 @@ export default function OfferScreen({
           >
             <X size={18} />
           </button>
-          <h2 className="min-w-0 flex-1 truncate font-bold text-ink">{group.name}</h2>
+          <h2 className="min-w-0 flex-1 truncate font-medium text-ink">{group.name}</h2>
         </header>
 
         <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain">
@@ -153,13 +153,13 @@ export default function OfferScreen({
                 today's 11am has gone while tomorrow's has not. */}
             {(group.timeSlots?.length ?? 0) > 0 && (
               <div className="mt-6">
-                <h3 className="mb-3 flex items-center gap-2 text-heading font-bold text-ink">
+                <h3 className="t-head mb-3 flex items-center gap-2 text-ink">
                   <Clock size={16} /> When
                 </h3>
 
                 <div className="grid grid-cols-2 gap-2.5 [&>*]:min-w-0">
                   <label className="block">
-                    <span className="mb-1 block text-caption font-semibold text-ink">Day</span>
+                    <span className="mb-1 block text-caption font-medium text-ink">Day</span>
                     <input
                       type="date"
                       value={day}
@@ -171,14 +171,14 @@ export default function OfferScreen({
                       className={fieldClass()}
                     />
                     {!day && (
-                      <span aria-hidden="true" className="pointer-events-none -mt-9 block px-3 py-2.5 text-small text-ink-faint">
+                      <span aria-hidden="true" className="pointer-events-none -mt-9 block px-3 py-2.5 text-body text-ink-faint">
                         Add a day
                       </span>
                     )}
                   </label>
 
                   <label className="block">
-                    <span className="mb-1 block text-caption font-semibold text-ink">Time</span>
+                    <span className="mb-1 block text-caption font-medium text-ink">Time</span>
                     <select
                       value={slot}
                       disabled={!day}
@@ -209,8 +209,8 @@ export default function OfferScreen({
                 about what you are buying, not a detail. */}
             {group.tiers.length > 0 && (
               <div className="mt-6">
-                <h3 className="mb-2.5 text-heading font-bold text-ink">Choose one</h3>
-                <ul className={`divide-y divide-line overflow-hidden ${cardClass({ pad: "none" })}`}>
+                <h3 className="t-head mb-2.5 text-ink">Choose one</h3>
+                <ul className={`divide-y divide-line overflow-hidden ${cardClass({ pad:"none" })}`}>
                   {group.tiers.map((t) => (
                     <li key={t.label}>
                       <button
@@ -220,7 +220,7 @@ export default function OfferScreen({
                       >
                         <span className="min-w-0 text-ink">{t.label}</span>
                         <span className="flex shrink-0 items-center gap-2.5">
-                          <span className="text-small font-semibold text-ink">{money(t.price)}</span>
+                          <span className="text-body font-medium text-ink">{money(t.price)}</span>
                           <span className={ROW_ACTION}>Book <ChevronRight size={13} /></span>
                         </span>
                       </button>
@@ -238,7 +238,7 @@ export default function OfferScreen({
         {group.tiers.length === 0 && (
           <footer className="shrink-0 border-t border-line bg-card px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-4">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-heading font-medium text-ink">{money(group.fromPrice)}</p>
+              <p className="text-body font-medium text-ink">{money(group.fromPrice)}</p>
               <Button size="lg" onClick={() => onPick(group.name, slot || undefined, day || undefined)}>Book this</Button>
             </div>
           </footer>

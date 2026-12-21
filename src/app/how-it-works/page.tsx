@@ -132,17 +132,17 @@ export default function HowItWorksPage() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[760px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.06] text-balance text-ink`}>
+          <h1 className={`t-title ${DISPLAY} m-0 text-ink`}>
             How Sabię works
           </h1>
-          <p className="mt-5 max-w-[46ch] text-heading leading-[1.5] text-ink-muted">
+          <p className="t-lead mt-5 max-w-[46ch]">
             We book the places the booking platforms overlooked.
           </p>
         </header>
 
         {/* ── The visit. First, because it is the thing nobody else does. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             Before a place goes on Sabię, we go to it
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -155,7 +155,7 @@ export default function HowItWorksPage() {
               We record who went and the day they went, and it stays on the listing for you to
               see.
             </p>
-            <p className="m-0 border-l-2 border-action pl-4 font-semibold text-ink">
+            <p className="m-0 border-l-2 border-action pl-4 font-medium text-ink">
               Nobody can add themselves to Sabię. Only we can add a place, and only after we
               have stood in it.
             </p>
@@ -164,7 +164,7 @@ export default function HowItWorksPage() {
 
         {/* ── The traveller's half. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             When you book
           </h2>
 
@@ -176,7 +176,7 @@ export default function HowItWorksPage() {
                   <div className="flex items-start gap-3.5">
                     <Icon size={20} className="mt-0.5 shrink-0 text-secondary-ink" aria-hidden />
                     <p className="m-0 text-body leading-[1.6]">
-                      <span className="font-semibold text-ink">{step.lead}</span>{" "}
+                      <span className="font-medium text-ink">{step.lead}</span>{" "}
                       <span className="text-ink-muted">{step.body}</span>
                     </p>
                   </div>
@@ -194,14 +194,14 @@ export default function HowItWorksPage() {
         {/* ── The operator's half. A marketplace that explains one side has
              explained nothing, which is the same note the about page carries. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             If you run a business
           </h2>
 
           <ul className="mt-6 m-0 flex list-none flex-col gap-4 p-0">
             {OPERATOR.map((row) => (
               <li key={row.lead} className="border-l-2 border-line pl-4 text-body leading-[1.7]">
-                <span className="font-semibold text-ink">{row.lead}</span>
+                <span className="font-medium text-ink">{row.lead}</span>
                 {row.body ? <span className="text-ink-muted"> {row.body}</span> : null}
               </li>
             ))}
@@ -211,18 +211,18 @@ export default function HowItWorksPage() {
         {/* ── The promise that protects our own operators from our own name. ── */}
         <section className="mt-16">
           <div className={cardClass({ tone: "sunken", pad: "lg" })}>
-            <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
+            <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
               What Sabię will never ask you for
             </h2>
             <ul className="mt-5 m-0 flex list-none flex-col gap-3 p-0">
               {NEVER.map((line) => (
                 <li key={line} className="flex items-start gap-3">
                   <Ban size={18} className="mt-0.5 shrink-0 text-secondary-ink" aria-hidden />
-                  <span className="font-semibold text-ink">{line}</span>
+                  <span className="font-medium text-ink">{line}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 mb-0 text-small leading-[1.7] text-ink-muted">
+            <p className="mt-5 mb-0 text-body leading-[1.7] text-ink-muted">
               If someone contacts you saying they are from Sabię and asks for any of these, it
               is not us. Please tell us at{" "}
               <a
@@ -238,13 +238,13 @@ export default function HowItWorksPage() {
 
         {/* ── Questions. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             Questions people ask
           </h2>
           <dl className="mt-6 m-0 flex flex-col">
             {QUESTIONS.map((item) => (
               <div key={item.q} className="border-b border-line py-5 first:pt-0">
-                <dt className="m-0 text-heading font-semibold leading-[1.4] text-ink">
+                <dt className="t-head m-0 text-ink">
                   {item.q}
                 </dt>
                 <dd className="mt-2 m-0 text-body leading-[1.7] text-ink-muted">{item.a}</dd>
@@ -253,7 +253,7 @@ export default function HowItWorksPage() {
           </dl>
         </section>
 
-        <p className="mt-12 text-small italic text-ink-faint">
+        <p className="mt-12 text-body italic text-ink-faint">
           Something here not clear? Write to{" "}
           <a
             href="mailto:hello@sabieapp.com"
@@ -264,7 +264,7 @@ export default function HowItWorksPage() {
           and we will fix the wording.
         </p>
 
-        <p className="mt-6 text-small text-ink-faint">
+        <p className="mt-6 text-body text-ink-faint">
           Every figure we state in public, and where it came from, is on our{" "}
           <Link href="/sources" className="text-secondary-ink underline underline-offset-[3px]">
             evidence page

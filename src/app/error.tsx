@@ -14,8 +14,8 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
   return (
     <div className="flex min-h-[60dvh] items-center justify-center px-gutter py-section">
       <div className="max-w-sm text-center">
-        <h1 className="text-title font-medium tracking-tight text-ink">That did not load</h1>
-        <p className="mt-2 text-small leading-relaxed text-ink-muted">
+        <h1 className="t-head text-ink">That did not load</h1>
+        <p className="mt-2 text-body leading-relaxed text-ink-muted">
           Something went wrong at our end, not yours. Trying again usually works.
         </p>
         <div className="mt-6 flex items-center justify-center gap-2">

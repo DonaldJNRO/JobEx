@@ -25,8 +25,8 @@ export default function LoadError({
 }) {
   return (
     <div className="px-6 py-section text-center" role="alert">
-      <p className="text-heading font-bold text-ink">We could not load {what}</p>
-      <p className="mx-auto mt-2 max-w-sm text-small leading-relaxed text-ink-muted">
+      <p className="text-body font-medium text-ink">We could not load {what}</p>
+      <p className="mx-auto mt-2 max-w-sm text-body leading-relaxed text-ink-muted">
         That is our end, not yours. Trying again usually works.
       </p>
       {onRetry && (

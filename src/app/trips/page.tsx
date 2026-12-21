@@ -210,16 +210,16 @@ function TripsInner() {
           was: a list column and a thread column each half a 27-inch screen
           wide. Every design system that publishes a number lands between
           about 960 and 1300, and none of them fills the screen. */}
-      <div className={`mx-auto flex h-full min-h-0 w-full ${WIDTH.page} overflow-hidden rounded-none border-line bg-card lg:rounded-2xl lg:border`}>
+      <div className={`mx-auto flex h-full min-h-0 w-full ${WIDTH.page} overflow-hidden border-line bg-card lg: lg:border`}>
       {/* THE LIST. Full width on a phone until a trip is picked, then it
           steps aside; always there from lg up. */}
       <aside
-        className={`${open ? "hidden lg:flex" : "flex"} w-full shrink-0 flex-col border-r border-line bg-card lg:w-80`}
+        className={`${open ?"hidden lg:flex" : "flex"} w-full shrink-0 flex-col border-r border-line bg-card lg:w-80`}
       >
         {/* TITLE AND SEARCH ON ONE ROW, as LinkedIn has them. Two rows of
             chrome above a list is two rows of list you cannot see. */}
         <div className="flex items-center gap-2 border-b border-line px-3 py-2.5">
-          <h1 className="shrink-0 pl-1 font-bold tracking-tight text-ink">Trips</h1>
+          <h1 className="shrink-0 pl-1 font-medium tracking-tight text-ink">Trips</h1>
           <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint" />
             <input
@@ -227,10 +227,10 @@ function TripsInner() {
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Search"
               aria-label="Search your conversations"
-              /* text-body, not text-small: Safari zooms the page when a
+              /* text-body, not text-body: Safari zooms the page when a
                  focused field is under 16px and does not zoom back.
                  ios-viewport.test.mjs guards it. */
-              className="w-full rounded-lg border border-line bg-surface py-1.5 pl-8 pr-2 text-body text-ink placeholder:text-ink-faint"
+              className="w-full border border-line bg-surface py-1.5 pl-8 pr-2 text-body text-ink placeholder:text-ink-faint"
             />
           </div>
           <button
@@ -238,7 +238,7 @@ function TripsInner() {
             onClick={openComposer}
             disabled={creating}
             aria-label="Start a trip"
-            className="shrink-0 rounded-lg bg-primary p-2 text-white disabled:opacity-50"
+            className="shrink-0 bg-primary p-2 text-white disabled:opacity-50"
           >
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           </button>
@@ -270,7 +270,7 @@ function TripsInner() {
         {composing && (
           <div className="flex min-h-0 flex-1 flex-col">
             <div className="shrink-0 border-b border-line px-3 py-3">
-              <label htmlFor="group-name" className="mb-1.5 block text-caption font-semibold text-ink-muted">
+              <label htmlFor="group-name" className="mb-1.5 block text-caption font-medium text-ink-muted">
                 What should this trip be called?
               </label>
               <input
@@ -286,7 +286,7 @@ function TripsInner() {
                   create one until a date is picked would be the form telling
                   somebody they are using it wrong. Filled in, they are what
                   Bie reads. */}
-              <label htmlFor="trip-where" className="mb-1.5 mt-3 block text-caption font-semibold text-ink-muted">
+              <label htmlFor="trip-where" className="mb-1.5 mt-3 block text-caption font-medium text-ink-muted">
                 Where to? <span className="font-normal">Optional</span>
               </label>
               <select
@@ -305,7 +305,7 @@ function TripsInner() {
 
               <div className="mt-3 flex gap-2">
                 <div className="min-w-0 flex-1">
-                  <label htmlFor="trip-from" className="mb-1.5 block text-caption font-semibold text-ink-muted">
+                  <label htmlFor="trip-from" className="mb-1.5 block text-caption font-medium text-ink-muted">
                     From
                   </label>
                   <input
@@ -317,7 +317,7 @@ function TripsInner() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <label htmlFor="trip-to" className="mb-1.5 block text-caption font-semibold text-ink-muted">
+                  <label htmlFor="trip-to" className="mb-1.5 block text-caption font-medium text-ink-muted">
                     To
                   </label>
                   <input
@@ -342,7 +342,7 @@ function TripsInner() {
                         type="button"
                         onClick={() => toggleChosen(m)}
                         aria-label={`Remove ${m.name}`}
-                        className="flex items-center gap-1 rounded-full bg-surface-sunken px-2.5 py-1 text-caption text-ink"
+                        className="flex items-center gap-1 bg-surface-sunken px-2.5 py-1 text-caption text-ink"
                       >
                         {m.name}
                         <X className="h-3 w-3 text-ink-muted" />
@@ -378,7 +378,7 @@ function TripsInner() {
                         type="button"
                         onClick={() => toggleChosen(m)}
                         aria-pressed={picked}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left hover:bg-surface-sunken"
+                        className="flex w-full items-center justify-between gap-2 px-2 py-2 text-left hover:bg-surface-sunken"
                       >
                         <span className="min-w-0 truncate text-ink">
                           {m.name}
@@ -401,7 +401,7 @@ function TripsInner() {
               <button
                 type="button"
                 onClick={() => setComposing(false)}
-                className="rounded-lg px-3 py-2 text-small font-semibold text-ink hover:bg-surface-sunken"
+                className="px-3 py-2 text-body font-medium text-ink hover:bg-surface-sunken"
               >
                 Cancel
               </button>
@@ -409,7 +409,7 @@ function TripsInner() {
                 type="button"
                 onClick={start}
                 disabled={creating}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-small font-semibold text-white disabled:opacity-50"
+                className="flex flex-1 items-center justify-center gap-2 bg-primary px-3 py-2 text-body font-medium text-white disabled:opacity-50"
               >
                 {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {chosen.length > 0
@@ -420,7 +420,7 @@ function TripsInner() {
           </div>
         )}
 
-        <div className={`min-h-0 flex-1 overflow-y-auto ${composing ? "hidden" : ""}`}>
+        <div className={`min-h-0 flex-1 overflow-y-auto ${composing ?"hidden" : ""}`}>
           {/* A SKELETON THAT LOOKS LIKE A ROW, not three grey bars. It
               carries a circle where the face goes and two lines of
               different widths where the name and the preview go, so the
@@ -431,8 +431,8 @@ function TripsInner() {
                 <div key={i} className="flex items-center gap-3 px-4 py-3.5">
                   <div className="h-11 w-11 shrink-0 rounded-full bg-surface-sunken animate-shimmer" />
                   <div className="min-w-0 flex-1 space-y-2">
-                    <div className="h-3.5 rounded bg-surface-sunken animate-shimmer" style={{ width: `${54 + ((i * 13) % 26)}%` }} />
-                    <div className="h-3 rounded bg-surface-sunken animate-shimmer" style={{ width: `${68 + ((i * 7) % 22)}%` }} />
+                    <div className="h-3.5 bg-surface-sunken animate-shimmer" style={{ width: `${54 + ((i * 13) % 26)}%` }} />
+                    <div className="h-3 bg-surface-sunken animate-shimmer" style={{ width: `${68 + ((i * 7) % 22)}%` }} />
                   </div>
                 </div>
               ))}
@@ -469,8 +469,7 @@ function TripsInner() {
                   type="button"
                   onClick={() => router.push(`/trips?t=${keyOf(c)}`)}
                   aria-current={active ? "true" : undefined}
-                  className={`flex w-full items-center gap-3 border-b border-line px-4 py-3.5 text-left transition-colors ${
-                    active ? "bg-surface-sunken" : "hover:bg-surface-sunken/60"
+                  className={`flex w-full items-center gap-3 border-b border-line px-4 py-3.5 text-left transition-colors ${ active ?"bg-surface-sunken" : "hover:bg-surface-sunken/60"
                   }`}
                 >
                   {c.photoUrl ? (
@@ -478,16 +477,16 @@ function TripsInner() {
                       <Image src={c.photoUrl} alt="" fill sizes="44px" className="object-cover" />
                     </span>
                   ) : (
-                    <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-small font-bold ${a.tint}`}>
+                    <span aria-hidden="true" className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-body font-medium ${a.tint}`}>
                       {a.initials}
                     </span>
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="truncate font-semibold text-ink">{c.title}</span>
+                      <span className="truncate font-medium text-ink">{c.title}</span>
                       <span className="shrink-0 text-caption text-ink-faint">{whenOf(c.lastMessageAtMs)}</span>
                     </span>
-                    <span className={`mt-0.5 block truncate text-small ${c.unread > 0 ? "font-semibold text-ink" : "text-ink-muted"}`}>
+                    <span className={`mt-0.5 block truncate text-body ${c.unread > 0 ?"font-medium text-ink" : "text-ink-muted"}`}>
                       {/* THE TITLE SAYS WHO, THE STATUS SAYS WHAT.
                           This printed the message instead: "DonaldJnr: hi
                           baby, just testing the web app". That is WhatsApp's
@@ -513,7 +512,7 @@ function TripsInner() {
       </aside>
 
       {/* THE THREAD. */}
-      <section className={`${open ? "flex" : "hidden lg:flex"} min-h-0 flex-1 flex-col`}>
+      <section className={`${open ?"flex" : "hidden lg:flex"} min-h-0 flex-1 flex-col`}>
         {open ? (
           <>
             <header className="flex shrink-0 items-center gap-3 border-b border-line bg-card px-4 py-3">
@@ -521,7 +520,7 @@ function TripsInner() {
                 type="button"
                 onClick={() => router.push("/trips")}
                 aria-label="Back to your conversations"
-                className="rounded-lg p-1.5 text-ink hover:bg-surface-sunken lg:hidden"
+                className="p-1.5 text-ink hover:bg-surface-sunken lg:hidden"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
@@ -530,12 +529,12 @@ function TripsInner() {
                   <Image src={open.photoUrl} alt="" fill sizes="36px" className="object-cover" />
                 </span>
               ) : (
-                <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-caption font-bold ${tripAvatar(open.title, open.id).tint}`}>
+                <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-caption font-medium ${tripAvatar(open.title, open.id).tint}`}>
                   {tripAvatar(open.title, open.id).initials}
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <h2 className="truncate font-bold text-ink">{open.title}</h2>
+                <h2 className="truncate font-medium text-ink">{open.title}</h2>
                 <p className="truncate text-caption text-ink-muted">
                   {open.kind === "chat"
                     // A one-to-one has one other person in it. Saying "2
@@ -552,7 +551,7 @@ function TripsInner() {
                   type="button"
                   onClick={() => setAdding((a) => !a)}
                   aria-label="Add someone to this trip"
-                  className="rounded-lg p-2 text-ink hover:bg-surface-sunken"
+                  className="p-2 text-ink hover:bg-surface-sunken"
                 >
                   <UserPlus className="h-5 w-5" />
                 </button>
@@ -577,7 +576,7 @@ function TripsInner() {
                           type="button"
                           onClick={() => !already && addTripMember(open.id, m).catch(() => {})}
                           disabled={already}
-                          className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left hover:bg-surface-sunken disabled:opacity-60"
+                          className="flex w-full items-center justify-between gap-2 px-2 py-2 text-left hover:bg-surface-sunken disabled:opacity-60"
                         >
                           <span className="min-w-0 truncate text-ink">
                             {m.name}{m.username ? <span className="text-ink-muted"> @{m.username}</span> : null}

@@ -285,7 +285,7 @@ const ROWS: Row[] = [
           <>
             Airbnb says the money a host earns is typically released within one business day
             after check-in.{" "}
-            <b className="font-semibold text-ink">
+            <b className="font-medium text-ink">
               This row is not a difference between Airbnb and Sabię.
             </b>{" "}
             <Src href="https://www.airbnb.com/resources/hosting-homes/a/how-youll-get-paid-for-hosting-20">
@@ -377,7 +377,7 @@ function MarkText({ mark, sabie }: { mark: Mark; sabie: boolean }) {
     <span
       className={
         known
-          ? `font-semibold ${sabie ? "text-secondary-ink" : "text-ink"}`
+          ? `font-medium ${sabie ? "text-secondary-ink" : "text-ink"}`
           : "text-ink-faint"
       }
     >
@@ -391,14 +391,14 @@ export default function WhyPage() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[760px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.06] text-balance text-ink`}>
+          <h1 className={`t-title ${DISPLAY} m-0 text-ink`}>
             Nobody goes and looks
           </h1>
-          <p className="mt-5 max-w-[46ch] text-heading leading-[1.5] text-ink-muted">
+          <p className="t-lead mt-5 max-w-[46ch]">
             Every other way of getting supply decides from a form, and a form only admits one
             shape of business. We decide by going there.
           </p>
-          <p className="mt-5 text-small text-ink-faint">
+          <p className="mt-5 text-body text-ink-faint">
             Last updated {UPDATED}. Every figure Sabię states in public, and where it came
             from, is on our{" "}
             <Link href="/sources" className="text-secondary-ink underline underline-offset-[3px]">
@@ -410,7 +410,7 @@ export default function WhyPage() {
 
         {/* ── How to read the marks, including the ones against us. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             How to read this
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -426,7 +426,7 @@ export default function WhyPage() {
               businesses were therefore overlooked.
             </p>
             <p className="m-0 border-l-2 border-action pl-4">
-              <b className="font-semibold text-ink">One row does not say what we would like.</b>{" "}
+              <b className="font-medium text-ink">One row does not say what we would like.</b>{" "}
               Airbnb releases a host&apos;s money about a business day after the guest checks
               in, so holding payment until the guest arrives is not something only Sabię does.
               Row 04 is marked yes for them.
@@ -445,12 +445,12 @@ export default function WhyPage() {
              says. Hiding it loses nothing; a sideways-scrolling table with two
              columns off the edge would lose a reader. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             The comparison
           </h2>
 
           <div className="mt-6 hidden sm:block">
-            <table className="w-full table-fixed border-collapse text-small">
+            <table className="w-full table-fixed border-collapse text-body">
               <caption className="sr-only">
                 Five claims about how a travel platform gets its supply, compared across
                 Wakanow, Booking.com, Airbnb, Instagram and Sabię. The evidence for every mark
@@ -458,14 +458,14 @@ export default function WhyPage() {
               </caption>
               <thead>
                 <tr className="border-b border-line-strong">
-                  <th scope="col" className="w-[34%] py-3 pr-3 text-left font-semibold text-ink">
+                  <th scope="col" className="w-[34%] py-3 pr-3 text-left font-medium text-ink">
                     <span className="sr-only">Claim</span>
                   </th>
                   {COMPANIES.map((c) => (
                     <th
                       key={c}
                       scope="col"
-                      className="py-3 pl-2 text-left align-bottom text-small font-semibold text-ink-muted"
+                      className="py-3 pl-2 text-left align-bottom text-body font-medium text-ink-muted"
                     >
                       {c}
                     </th>
@@ -487,7 +487,7 @@ export default function WhyPage() {
                 ))}
               </tbody>
             </table>
-            <p className="mt-3 m-0 text-small text-ink-faint">
+            <p className="mt-3 m-0 text-body text-ink-faint">
               The evidence for every one of these marks is below.
             </p>
           </div>
@@ -498,7 +498,7 @@ export default function WhyPage() {
           <div className="mt-6 flex flex-col gap-4 sm:mt-10">
             {ROWS.map((row) => (
               <div key={row.n} className={cardClass({ pad: "lg" })}>
-                <h3 className="m-0 flex items-baseline gap-3 text-heading font-semibold leading-[1.4] text-ink">
+                <h3 className="t-head m-0 flex items-baseline gap-3 text-ink">
                   <span className={`${DISPLAY} shrink-0 tabular-nums text-ink-faint`}>
                     {row.n}
                   </span>
@@ -510,8 +510,7 @@ export default function WhyPage() {
                   {row.cells.map((cell, i) => (
                     <li
                       key={SHORT[i]}
-                      className={`min-w-0 border-t-2 pt-2 ${
-                        i === 4 ? "border-action" : "border-line-strong"
+                      className={`min-w-0 border-t-2 pt-2 ${ i === 4 ?"border-action" : "border-line-strong"
                       }`}
                     >
                       {/* text-caption, not text-[10px]. Two arbitrary sizes
@@ -532,13 +531,13 @@ export default function WhyPage() {
                 <dl className="mt-5 m-0 flex flex-col gap-3.5">
                   {row.cells.map((cell, i) => (
                     <div key={COMPANIES[i]} className="min-w-0">
-                      <dt className="m-0 text-small font-semibold text-ink">
+                      <dt className="m-0 text-body font-medium text-ink">
                         {COMPANIES[i]}{" "}
                         <span className="font-normal text-ink-faint">
                           &middot; <MarkText mark={cell.mark} sabie={i === 4} />
                         </span>
                       </dt>
-                      <dd className="mt-1 m-0 text-small leading-[1.7] text-ink-muted">
+                      <dd className="mt-1 m-0 text-body leading-[1.7] text-ink-muted">
                         {cell.evidence}
                       </dd>
                     </div>
@@ -551,7 +550,7 @@ export default function WhyPage() {
 
         {/* ── The statistic, with the part that weakens it. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             Seven in ten, and how we counted it
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -587,24 +586,24 @@ export default function WhyPage() {
               },
             ].map((item) => (
               <div key={item.q} className="border-b border-line py-4 first:pt-0">
-                <dt className="m-0 text-small font-semibold text-ink">{item.q}</dt>
-                <dd className="mt-1 m-0 text-small leading-[1.7] text-ink-muted">{item.a}</dd>
+                <dt className="m-0 text-body font-medium text-ink">{item.q}</dt>
+                <dd className="mt-1 m-0 text-body leading-[1.7] text-ink-muted">{item.a}</dd>
               </div>
             ))}
           </dl>
 
-          <div className={`${cardClass({ tone: "sunken", pad: "lg" })} mt-8`}>
-            <h3 className="m-0 text-heading font-semibold leading-[1.4] text-ink">
+          <div className={`${cardClass({ tone:"sunken", pad: "lg" })} mt-8`}>
+            <h3 className="t-head m-0 text-ink">
               Where the number comes from, which matters more than the number
             </h3>
             <ul className="mt-4 m-0 flex list-none flex-col gap-3 p-0 text-body leading-[1.7] text-ink-body">
               <li className="border-l-2 border-line pl-4">
-                Of the 20 places to stay, <b className="font-semibold text-ink">11 were found</b>{" "}
+                Of the 20 places to stay, <b className="font-medium text-ink">11 were found</b>{" "}
                 and 9 were not.
               </li>
               <li className="border-l-2 border-line pl-4">
                 Of the 20 everything else, which is cafés, spas, a barber, a boat trip and an
-                art exhibition, <b className="font-semibold text-ink">none were found</b>.
+                art exhibition, <b className="font-medium text-ink">none were found</b>.
               </li>
             </ul>
             <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -630,8 +629,8 @@ export default function WhyPage() {
             </div>
           </div>
 
-          <div className="mt-6 border-l-2 border-action pl-4 text-small leading-[1.7] text-ink-muted">
-            <b className="font-semibold text-ink">What is weak about this method.</b> It is a
+          <div className="mt-6 border-l-2 border-action pl-4 text-body leading-[1.7] text-ink-muted">
+            <b className="font-medium text-ink">What is weak about this method.</b> It is a
             search, not an audit. The index is US based, so a listing that exists but is poorly
             indexed counts here as not found. Three near-name matches were counted as found
             rather than not, which pushes the number down and argues against us. And 40 of 87
@@ -642,7 +641,7 @@ export default function WhyPage() {
 
         {/* ── What a visit is, including the listings that do not carry one yet. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             What a visit actually is
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -660,7 +659,7 @@ export default function WhyPage() {
               run from 5 June 2026 to 20 November 2026.
             </p>
             <p className="m-0 border-l-2 border-action pl-4">
-              <b className="font-semibold text-ink">75 of those 91 carry the complete card.</b>{" "}
+              <b className="font-medium text-ink">75 of those 91 carry the complete card.</b>{" "}
               16 are missing the public photograph and 11 have no visit date stored, so those
               listings show the plain card rather than the verified one. Somebody went to all
               of them. The record of it is incomplete, it is being filled in, and until it is
@@ -681,7 +680,7 @@ export default function WhyPage() {
 
         {/* ── The limits of the visit, said by us rather than found by them. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             What a visit does not prove
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -709,15 +708,15 @@ export default function WhyPage() {
         {/* ── The law, stated as narrowly as it actually reads. ── */}
         <section className="mt-16">
           <div className={cardClass({ tone: "sunken", pad: "lg" })}>
-            <h2 className={`${DISPLAY} m-0 text-heading font-semibold leading-[1.4] text-ink`}>
+            <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
               One point of law, stated narrowly
             </h2>
-            <p className="mt-4 m-0 text-small leading-[1.7] text-ink-muted">
+            <p className="mt-4 m-0 text-body leading-[1.7] text-ink-muted">
               The consumer provisions of the Digital Markets, Competition and Consumers Act
               2024 came into force on 6 April 2025. They make it unlawful to publish a review
               that is not based on a person&apos;s genuine experience, and they put the duty on
               the platform that publishes it.{" "}
-              <b className="font-semibold text-ink">
+              <b className="font-medium text-ink">
                 The Act does not require a listing to be physically verified, and Sabię does not
                 claim that it does.
               </b>{" "}
@@ -733,7 +732,7 @@ export default function WhyPage() {
           </div>
         </section>
 
-        <p className="mt-12 text-small italic text-ink-faint">
+        <p className="mt-12 text-body italic text-ink-faint">
           If you work at one of the companies above and a mark here is wrong, we would rather
           know than be right. Write to{" "}
           <a

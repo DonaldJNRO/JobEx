@@ -171,14 +171,161 @@
      else on the site may use it, and premium-type.test.mjs holds that. `hero`
      moves 52px to 56px so the phone step of the same line is a rung rather
      than an arbitrary value. */
-  --text-monument: 5.5rem;
-  --text-hero: 3.5rem;
-  --text-display: 2.25rem;
-  --text-title: 1.5rem;
-  --text-heading: 1.125rem;
-  --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-caption: 0.75rem;
+  /* THE SCALE IS PAIRS, which is what makes it a system rather than a list
+     of sizes somebody liked. Every role has a phone size and a desktop
+     size, and the desktop size of one role is the phone size of the role
+     above it. Six numbers, five roles, and nothing in between to reach for.
+
+       role                        phone   desktop
+       statement (home page only)     56        88
+       page title                     32        56
+       section head                   20        32
+       body                           16        16
+       label                          12        12
+
+     32 is not invented: Aman's headings measure 31.08px and Grok's 28px,
+     so it is where a heading actually sits on the sites this is measured
+     against. */
+  --text-monument: 5.5rem;   /* 88 */
+  --text-hero: 3.5rem;       /* 56 */
+  --text-title: 2rem;        /* 32 */
+  --text-head: 1.25rem;      /* 20 */
+  --text-body: 1rem;         /* 16 */
+  --text-caption: 0.75rem;   /* 12 */
+
+  /* ── THE SYSTEM, DECIDED ─────────────────────────────────────────────
+     Everything below this line was chosen once, against measurements of
+     four sites taken in a real browser at 1440x900 with one script, and
+     is not to be tuned per component. The counts that forced each
+     decision are written down beside it. Where a rule and a component
+     disagree, the component is wrong.
+
+     SIX TYPE SIZES IN FIVE ROLES, down from eight sizes in no roles. The site used hero, display, title,
+     heading, body, small and caption across 403 places, and the shape of
+     that usage was the finding: text-small 164 times against text-body 33.
+     THE SITE WAS SET IN 14px. Not as a decision anybody made, but because
+     14 is what you reach for when you are unsure, and six hundred small
+     unsure decisions is what "it looks cramped" is made of.
+
+     display (36) is gone because it only ever existed to soften the step
+     between two sizes already next to each other, heading (18) became the
+     20 of the section-head pair, and small (14) is gone because the question it let people duck
+     is the only question worth asking: is this something a person READS,
+     or is it a label ON something? Read it, 16. Label, 12. There is no
+     third answer, and that is the point.
+
+     88 and 56 are the display register: one statement line on the home
+     page, and the title of every other page. 24 is a section head.
+
+     TWO WEIGHTS. 400 for everything, 500 for display type and for the one
+     word in a sentence that carries it. 113 uses of semibold and 21 of
+     bold made 54% of all weighted text on this site 600 or heavier. Grok
+     and Aman have ZERO elements above 500 on their front pages. Revolut
+     has 15 and SpaceX 29, and both are setting 12-13px chrome in it,
+     which is the inversion this whole exercise started from.
+
+     ONE RADIUS, AND IT IS ZERO. 157 uses across ELEVEN shapes: full, xl,
+     lg, 2xl, 3xl, bare, and five partials. Aman's property tiles measure
+     0px and the photograph fills the tile. Ours are the same kind of
+     thing, documentary photographs of real rooms, and they want an edge,
+     not a bevel. The single exception is a true circle, for an avatar or
+     a round icon button, which is a shape rather than a softened corner.
+
+     TWO INKS ON CREAM. Seven text colours were in use and two of them,
+     text-ink and text-primary, are THE SAME HEX under two names; a third,
+     ink-body, is a fourth near-black nobody can tell from the first. One
+     ink for the word, one for the fact beside it. */
+  /* THERE IS NO RADIUS TOKEN, and that is the rule rather than an omission.
+     A token invites a choice, and the choice has been made: nothing on this
+     site has a corner. The absence of a `rounded-` class anywhere in the
+     markup IS the system, and design-system.test.mjs fails the build on the
+     first one that comes back. `rounded-full` survives for a true circle,
+     which is a shape rather than a softened corner.
+
+     This was briefly --radius-none and --radius-circle, and
+     scripts/token-collision-check.mjs rejected the first of them: Tailwind
+     v4 turns every --radius-* token into a utility, so --radius-none
+     generates .rounded-none and collides with the keyword that already
+     means that. The same trap that once made every inline-block on this
+     site 24px wide. */
+}
+
+/* ── THE THREE DISPLAY ROLES, AS CLASSES ───────────────────────────────
+   A size on its own is not a decision. Every time this site set a heading
+   it also picked a face, a weight, a line-height and a tracking, separately,
+   in that component, and that is why thirty-six files disagreed about what
+   a heading is.
+
+   THE BUG THAT PROVED IT. The display face was applied by TAG, `h1, h2`, so
+   the specimen page set its own examples in <p> and they silently came out
+   in Instrument Sans at 88px. Nothing was wrong with the CSS; the coupling
+   was wrong. A role is not a tag. A statement inside a <p>, a <div> or a
+   <span> is still a statement.
+
+   So the three roles that carry a pairing own all five properties at once,
+   and a page names the role. Body and label stay as plain size utilities
+   because they have no pair and no second face: they are 16 and 12 at every
+   width, in the text face, at 400.
+
+   Leading is tight at the top and opens as the size comes down, which is the
+   one rule that holds across every site measured: Revolut sets 87.57px at
+   exactly 1.0, and Aman sets 31.08px at 1.45. */
+@layer components {
+  .t-statement,
+  .t-title,
+  .t-head {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* 56 on a phone, 88 above it. The home page, and nothing else. */
+  .t-statement { font-size: var(--text-hero); line-height: 1.02; }
+  /* 32 on a phone, 56 above it. The title of every other page. */
+  .t-title     { font-size: var(--text-title); line-height: 1.06; }
+  /* 20 on a phone, 32 above it. A section inside a page. */
+  .t-head      { font-size: var(--text-head); line-height: 1.2; letter-spacing: -0.01em; }
+
+  /* MONEY, AND IT IS NOT A VOICE. Found by looking at the listing page after
+     the sweep: the price had become a section head, so ₦32,000 rendered in
+     Fraunces, and the naira sign's two crossbars in that face read as a line
+     THROUGH the number. A struck-out price is the one thing a booking page
+     must never accidentally show.
+
+     A figure is the text face, always, with tabular numerals so a column of
+     prices lines up and so a total does not jiggle as it changes. Same size
+     as a section head, because a price is the second thing a person looks
+     for on a listing page and the first is the photograph. */
+  .t-figure {
+    font-family: var(--font-sans);
+    font-size: var(--text-title);
+    font-weight: 500;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* THE SENTENCE UNDER A PAGE TITLE, and it is a role, not a heading set
+     small. The gate caught about, why, how-it-works, blog and sources all
+     setting their standfirst with the section-head size, which put a
+     paragraph in the display face and told the gate a <p> was a heading.
+     Pretending a standfirst is not a role is the same mistake as pretending
+     14px was not a decision, so: 20px at every width, the TEXT face, 400,
+     and opened up to 1.5 because a line that long at 1.2 is a wall. It does
+     not pair, because a standfirst that grows with the screen stops being a
+     standfirst and starts competing with the title above it. */
+  .t-lead {
+    font-family: var(--font-sans);
+    font-size: var(--text-head);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 640px) {
+    .t-statement { font-size: var(--text-monument); }
+    .t-title     { font-size: var(--text-hero); line-height: 1.04; }
+    .t-head      { font-size: var(--text-title); line-height: 1.15; }
+  }
 }
 
 @layer base {

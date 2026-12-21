@@ -102,13 +102,13 @@ export default function CityPicker({
         // opening, so the trigger holds its place and does not respond.
         disabled={live.length === 0}
         /* THE LOUDEST THING ON THE HOME SCREEN WAS THE WORD "LAGOS".
-           Measured at 390px: this was text-heading at weight 700, 18px bold,
+           Measured at 390px: this was text-head at weight 700, 18px bold,
            against listing names at 16px semibold. The control that filters
            the feed was set heavier than any of the places in it, which is
            the chrome shouting over the product and a good part of why the
            page read as a brick. A step down to body puts it level with a
            name instead of above one; it is still the anchor of the bar. */
-        className="inline-flex items-center gap-1.5 rounded-full px-1 text-body font-semibold tracking-tight text-ink disabled:cursor-default"
+        className="inline-flex items-center gap-1.5 px-1 text-body font-medium tracking-tight text-ink disabled:cursor-default"
       >
         {current ? current.name : "Everywhere"}
         <ChevronDown className="h-4 w-4 text-ink-muted" />
@@ -126,14 +126,14 @@ export default function CityPicker({
             role="dialog"
             aria-modal="true"
             aria-label="Where are you going?"
-            className="max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl bg-card p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:max-w-md sm:rounded-3xl sm:pb-6"
+            className="max-h-[85dvh] w-full overflow-y-auto bg-card p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:max-w-md sm: sm:pb-6"
           >
-            <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-line sm:hidden" />
+            <div className="mx-auto mb-5 h-1 w-10 bg-line sm:hidden" />
 
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-title font-medium tracking-tight text-ink">Where are you going?</h2>
-                <p className="mt-1.5 text-small leading-relaxed text-text-muted">
+                <h2 className="t-head text-ink">Where are you going?</h2>
+                <p className="mt-1.5 text-body leading-relaxed text-text-muted">
                   We go deep in a few places rather than thin everywhere. Your feed leans toward the city you pick.
                 </p>
               </div>
@@ -141,14 +141,14 @@ export default function CityPicker({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="-mr-2 -mt-1 shrink-0 rounded-lg p-2 text-ink-muted hover:bg-surface-sunken"
+                className="-mr-2 -mt-1 shrink-0 p-2 text-ink-muted hover:bg-surface-sunken"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <p className="mt-6 text-small text-text-muted">Live now</p>
-            <ul className="mt-2 overflow-hidden rounded-2xl bg-surface-sunken">
+            <p className="mt-6 text-body text-text-muted">Live now</p>
+            <ul className="mt-2 overflow-hidden bg-surface-sunken">
               {live.map((c) => {
                 const picked = c.id === selected;
                 const flag = flagFor(c.country);
@@ -160,10 +160,10 @@ export default function CityPicker({
                       aria-current={picked ? "true" : undefined}
                       className="flex w-full items-center gap-3 px-4 py-4 text-left hover:bg-surface"
                     >
-                      {flag && <span className="text-title leading-none" aria-hidden="true">{flag}</span>}
+                      {flag && <span className="t-head" aria-hidden="true">{flag}</span>}
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-2">
-                          <span className="text-heading font-bold text-ink">{c.name}</span>
+                          <span className="text-body font-medium text-ink">{c.name}</span>
                           {counts && (
                             <span className="text-caption text-ink-muted">
                               {counts[c.id] === 1 ? "1 place" : `${counts[c.id] ?? 0} places`}
@@ -173,7 +173,7 @@ export default function CityPicker({
                         {!!c.categories?.length && (
                           <span className="mt-1.5 flex flex-wrap gap-1.5">
                             {c.categories.map((id) => (
-                              <span key={id} className="rounded-full bg-card px-2.5 py-1 text-caption text-ink-muted">
+                              <span key={id} className="bg-card px-2.5 py-1 text-caption text-ink-muted">
                                 {CATEGORY_LABELS[id as keyof typeof CATEGORY_LABELS] || id}
                               </span>
                             ))}
@@ -195,7 +195,7 @@ export default function CityPicker({
             <button
               type="button"
               onClick={() => { onSelect(null); setOpen(false); }}
-              className="mt-4 w-full rounded-xl px-4 py-3 text-small font-medium text-ink-muted hover:bg-surface-sunken"
+              className="mt-4 w-full px-4 py-3 text-body font-medium text-ink-muted hover:bg-surface-sunken"
             >
               Show me everywhere
             </button>

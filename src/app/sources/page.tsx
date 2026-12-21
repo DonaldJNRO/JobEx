@@ -122,7 +122,7 @@ function Row({
 }) {
   return (
     <div className="grid items-start gap-3.5 border-b border-line py-6 sm:grid-cols-[168px_1fr] sm:gap-7">
-      <p className={`${DISPLAY} m-0 min-w-0 text-display font-medium leading-[1.05] tabular-nums text-secondary-ink`}>
+      <p className={`t-head ${DISPLAY} m-0 min-w-0 tabular-nums text-secondary-ink`}>
         {figure}
         <span
           className={`${MONO} mt-1.5 block text-caption font-normal uppercase leading-[1.5] tracking-[0.16em] text-ink-faint sm:mt-2`}
@@ -131,12 +131,12 @@ function Row({
         </span>
       </p>
       <div className="flex min-w-0 flex-col gap-3">
-        <p className="m-0 text-heading leading-[1.5]">{claim}</p>
-        <p className="m-0 text-small text-ink-muted [&_a]:break-words [&_a]:text-secondary-ink [&_a]:underline [&_a]:underline-offset-[3px]">
+        <p className="t-lead m-0">{claim}</p>
+        <p className="m-0 text-body text-ink-muted [&_a]:break-words [&_a]:text-secondary-ink [&_a]:underline [&_a]:underline-offset-[3px]">
           {source}
         </p>
-        <p className="m-0 border-l-2 border-line pl-3.5 text-small text-ink-muted">
-          <b className="font-semibold text-ink">{noteLead}</b> {note}
+        <p className="m-0 border-l-2 border-line pl-3.5 text-body text-ink-muted">
+          <b className="font-medium text-ink">{noteLead}</b> {note}
         </p>
       </div>
     </div>
@@ -162,8 +162,8 @@ function Conversions({ gbp, usd }: { gbp: string; usd: string }) {
   return (
     <>
       {" "}
-      <b className="font-semibold text-ink">{gbp}</b> at ₦1,774.94 to the pound.{" "}
-      <b className="font-semibold text-ink">{usd}</b> at ₦1,363 to the dollar.
+      <b className="font-medium text-ink">{gbp}</b> at ₦1,774.94 to the pound.{" "}
+      <b className="font-medium text-ink">{usd}</b> at ₦1,363 to the dollar.
     </>
   );
 }
@@ -190,11 +190,11 @@ export default function SourcesPage() {
             Sabię · Investor deck
           </p>
           <h1
-            className={`${DISPLAY} mt-3.5 mb-0 text-display font-medium sm:text-hero leading-[1.08] tracking-normal text-balance text-ink`}
+            className={`t-title ${DISPLAY} mt-3.5 mb-0 tracking-normal text-ink`}
           >
             Evidence
           </h1>
-          <p className="mt-4 max-w-[62ch] text-heading text-ink-muted">
+          <p className="text-body mt-4 max-w-[62ch] text-ink-muted">
             Every figure we state in public, what its source actually measured, and a link to
             the source where one is published. Figures that cut against us are included too.
           </p>
@@ -307,7 +307,7 @@ export default function SourcesPage() {
                 and cite the body, because anybody who opens the link will see the
                 discrepancy and getting there first costs nothing. Of those who met a scam,
                 41% lost money, and 48% of those lost more than $500. It is{" "}
-                <b className="font-semibold text-ink">survey self report, not recorded crime</b>
+                <b className="font-medium text-ink">survey self report, not recorded crime</b>
                 , which is a softer kind of evidence than the police figure below. And none of
                 the six countries surveyed is African. It measures travellers from wealthy
                 markets, which happens to be exactly who Sabię carries, and it is not a
@@ -361,7 +361,7 @@ export default function SourcesPage() {
             note={
               <>
                 The 54% is{" "}
-                <b className="font-semibold text-ink">
+                <b className="font-medium text-ink">
                   of victims who named a destination
                 </b>
                 , not of all victims, and we never state it as all victims. In 2017, £6.7
@@ -465,7 +465,7 @@ export default function SourcesPage() {
               <>
                 A survey panel of 1,180 Nigerian adults, not a census. 22% suffered a loss,
                 and that is money{" "}
-                <b className="font-semibold text-ink">or data</b>, not money alone. We never
+                <b className="font-medium text-ink">or data</b>, not money alone. We never
                 state it as money alone.
               </>
             }
@@ -515,7 +515,7 @@ export default function SourcesPage() {
                 directly and can fine up to 10 per cent of global turnover, and its three
                 month grace period ended around June 2025. It bans publishing fake reviews
                 and places a duty on publishers.{" "}
-                <b className="font-semibold text-ink">
+                <b className="font-medium text-ink">
                   It does not require a listing to be physically verified
                 </b>
                 , and we do not claim that it does.
@@ -554,7 +554,7 @@ export default function SourcesPage() {
               <>
                 Checked 25 November 2026. $0.05 a second is $3.00 a minute, and the standard
                 model at $0.40 a second is $24.00 a minute, so three dollars is the{" "}
-                <b className="font-semibold text-ink">low end of the range</b> and not the
+                <b className="font-medium text-ink">low end of the range</b> and not the
                 price of any minute of film. Veo 3.1 was announced 15 October 2025 and the
                 Lite tier that gives this price arrived later, so the model&apos;s launch and
                 this number are not the same date. Google publishes in dollars, so there is
@@ -597,7 +597,7 @@ export default function SourcesPage() {
                 expenses are 93 receipts, each one photographed and logged by the rep who
                 spent it. It includes the field team salaries as well as their transport,
                 data and incidentals.{" "}
-                <b className="font-semibold text-ink">Nothing is excluded.</b> It supersedes
+                <b className="font-medium text-ink">Nothing is excluded.</b> It supersedes
                 an earlier figure of £6.32, which counted reimbursed receipts only and left
                 the salaries out.
                 <Conversions gbp="£18.84" usd="$24.54" />
@@ -662,8 +662,8 @@ export default function SourcesPage() {
         <section className="flex flex-col">
           <SectionHead label="How we handle figures" />
 
-          <div className="mt-5 rounded-[14px] border border-line bg-card p-6 text-body text-ink-muted">
-            <h3 className={`${DISPLAY} m-0 mb-3 text-title font-medium text-ink`}>
+          <div className="mt-5 border border-line bg-card p-6 text-body text-ink-muted">
+            <h3 className={`t-head ${DISPLAY} m-0 mb-3 text-ink`}>
               There is no published Nigerian total for travel booking fraud
             </h3>
             <p className="m-0 mb-3.5">
@@ -678,7 +678,7 @@ export default function SourcesPage() {
               why nobody has built for it.
             </p>
 
-            <h3 className={`${DISPLAY} mt-6 mb-3 text-title font-medium text-ink`}>
+            <h3 className={`t-head ${DISPLAY} mt-6 mb-3 text-ink`}>
               Figures we deliberately do not use
             </h3>
             <ul className="m-0 mb-3.5 list-disc pl-5">
@@ -694,12 +694,12 @@ export default function SourcesPage() {
               </li>
             </ul>
 
-            <h3 className={`${DISPLAY} mt-6 mb-3 text-title font-medium text-ink`}>
+            <h3 className={`t-head ${DISPLAY} mt-6 mb-3 text-ink`}>
               Evidence that cuts against us
             </h3>
             <p className="m-0">
               Nigerian digital payment fraud{" "}
-              <b className="font-semibold text-ink">fell 51% in 2025</b>, to ₦25.85 billion,
+              <b className="font-medium text-ink">fell 51% in 2025</b>, to ₦25.85 billion,
               according to the Nigeria Inter-Bank Settlement System. The payment rails got
               safer. The trust layer did not, which is the part Sabię builds. We raise this
               before anyone else does.
@@ -707,7 +707,7 @@ export default function SourcesPage() {
           </div>
         </section>
 
-        <div className="flex flex-col gap-2 border-t border-line pt-5 text-small text-ink-faint">
+        <div className="flex flex-col gap-2 border-t border-line pt-5 text-body text-ink-faint">
           <p className={`${MONO} m-0 text-caption tracking-[0.2em] text-secondary-ink`}>
             Sabię · Evidence
           </p>

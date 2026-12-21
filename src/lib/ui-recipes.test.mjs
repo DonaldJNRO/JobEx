@@ -100,12 +100,21 @@ for (const [name, cls] of Object.entries(BUTTON.size)) {
 }
 ok(px(BUTTON.size.sm) >= 36, `sm is ${px(BUTTON.size.sm)}px, allowed inside a row only`);
 
-console.log("\none radius per meaning");
-// Nineteen treatments existed partly because a pill and a button were the
-// same shape: rounded-full on seven buttons, rounded-xl on nine.
+console.log("\nno radius at all, which is the one radius");
+// THIS SECTION USED TO ASSERT THE OPPOSITE, and it was right at the time.
+// Nineteen button treatments existed partly because a pill and a button were
+// the same shape, rounded-full on seven and rounded-xl on nine, so the fix
+// then was to give the three kinds of object three distinct radii and hold
+// them apart. The design system replaced that: there is ONE radius and it is
+// zero, so a control, a pill and a card are told apart by what they are made
+// of, a fill, a tone, a photograph, rather than by how their corners are cut.
+// The map survives empty so every call site still names which kind of object
+// it is building. See design-system.test.mjs, which fails on the first corner
+// that comes back anywhere in the markup.
 const radii = new Set(Object.values(BUTTON.variant).concat([BUTTON.base]).flatMap((c) => c.match(/rounded-[a-z0-9]+/g) || []));
-ok(radii.size === 1, `buttons use ${radii.size} radius value(s): ${[...radii].join(", ")}`);
-ok(RADIUS.control !== RADIUS.pill && RADIUS.pill !== RADIUS.card, "a control, a pill and a card are three different shapes");
+ok(radii.size === 0, radii.size ? `buttons still carry ${[...radii].join(", ")}` : "no button carries a corner");
+ok(RADIUS.control === "" && RADIUS.pill === "" && RADIUS.card === "",
+  "and the three kinds of object agree, because there is nothing to disagree about");
 
 console.log("\none focus treatment, shared by every primitive");
 for (const [name, cls] of Object.entries({ button: BUTTON.base, input: FIELD.input, textarea: FIELD.textarea, row: ROW.interactive })) {

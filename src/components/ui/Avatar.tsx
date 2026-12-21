@@ -4,8 +4,8 @@ import { tripAvatar } from "@/lib/trip-visual";
 
 const SIZE = {
   sm: { box: "h-9 w-9", text: "text-caption", px: 36 },
-  md: { box: "h-11 w-11", text: "text-small", px: 44 },
-  lg: { box: "h-16 w-16", text: "text-title", px: 64 },
+  md: { box: "h-11 w-11", text: "text-body", px: 44 },
+  lg: { box: "h-16 w-16", text: "t-head", px: 64 },
 } as const;
 
 /**
@@ -40,7 +40,7 @@ export default function Avatar({
   const a = tripAvatar(name, id || name || "");
   return (
     <span
-      className={cx("flex shrink-0 items-center justify-center rounded-full font-bold", s.box, s.text, a.tint, className)}
+      className={cx("flex shrink-0 items-center justify-center rounded-full font-medium", s.box, s.text, a.tint, className)}
       aria-hidden="true"
     >
       {a.initials}

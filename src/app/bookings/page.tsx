@@ -87,8 +87,8 @@ export default function BookingsPage() {
     <div className="min-h-screen bg-surface">
       <div className="mx-auto max-w-3xl px-4 py-section">
         <header className="mb-8">
-          <h1 className="text-title font-medium text-ink">My bookings</h1>
-          <p className="mt-1.5 text-small text-text-muted">
+          <h1 className="t-head text-ink">My bookings</h1>
+          <p className="mt-1.5 text-body text-text-muted">
             Your code is what you say at the door.
           </p>
         </header>
@@ -120,7 +120,7 @@ export default function BookingsPage() {
               return (
                 <li
                   key={booking.id}
-                  className={`overflow-hidden ${cardClass({ pad: "none" })}`}
+                  className={`overflow-hidden ${cardClass({ pad:"none" })}`}
                 >
                   <div className="flex items-start gap-4 p-5">
                     {booking.image ? (
@@ -129,10 +129,10 @@ export default function BookingsPage() {
                         alt=""
                         width={64}
                         height={64}
-                        className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                        className="h-16 w-16 shrink-0 object-cover"
                       />
                     ) : (
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-surface-sunken">
+                      <div className="flex h-16 w-16 shrink-0 items-center justify-center bg-surface-sunken">
                         <MapPin size={20} className="text-text-muted/40" />
                       </div>
                     )}
@@ -145,12 +145,12 @@ export default function BookingsPage() {
                           labels are short by design, so nowrap is the whole
                           fix and truncation only had something to break. */}
                       <span
-                        className={`whitespace-nowrap ${pillClass({ tone: tone?.tone ?? "neutral" })}`}
+                        className={`whitespace-nowrap ${pillClass({ tone: tone?.tone ??"neutral" })}`}
                       >
                         {tone?.label || booking.status}
                       </span>
                       {total && (
-                        <p className="mt-2 text-heading font-bold text-primary">{total}</p>
+                        <p className="text-body mt-2 font-medium text-primary">{total}</p>
                       )}
                     </div>
                   </div>
@@ -164,7 +164,7 @@ export default function BookingsPage() {
                     <div className="border-t border-line px-5 py-3">
                       <Link
                         href={`/listing/${booking.listingId}`}
-                        className="text-small font-semibold text-primary hover:underline underline-offset-4"
+                        className="text-body font-medium text-primary hover:underline underline-offset-4"
                       >
                         View the listing
                       </Link>
