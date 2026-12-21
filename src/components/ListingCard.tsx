@@ -91,7 +91,20 @@ export default function ListingCard({
     >
       <div
         data-hero
-        className={`relative overflow-hidden rounded-2xl bg-surface-sunken ${masonry ? "" : "aspect-[4/3]"}`}
+        // SQUARE. This was rounded-2xl, a 16px radius on every tile.
+        //
+        // Measured on the sites this one is meant to sit beside: Aman's
+        // property tiles are 915x541 and 439x541 with a border radius of
+        // ZERO, and the photograph fills 105% of the tile, which is to say
+        // the photograph IS the tile and the words are outside it. Revolut
+        // uses 12px, but Revolut is photographing products, not places.
+        //
+        // A radius says "this is an object on a surface". No radius says
+        // "this is a window". A wall of 16px-rounded boxes is the visual
+        // language of an app's settings screen, and it is the last piece of
+        // card chrome that was still here after the border and the panel
+        // background went.
+        className={`relative overflow-hidden bg-surface-sunken ${masonry ? "" : "aspect-[4/3]"}`}
         // THE BOX IS RESERVED BEFORE THE IMAGE ARRIVES. The ratio is stored on
         // the listing, so the tile is already the right height on the first
         // paint and the wall does not jump when the photos land. That is the
@@ -103,7 +116,7 @@ export default function ListingCard({
             src={image}
             alt={name}
             fill
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             sizes={masonry
               ? "(max-width: 1024px) 50vw, 33vw"
               : "(max-width: 640px) 75vw, (max-width: 1024px) 45vw, 25vw"}
@@ -117,7 +130,7 @@ export default function ListingCard({
         {/* The one badge worth keeping, because it is RARE. A label that appears
             on every card is decoration; one that appears on a few is a signal. */}
         {listing.isPromoted && (
-          <span className="absolute top-3 left-3 bg-card/95 backdrop-blur-sm text-ink text-caption font-semibold px-2.5 py-1 rounded-full shadow-sm">
+          <span className="absolute top-0 left-0 bg-surface text-ink text-caption font-medium tracking-wide uppercase px-2.5 py-1">
             Featured
           </span>
         )}
@@ -149,14 +162,32 @@ export default function ListingCard({
           out at this size for a good reason: "a serif at 18px and under
           stops being a voice and starts being noise". A card name is 18px at
           the very most in a 180px column, so it stays sans. */}
-      <div className="pt-2.5">
+      {/* TWO SIZES NOW, NOT THREE, AND NOTHING IS BOLD.
+          The last pass made three levels out of the scale, 16/12/14, and it
+          was right that the card needed levels. What it got wrong is that it
+          kept the WEIGHT on the small type: the name at 600 and the price at
+          600, so a card still arrived as two bold things competing, one of
+          them 14px.
+
+          Measured against the references: Aman's tile carries a 31px serif at
+          weight 400 and nothing else; Revolut uses weight 700 exactly twice on
+          an 8,709px page; SpaceX sets its whole site in two sizes. The pattern
+          is not "more levels", it is FEWER THINGS, with the one that matters
+          larger and the rest set out of the way at one quiet size.
+
+          So the name is 16px at weight 500, and everything else on the card,
+          the place, the category, the rating, the price and its unit, is 12px.
+          The price loses its bold: an amount in the same weight as the place
+          is still the only number on the card, so it is still found
+          instantly, and the card stops reading as a receipt. */}
+      <div className="pt-3">
         {/* THE NAME GETS THE WHOLE WIDTH. The rating used to sit on this line,
             so a card with one truncated and a card without did not, and the
             most important line on the card was cut short for a reason that had
             nothing to do with the business. "The Grove Apar…" was the tell.
             The rating moved down to the meta line, where it is the same kind
             of thing as the place: a fact about the listing, not its title. */}
-        <h3 className="font-semibold text-body text-ink leading-snug truncate">{name}</h3>
+        <h3 className="font-medium text-body text-ink leading-snug truncate">{name}</h3>
 
         <div className="mt-0.5 flex items-baseline justify-between gap-3 text-caption text-ink-faint">
           <span className="truncate">{[location, category].filter(Boolean).join(" · ")}</span>
@@ -192,16 +223,16 @@ export default function ListingCard({
             gate. The amount keeps the weight; the unit sits beside it in the
             muted colour, so the eye reads the number first and still learns
             what it buys. */}
-        <p className="mt-1 text-small leading-snug">
+        <p className="mt-1 text-caption leading-snug">
           {amount ? (
             <>
               {/* "from" BEFORE the number, because that is where a reader
                   expects it and because the number alone is a different
                   claim. Naileditbyd read "£2", her cheapest add on, next to
                   acrylics that start at eight times that. */}
-              {from && <span className="text-small text-ink-muted mr-1">from</span>}
-              <span className="font-semibold text-ink">{amount}</span>
-              {unit && <span className="ml-1.5 text-small text-ink-muted">{unit}</span>}
+              {from && <span className="text-caption text-ink-muted mr-1">from</span>}
+              <span className="font-medium text-ink">{amount}</span>
+              {unit && <span className="ml-1.5 text-caption text-ink-muted">{unit}</span>}
             </>
           ) : (
             // Not a price, so not set as one. It used to read "Contact host",
@@ -214,7 +245,7 @@ export default function ListingCard({
             // page already renders, so this slot was sending people off to
             // ask for something one tap away. noPriceLabel keeps the old
             // words for the five that genuinely have nothing.
-            <span className="text-small text-ink-muted">{noPriceLabel(listing)}</span>
+            <span className="text-caption text-ink-muted">{noPriceLabel(listing)}</span>
           )}
         </p>
       </div>

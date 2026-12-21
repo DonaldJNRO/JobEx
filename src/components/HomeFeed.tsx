@@ -45,6 +45,7 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import { MapPin, Search, X } from "lucide-react";
 import AppStrip from "@/components/AppStrip";
 import MasonryFeed from "@/components/MasonryFeed";
+import Opening from "@/components/Opening";
 import FeedSkeleton from "@/components/FeedSkeleton";
 import { getPublicCatalogue, listingPlace, categoryOf, categoryLabelOf, getListingImage, getListingPriceParts, CATEGORY_IDS, CATEGORY_LABELS, Listing } from "@/lib/listings";
 import { getKnownCities, inCity, areaIndexFrom, type KnownCity } from "@/lib/listings";
@@ -208,6 +209,16 @@ export default function HomeFeed({
     return out;
   }, [listings, cities]);
 
+  // WHERE THE SENTENCE AT THE TOP SAYS THE PLACES ARE. The city's own name
+  // when one is chosen, which is almost always, and a phrase rather than
+  // "Everywhere" when none is: "107 places in Everywhere" is not English.
+  // Falls back to the picker's own label if a saved city id is no longer in
+  // the collection, which can happen to somebody who chose a city that was
+  // later renamed.
+  const whereLabel = city
+    ? cities.find((c) => c.id === city)?.name ?? "Lagos"
+    : "every city we cover";
+
   const pickCity = (id: string | null) => {
     setCity(id);
     try {
@@ -269,7 +280,12 @@ export default function HomeFeed({
     // sixty lazy images swapping in is several hundred of those scans, paid
     // for in dropped frames, on the one page that must never scroll badly.
     <div className="min-h-screen bg-surface">
-      <AppStrip />
+      {/* THE ONE LINE. See components/Opening.tsx for why a band exists here
+          at all, given that the comment below argues against one, and for why
+          the pixels it costs are not the pixels the filter bar gave back.
+          Counted from `feed`, the same array the wall renders, so the number
+          at the top and the number of tiles below it cannot disagree. */}
+      <Opening count={feed.length} where={whereLabel} />
 
       {/* ONE BAR, NOT A HERO.
           This was a 28px headline, a subtitle, a city row and a search box
@@ -400,6 +416,22 @@ export default function HomeFeed({
         />
       )}
 
+
+      {/* THE APP ASK, AND IT IS NO LONGER THE FIRST THING ON THE PAGE.
+          It sat above everything, so the first screen opened on a black pill
+          button and a yellow icon in a band of its own colour, directly over
+          the one line the page is built around. Nothing else on the site
+          competes with that line, and this did: a filled button is the
+          loudest thing a screen can carry and there is supposed to be at most
+          one of them, somewhere the eye arrives LAST.
+
+          It is the same strip, same dismissal, same one line with an X. It
+          now sits where an app ask belongs, under the places, so the people
+          who see it are the ones who scrolled the whole feed and might
+          actually want it. Airbnb's reasoning in the header above still
+          holds; it was only ever about the ask being ONE thing rather than
+          three, not about it being first. */}
+      <AppStrip />
 
       {/* THE STORY, THE TESTIMONIALS AND THE PARTNER LOGOS HAVE MOVED.
           They sat under the feed, which meant a visitor had to scroll past
