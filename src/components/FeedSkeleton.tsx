@@ -45,22 +45,25 @@ export default function FeedSkeleton() {
   const columns = useFeedColumns();
 
   return (
-    <div className="flex gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8" aria-busy="true" aria-live="polite">
+    <div className="flex gap-4 px-4 sm:gap-5 sm:px-6 lg:px-8" aria-busy="true" aria-live="polite">
       <span className="sr-only">Loading places</span>
       {waitingWall(columns).map((column, c) => (
-        <div key={c} className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-4">
+        <div key={c} className="flex min-w-0 flex-1 flex-col gap-4 sm:gap-5">
           {column.map((ratio, i) => (
             <div key={i} className="animate-pulse">
-              <div className="rounded-2xl bg-surface-sunken" style={{ aspectRatio: `1 / ${ratio}` }} />
+              {/* SQUARE, because the tile it stands in for is square now. A
+                  rounded placeholder replaced by a square photograph is a
+                  visible swap on every tile at once. */}
+              <div className="bg-surface-sunken" style={{ aspectRatio: `1 / ${ratio}` }} />
               {/* ListingCard's caption, line for line. */}
-              <div className="pt-2.5">
-                <div className="font-semibold text-body leading-snug">
+              <div className="pt-3">
+                <div className="font-medium text-body leading-snug">
                   <Bar width="w-3/4" />
                 </div>
                 <div className="mt-0.5 text-caption">
                   <Bar width="w-1/2" />
                 </div>
-                <div className="mt-1 text-small leading-snug">
+                <div className="mt-1 text-caption leading-snug">
                   <Bar width="w-1/3" />
                 </div>
               </div>
