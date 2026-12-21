@@ -28,8 +28,8 @@ export default function LegalPage({
     <div className="min-h-screen bg-surface">
       <div className="mx-auto max-w-2xl px-4 py-page sm:px-6">
         <header className="mb-section border-b border-line pb-stack">
-          <h1 className="text-display sm:text-hero font-medium tracking-tight text-ink">{title}</h1>
-          <p className="mt-2 text-small text-ink-faint">Last updated {updated}</p>
+          <h1 className="t-title text-ink">{title}</h1>
+          <p className="mt-2 text-body text-ink-faint">Last updated {updated}</p>
         </header>
 
         {/* The measure is capped by max-w-2xl above, which lands near 65
@@ -38,15 +38,7 @@ export default function LegalPage({
             [&>*] rather than a class on each child: the content below is
             prose, and prose should not be carrying layout classes. */}
         <div
-          className="
-            text-ink-body leading-[1.75]
-            [&>h2]:mt-stack [&>h2]:mb-2.5 [&>h2]:text-heading [&>h2]:font-semibold [&>h2]:text-ink
-            [&>h2]:scroll-mt-24
-            [&>p]:mb-4
-            [&>p:last-child]:mb-0
-            [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2
-            [&_strong]:text-ink [&_strong]:font-semibold
-          "
+          className="t-lead text-ink-body [&>h2]:mt-stack [&>h2]:mb-2.5 [&>h2]: [&>h2]:font-medium [&>h2]:text-ink [&>h2]:scroll-mt-24 [&>p]:mb-4 [&>p:last-child]:mb-0 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_strong]:text-ink [&_strong]:font-medium"
         >
           {children}
         </div>

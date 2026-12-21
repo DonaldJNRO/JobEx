@@ -112,7 +112,7 @@ export default function RoomGallery({
           <X size={18} />
         </button>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate font-bold text-ink">{room.name}</h2>
+          <h2 className="truncate font-medium text-ink">{room.name}</h2>
           {total > 1 && <p className="text-caption text-ink-muted">{at + 1} of {total}</p>}
         </div>
       </header>
@@ -173,7 +173,7 @@ export default function RoomGallery({
           </div>
         ))}
         {items.length === 0 && (
-          <p className="flex w-full items-center justify-center text-small text-ink-muted">
+          <p className="flex w-full items-center justify-center text-body text-ink-muted">
             No pictures of this room yet.
           </p>
         )}
@@ -195,7 +195,7 @@ export default function RoomGallery({
                   type="button"
                   aria-label={`Photo ${i + 1}`}
                   onClick={() => track.current?.scrollTo({ left: i * track.current.clientWidth, behavior: "smooth" })}
-                  className={`h-1.5 rounded-full transition-all ${i === at ? "w-5 bg-ink" : "w-1.5 bg-line-strong"}`}
+                  className={`h-1.5 transition-all ${i === at ?"w-5 bg-ink" : "w-1.5 bg-line-strong"}`}
                 />
               ))
             : <span className="text-caption text-ink-muted">{at + 1} of {items.length}</span>}
@@ -213,7 +213,7 @@ export default function RoomGallery({
           <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-muted">
             {room.cautionFee ? (
               <span>
-                <span className="font-semibold text-ink">{money(room.cautionFee, room.priceCurrency)}</span>
+                <span className="font-medium text-ink">{money(room.cautionFee, room.priceCurrency)}</span>
                 {room.cautionRefundable ? " refundable deposit" : " deposit"}
               </span>
             ) : null}
@@ -233,7 +233,7 @@ export default function RoomGallery({
             iPhone. */}
         <div className="mb-3 grid grid-cols-2 gap-2.5 [&>*]:min-w-0">
           <label className="block">
-            <span className="mb-1 block text-caption font-semibold text-ink">Check in</span>
+            <span className="mb-1 block text-caption font-medium text-ink">Check in</span>
             <input
               type="date"
               value={checkIn}
@@ -244,30 +244,30 @@ export default function RoomGallery({
                 // impossible pair on screen that the guest did not create.
                 if (checkOut && e.target.value && checkOut <= e.target.value) setCheckOut(dayAfter(e.target.value));
               }}
-              className="w-full min-w-0 appearance-none rounded-xl border border-line-strong bg-card px-3 py-2 text-body text-ink [&::-webkit-date-and-time-value]:text-left"
+              className="w-full min-w-0 appearance-none border border-line-strong bg-card px-3 py-2 text-body text-ink [&::-webkit-date-and-time-value]:text-left"
             />
             {/* iOS RENDERS AN EMPTY date INPUT AS NOTHING. No placeholder,
                 no dd/mm/yyyy, just a box, so the two most important
                 controls on this screen read as dead. Chrome draws its own
                 hint, which is why this looked fine until it was opened on a
                 phone. */}
-            {!checkIn && <span className="pointer-events-none -mt-9 block px-3 py-2.5 text-small text-ink-faint sm:hidden">Add a date</span>}
+            {!checkIn && <span className="pointer-events-none -mt-9 block px-3 py-2.5 text-body text-ink-faint sm:hidden">Add a date</span>}
           </label>
           <label className="block">
-            <span className="mb-1 block text-caption font-semibold text-ink">Check out</span>
+            <span className="mb-1 block text-caption font-medium text-ink">Check out</span>
             <input
               type="date"
               value={checkOut}
               min={checkIn ? dayAfter(checkIn) : todayISO()}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full min-w-0 appearance-none rounded-xl border border-line-strong bg-card px-3 py-2 text-body text-ink [&::-webkit-date-and-time-value]:text-left"
+              className="w-full min-w-0 appearance-none border border-line-strong bg-card px-3 py-2 text-body text-ink [&::-webkit-date-and-time-value]:text-left"
             />
-            {!checkOut && <span className="pointer-events-none -mt-9 block px-3 py-2.5 text-small text-ink-faint sm:hidden">Add a date</span>}
+            {!checkOut && <span className="pointer-events-none -mt-9 block px-3 py-2.5 text-body text-ink-faint sm:hidden">Add a date</span>}
           </label>
         </div>
 
         {quote.problem && (
-          <p className="mb-3 rounded-xl border border-alarm-line bg-alarm-bg px-3 py-2 text-caption text-alarm-ink" role="alert">
+          <p className="mb-3 border border-alarm-line bg-alarm-bg px-3 py-2 text-caption text-alarm-ink" role="alert">
             {quote.problem}
           </p>
         )}
@@ -277,7 +277,7 @@ export default function RoomGallery({
             is money the property takes and gives back, and putting it in the
             total would take it off a card nobody intended to. */}
         {quote.subtotal !== null && (
-          <div className="mb-3 space-y-1 border-t border-line pt-3 text-small">
+          <div className="mb-3 space-y-1 border-t border-line pt-3 text-body">
             <div className="flex justify-between">
               <span className="text-ink-muted">
                 {money(room.priceAmount ?? null, room.priceCurrency)} × {quote.nights} {quote.nights === 1 ? "night" : "nights"}
@@ -298,7 +298,7 @@ export default function RoomGallery({
 
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-heading font-medium text-ink">
+            <p className="text-body font-medium text-ink">
               {quote.subtotal !== null
                 ? money(quote.subtotal, room.priceCurrency)
                 : money(room.priceAmount ?? null, room.priceCurrency)}

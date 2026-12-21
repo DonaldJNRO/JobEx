@@ -6,7 +6,7 @@ import { cx } from "@/lib/ui-recipes";
  * seven, so half the loading states were silent to a screen reader.
  */
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cx("rounded-xl bg-surface-sunken animate-shimmer", className)} />;
+  return <div className={cx("bg-surface-sunken animate-shimmer", className)} />;
 }
 
 /** A block of loading rows. aria-busy is on the group, not each bar. */

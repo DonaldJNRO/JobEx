@@ -434,13 +434,13 @@ export default function BookingRequest({
         role="dialog"
         aria-modal="true"
         aria-label={sentId ? "Request sent" : `Ask ${business} to book`}
-        className="relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto bg-card rounded-t-3xl sm:rounded-3xl border border-line p-5 sm:p-6"
+        className="relative w-full sm:max-w-md max-h-[92dvh] overflow-y-auto bg-card sm: border border-line p-5 sm:p-6"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 w-11 h-11 inline-flex items-center justify-center text-ink-faint hover:text-ink rounded-xl"
+          className="absolute right-3 top-3 w-11 h-11 inline-flex items-center justify-center text-ink-faint hover:text-ink"
         >
           <X size={18} />
         </button>
@@ -452,8 +452,8 @@ export default function BookingRequest({
             <div className="w-12 h-12 rounded-full bg-primary/10 text-primary inline-flex items-center justify-center mb-3">
               <Check size={22} />
             </div>
-            <h2 className="text-title text-ink mb-2">You are booked</h2>
-            <p className="text-small text-ink-muted mb-1">
+            <h2 className="t-head text-ink mb-2">You are booked</h2>
+            <p className="text-body text-ink-muted mb-1">
               {business} has your booking for {date ? readableDate(date) : ""}{time ? ` at ${time}` : ""}.
             </p>
             {/* THE REAL CODE, OR AN HONEST WAIT.
@@ -464,15 +464,15 @@ export default function BookingRequest({
                 SAB-R-DEMO1. The two strings had nothing to do with
                 each other. */}
             {codeState.status === "ready" ? (
-              <div className="mb-4 rounded-2xl border border-line bg-surface-sunken px-4 py-3">
+              <div className="mb-4 border border-line bg-surface-sunken px-4 py-3">
                 <p className="text-caption text-ink-muted">Booking code</p>
-                <p className="text-title font-medium tracking-wide text-ink">{codeState.code}</p>
+                <p className="t-figure tracking-wide text-ink">{codeState.code}</p>
                 <p className="mt-1 text-caption text-ink-muted">
                   Show this when you arrive.{contact.includes("@") ? " We have emailed it to you." : ""}
                 </p>
               </div>
             ) : codeState.status === "waiting" ? (
-              <p className="text-small text-ink-muted mb-4" aria-live="polite">
+              <p className="text-body text-ink-muted mb-4" aria-live="polite">
                 Your booking code is being issued. It will appear here in a moment, and we are emailing it to you.
               </p>
             ) : (
@@ -480,7 +480,7 @@ export default function BookingRequest({
                  screen could not show the code in time, so it says that
                  rather than filling the gap with a string that matches
                  nothing. */
-              <p className="text-small text-ink-muted mb-4">
+              <p className="text-body text-ink-muted mb-4">
                 {/* WE PROMISED AN EMAIL TO SOMEBODY WHO GAVE A PHONE NUMBER.
                     The first real web booking left userEmail empty because
                     the guest typed 07838286994, and the screen still said
@@ -504,8 +504,8 @@ export default function BookingRequest({
           </div>
         ) : intent ? (
           <div className="pt-4">
-            <h2 className="text-title text-ink mb-1">Pay {business}</h2>
-            <p className="text-small text-ink-muted mb-4">
+            <h2 className="t-head text-ink mb-1">Pay {business}</h2>
+            <p className="text-body text-ink-muted mb-4">
               {/* READABLE HERE TOO. I fixed this on the review step an hour
                   ago and left the screen AFTER it, which is the last thing
                   somebody reads before a card. Sixth sibling missed today. */}
@@ -523,13 +523,13 @@ export default function BookingRequest({
             <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
               <Check size={22} className="text-primary" />
             </div>
-            <h2 className="text-title text-ink mb-2">Request sent</h2>
+            <h2 className="t-head text-ink mb-2">Request sent</h2>
             {/* The exact promise, and nothing beyond it. No "confirmed", no
                 "booked": the operator has not answered yet. */}
-            <p className="text-small text-ink-muted leading-relaxed">
+            <p className="text-body text-ink-muted leading-relaxed">
               They have 12 hours. We&rsquo;ll tell you when to pay.
             </p>
-            <dl className="mt-5 rounded-2xl bg-surface-sunken border border-line p-4 text-small">
+            <dl className="mt-5 bg-surface-sunken border border-line p-4 text-body">
               <div className="flex justify-between gap-4 py-1">
                 <dt className="text-ink-muted">What</dt><dd className="text-ink font-medium text-right">{offer}</dd>
               </div>
@@ -550,17 +550,17 @@ export default function BookingRequest({
             <p className="mt-5 text-caption text-ink-faint leading-relaxed">
               Want it on your phone? The Sabię app keeps this booking, and the
               rest of the trip, in one place.{" "}
-              <a href={APP_STORE_URL} className="font-semibold text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+              <a href={APP_STORE_URL} className="font-medium text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
                 Get the app
               </a>
             </p>
-            <button type="button" onClick={onClose} className="mt-5 w-full h-12 rounded-2xl bg-primary text-white font-semibold">
+            <button type="button" onClick={onClose} className="mt-5 w-full h-12 bg-primary text-white font-medium">
               Done
             </button>
           </div>
         ) : (
           <form onSubmit={submit} className="pt-4">
-            <h2 className="text-title text-ink mb-1">
+            <h2 className="t-head text-ink mb-1">
               {step === "when" ? (instant ? "Book now" : "Ask to book")
                 : step === "you" ? "Who is coming"
                 : "Check and confirm"}
@@ -572,8 +572,7 @@ export default function BookingRequest({
               {(["when", "you", "review"] as const).map((s2) => (
                 <span
                   key={s2}
-                  className={`h-1 flex-1 rounded-full transition-colors ${
-                    s2 === step ? "bg-action" : "bg-line"
+                  className={`h-1 flex-1 transition-colors ${ s2 === step ?"bg-action" : "bg-line"
                   }`}
                 />
               ))}
@@ -581,7 +580,7 @@ export default function BookingRequest({
             <p className="sr-only">
               Step {step === "when" ? 1 : step === "you" ? 2 : 3} of 3
             </p>
-            <p className="text-small text-ink-muted mb-1.5">
+            <p className="text-body text-ink-muted mb-1.5">
               {instant
                 // `why` ONLY WHEN IT ADDS SOMETHING. For an instant listing
                 // bookingTerms returns "Confirmed on the spot.", which this
@@ -597,7 +596,7 @@ export default function BookingRequest({
                 the one screen where somebody commits to turning up never
                 showed it. */}
             {address && (
-              <p className="flex items-start gap-1.5 text-small text-ink-muted mb-4">
+              <p className="flex items-start gap-1.5 text-body text-ink-muted mb-4">
                 <MapPin size={15} className="mt-0.5 shrink-0 text-ink-faint" />
                 <span>{address}</span>
               </p>
@@ -616,7 +615,7 @@ export default function BookingRequest({
             {step === "when" && (<>
             {offers.length > 1 ? (
               <label className="block mb-4">
-                <span className="block text-small font-semibold text-ink mb-1.5">What are you booking?</span>
+                <span className="block text-body font-medium text-ink mb-1.5">What are you booking?</span>
                 {/* OUR CHEVRON, not the browser's. A native select draws its
                     own arrow in a different place, at a different size and in a
                     different grey on every OS, hard against the right edge and
@@ -653,8 +652,8 @@ export default function BookingRequest({
                 </div>
               </label>
             ) : offers.length === 1 ? (
-              <div className={`mb-4 ${cardClass({ tone: "sunken", pad: "sm" })}`}>
-                <p className="text-small font-semibold text-ink">{offers[0].name}</p>
+              <div className={`mb-4 ${cardClass({ tone:"sunken", pad: "sm" })}`}>
+                <p className="text-body font-medium text-ink">{offers[0].name}</p>
                 {/* THROUGH THE CONVERTER. This branch, the one with a single
                     offer, called formatPriceWithCurrency directly and
                     printed the operator's own money: a guest in London was
@@ -662,7 +661,7 @@ export default function BookingRequest({
                     saying what that is. The branch beside it, for several
                     offers, had always converted. */}
                 {typeof offers[0].price === "number" && (
-                  <p className="text-small text-ink-muted">{priceFor(offers[0].price as number)}</p>
+                  <p className="text-body text-ink-muted">{priceFor(offers[0].price as number)}</p>
                 )}
               </div>
             ) : null}
@@ -680,7 +679,7 @@ export default function BookingRequest({
                 one component over, which I fixed there and not here. */}
             <div className="grid grid-cols-2 gap-3 mb-4 [&>*]:min-w-0">
               <label className="block min-w-0">
-                <span className="block text-small font-semibold text-ink mb-1.5">Date</span>
+                <span className="block text-body font-medium text-ink mb-1.5">Date</span>
                 {/* AN EMPTY DATE INPUT SHOWS NOTHING ON IOS. Desktop Chrome
                     draws dd/mm/yyyy; mobile Safari draws a blank box, so the
                     field read as broken next to the "Pick a time" beside it.
@@ -717,7 +716,7 @@ export default function BookingRequest({
                   be placed against a slot, and the operator was left to agree
                   an hour by message. */}
               <label className="block min-w-0">
-                <span className="block text-small font-semibold text-ink mb-1.5">Time</span>
+                <span className="block text-body font-medium text-ink mb-1.5">Time</span>
                 {slots.length > 0 ? (
                   // THE DAY DECIDES THE HOURS, so it cannot be asked for
                   // second. Which slots are open depends on the date: a
@@ -806,7 +805,7 @@ export default function BookingRequest({
                 for one person, and a party of four had no way to say so.
                 Mine, from wrapping the steps. */}
             <label className="block mb-4">
-              <span className="block text-small font-semibold text-ink mb-1.5">How many</span>
+              <span className="block text-body font-medium text-ink mb-1.5">How many</span>
               <input
                 type="number"
                 inputMode="numeric"
@@ -824,7 +823,7 @@ export default function BookingRequest({
             {/* ── step 2 of 3: who you are ─────────────────────────── */}
             {step === "you" && (<>
             <label className="block mb-4">
-              <span className="block text-small font-semibold text-ink mb-1.5">Your name</span>
+              <span className="block text-body font-medium text-ink mb-1.5">Your name</span>
               <input
                 type="text"
                 required
@@ -835,7 +834,7 @@ export default function BookingRequest({
             </label>
 
             <label className="block mb-4">
-              <span className="block text-small font-semibold text-ink mb-1.5">Email or phone</span>
+              <span className="block text-body font-medium text-ink mb-1.5">Email or phone</span>
               <input
                 type="text"
                 required
@@ -848,7 +847,7 @@ export default function BookingRequest({
             </label>
 
             <label className="block mb-5">
-              <span className="block text-small font-semibold text-ink mb-1.5">Anything they should know? <span className="font-normal text-ink-faint">Optional</span></span>
+              <span className="block text-body font-medium text-ink mb-1.5">Anything they should know? <span className="font-normal text-ink-faint">Optional</span></span>
               <textarea
                 rows={2}
                 value={note}
@@ -869,7 +868,7 @@ export default function BookingRequest({
                 again. The point of a review step is that nothing on it is
                 typing. */}
             {step === "review" && (<>
-              <div className="mb-5 overflow-hidden rounded-2xl border border-line">
+              <div className="mb-5 overflow-hidden border border-line">
                 {[
                   { label: "What", value: chosen?.name || offers[0]?.name || listing.businessName, to: "when" as const },
                   // READABLE, like everywhere else on this sheet. This printed the raw
@@ -885,7 +884,7 @@ export default function BookingRequest({
                   <div key={row.label} className={`${ROW.base} items-center border-b border-line last:border-0`}>
                     <div className="min-w-0 flex-1">
                       <p className="text-caption text-ink-muted">{row.label}</p>
-                      <p className="truncate text-small font-semibold text-ink">{row.value}</p>
+                      <p className="truncate text-body font-medium text-ink">{row.value}</p>
                     </div>
                     {/* type="button", or it submits the form it sits in. */}
                     <button
@@ -901,14 +900,14 @@ export default function BookingRequest({
 
             {money.display && dueNow !== null && dueNow !== total && (
               <div className="mb-2 flex items-baseline justify-between">
-                <span className="text-small text-ink">Pay now</span>
+                <span className="text-body text-ink">Pay now</span>
                 {/* THROUGH THE CONVERTER. This was the only money in the
                     sheet that bypassed it: a raw operator-currency number
                     with Nigerian digit grouping and no symbol at all, sat
                     directly above a "Full price" line that HAD been
                     converted. A London guest read "Pay now 326,900" over
                     "Full price £240". */}
-                <span className="text-heading font-semibold text-ink">{show(dueNow).display || money.display}</span>
+                <span className="text-body font-medium text-ink">{show(dueNow).display || money.display}</span>
               </div>
             )}
             {/* THE FEE, SAID OUT LOUD. The server adds it on every booking
@@ -919,11 +918,11 @@ export default function BookingRequest({
                 has no fee to disclose yet. */}
             {chargeable && (dueNow === null || dueNow === total) && (
               <div className="mb-2 space-y-1.5">
-                <div className="flex items-baseline justify-between text-small">
+                <div className="flex items-baseline justify-between text-body">
                   <span className="text-ink-muted">{chosen?.name || "Booking"}</span>
                   <span className="text-ink">{feeMoney.sub}</span>
                 </div>
-                <div className="flex items-baseline justify-between text-small">
+                <div className="flex items-baseline justify-between text-body">
                   <span className="text-ink-muted">
                     {feeLabel()}
                     {/* A fixed floor is not 5 percent, and saying "5%" over a
@@ -938,7 +937,7 @@ export default function BookingRequest({
 
             {money.display && (
               <div className="mb-5 flex items-baseline justify-between border-t border-line pt-2.5">
-                <span className="text-small text-ink-muted">
+                <span className="text-body text-ink-muted">
                   {dueNow !== null && dueNow !== total ? "Full price" : "Total"}
                 </span>
                 <span className="text-right">
@@ -947,7 +946,7 @@ export default function BookingRequest({
                       a date and no checkout, so there is no stay length to
                       total. Showing it bare reads as the price of the whole
                       booking. */}
-                  <span className="block text-title font-medium text-ink">
+                  <span className="t-figure block text-ink">
                     {money.display}
                     {/* THE UNIT, NOT THE NAME. This appended the offer's
                         own name to the figure, so a total read "£12 skate
@@ -956,7 +955,7 @@ export default function BookingRequest({
                         there are nights the figure is a bill, and the
                         breakdown above already shows the arithmetic. */}
                     {isRate && stayNights === 0 && priceUnit && (
-                      <span className="text-small font-normal text-ink-muted"> {priceUnitShort}</span>
+                      <span className="text-body font-normal text-ink-muted"> {priceUnitShort}</span>
                     )}
                   </span>
                   {/* WHAT THE TOTAL COVERS, when nothing says.
@@ -1017,8 +1016,8 @@ export default function BookingRequest({
                 protect the operator as much as the traveller; this is where
                 that protection is either real or decorative. */}
             {policy.length > 0 && (
-              <div className="mb-5 rounded-2xl bg-surface-sunken px-3.5 py-3">
-                <p className="text-caption font-semibold text-ink mb-1.5">
+              <div className="mb-5 bg-surface-sunken px-3.5 py-3">
+                <p className="text-caption font-medium text-ink mb-1.5">
                   {business}&apos;s booking terms
                 </p>
                 <ul className="space-y-1">
@@ -1032,7 +1031,7 @@ export default function BookingRequest({
             )}
 
             {error && (
-              <p className="mb-4 flex items-start gap-2 text-small text-alarm-ink bg-alarm-bg border border-alarm-line rounded-2xl px-3 py-2.5">
+              <p className="mb-4 flex items-start gap-2 text-body text-alarm-ink bg-alarm-bg border border-alarm-line px-3 py-2.5">
                 <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                 {error}
               </p>
@@ -1041,7 +1040,7 @@ export default function BookingRequest({
             <button
               type="submit"
               disabled={sending}
-              className="w-full h-13 min-h-[52px] rounded-2xl bg-primary text-white font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full h-13 min-h-[52px] bg-primary text-white font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {sending && <Loader2 size={16} className="animate-spin" />}
               {/* THE BUTTON SAYS WHAT HAPPENS NEXT. "Send request" above a

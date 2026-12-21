@@ -78,9 +78,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-small font-medium px-4 py-2 rounded-lg transition-all ${
-                    isActive
-                      ? "text-ink bg-surface-sunken"
+                  className={`text-body font-medium px-4 py-2 transition-all ${ isActive ?"text-ink bg-surface-sunken"
                       : "text-ink-muted hover:text-ink hover:bg-surface-sunken"
                   }`}
                 >
@@ -98,35 +96,35 @@ export default function Navbar() {
                   in the mobile menu, so a desktop visitor reached their own
                   bookings through Account or not at all; /trips would have
                   had the same problem the day it shipped. */}
-              <Link href="/trips" className="text-small font-medium text-ink-muted hover:text-ink px-3 py-2 transition-colors">
+              <Link href="/trips" className="text-body font-medium text-ink-muted hover:text-ink px-3 py-2 transition-colors">
                 Trips
               </Link>
-              <Link href="/bookings" className="text-small font-medium text-ink-muted hover:text-ink px-3 py-2 transition-colors">
+              <Link href="/bookings" className="text-body font-medium text-ink-muted hover:text-ink px-3 py-2 transition-colors">
                 Bookings
               </Link>
               <Link href="/account" className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
                 {userProfile?.profileImage ? (
-                  <Image src={userProfile.profileImage} alt="" width={32} height={32} className="rounded-full border border-line" />
+                  <Image src={userProfile.profileImage} alt="" width={32} height={32} className="border border-line" />
                 ) : (
                   <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
                     <User size={16} className="text-primary" />
                   </div>
                 )}
-                <span className="text-small font-medium text-ink-body">
+                <span className="text-body font-medium text-ink-body">
                   {userProfile?.fullName?.split(" ")[0] || "Account"}
                 </span>
               </Link>
               </>
             ) : !loading ? (
               <>
-                <Link href="/auth/login" className="text-small font-medium text-ink-muted hover:text-ink px-4 py-2 transition-colors">
+                <Link href="/auth/login" className="text-body font-medium text-ink-muted hover:text-ink px-4 py-2 transition-colors">
                   Log in
                 </Link>
                 {/* PURPLE, because purple is the action. This was gold, and
                     the button it leads to on the signup page was purple: the
                     same act, two colours, one tap apart. Gold is the bee's
                     colour and it stays an accent. */}
-                <Link href="/auth/signup" className="text-small font-semibold bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full transition-colors">
+                <Link href="/auth/signup" className="text-body font-medium bg-primary hover:bg-primary-dark text-white px-5 py-2.5 transition-colors">
                   Sign up
                 </Link>
               </>
@@ -154,7 +152,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`block text-small font-medium py-2.5 px-3 rounded-lg transition-colors ${isActive ? "text-ink bg-surface-sunken" : "text-ink-muted hover:text-ink"}`}
+                className={`block text-body font-medium py-2.5 px-3 transition-colors ${isActive ?"text-ink bg-surface-sunken" : "text-ink-muted hover:text-ink"}`}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -164,14 +162,14 @@ export default function Navbar() {
           <hr className="border-line my-2" />
           {user ? (
             <>
-              <Link href="/account" className="block text-small font-medium py-2.5 px-3 text-ink-muted hover:text-ink" onClick={() => setMobileOpen(false)}>My Account</Link>
-              <Link href="/trips" className="block text-small font-medium py-2.5 px-3 text-ink-muted hover:text-ink" onClick={() => setMobileOpen(false)}>Trips</Link>
-              <Link href="/bookings" className="block text-small font-medium py-2.5 px-3 text-ink-muted hover:text-ink" onClick={() => setMobileOpen(false)}>My Bookings</Link>
+              <Link href="/account" className="block text-body font-medium py-2.5 px-3 text-ink-muted hover:text-ink" onClick={() => setMobileOpen(false)}>My Account</Link>
+              <Link href="/trips" className="block text-body font-medium py-2.5 px-3 text-ink-muted hover:text-ink" onClick={() => setMobileOpen(false)}>Trips</Link>
+              <Link href="/bookings" className="block text-body font-medium py-2.5 px-3 text-ink-muted hover:text-ink" onClick={() => setMobileOpen(false)}>My Bookings</Link>
             </>
           ) : (
             <>
-              <Link href="/auth/login" className="block text-small font-medium py-2.5 px-3 text-ink-muted" onClick={() => setMobileOpen(false)}>Log in</Link>
-              <Link href="/auth/signup" className="block text-small font-semibold bg-primary hover:bg-primary-dark text-white text-center py-3 rounded-full mt-2" onClick={() => setMobileOpen(false)}>Sign up</Link>
+              <Link href="/auth/login" className="block text-body font-medium py-2.5 px-3 text-ink-muted" onClick={() => setMobileOpen(false)}>Log in</Link>
+              <Link href="/auth/signup" className="block text-body font-medium bg-primary hover:bg-primary-dark text-white text-center py-3 mt-2" onClick={() => setMobileOpen(false)}>Sign up</Link>
             </>
           )}
         </div>

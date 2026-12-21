@@ -65,7 +65,7 @@ export default function NowhereToListPost() {
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:px-6 sm:py-20">
         <Link
           href="/blog"
-          className="text-small text-text-muted underline underline-offset-4 hover:text-ink"
+          className="text-body text-text-muted underline underline-offset-4 hover:text-ink"
         >
           Back to writing
         </Link>
@@ -74,10 +74,10 @@ export default function NowhereToListPost() {
           <p className="text-caption uppercase tracking-[0.2em] text-text-muted">
             15 November 2026 · Field notes
           </p>
-          <h1 className={`${DISPLAY} mt-4 text-hero font-medium leading-[1.08] text-balance text-ink`}>
+          <h1 className={`t-title ${DISPLAY} mt-4 text-ink`}>
             We knocked on 88 doors in Lagos
           </h1>
-          <p className="mt-5 text-heading leading-[1.6] text-text-muted">
+          <p className="t-lead mt-5 text-text-muted">
             Twenty-three of our businesses are places to stay. Booking.com and Airbnb have a
             category for those. For the other sixty-eight, they have nothing at all.
           </p>
@@ -97,7 +97,7 @@ export default function NowhereToListPost() {
             once we had a hundred of them in one list.
           </p>
 
-          <h2 className={`${DISPLAY} mt-6 text-title font-medium text-ink`}>
+          <h2 className={`t-head ${DISPLAY} mt-6 text-ink`}>
             Most of a city is not a hotel
           </h2>
 
@@ -114,13 +114,13 @@ export default function NowhereToListPost() {
               {NOT_A_STAY.map((row) => (
                 <li key={row.group} className="flex items-baseline gap-4">
                   <span
-                    className={`${DISPLAY} w-9 shrink-0 text-right text-title font-medium tabular-nums text-primary`}
+                    className={`t-head ${DISPLAY} w-9 shrink-0 text-right tabular-nums text-primary`}
                   >
                     {row.n}
                   </span>
                   <span className="min-w-0">
-                    <span className="font-semibold text-ink">{row.group}</span>
-                    <span className="block text-small text-text-muted">{row.detail}</span>
+                    <span className="font-medium text-ink">{row.group}</span>
+                    <span className="block text-body text-text-muted">{row.detail}</span>
                   </span>
                 </li>
               ))}
@@ -140,7 +140,7 @@ export default function NowhereToListPost() {
             you book and pay for any of them</b>. They can be found. They cannot be reserved.
           </p>
 
-          <h2 className={`${DISPLAY} mt-6 text-title font-medium text-ink`}>
+          <h2 className={`t-head ${DISPLAY} mt-6 text-ink`}>
             Which is why it happens on Instagram
           </h2>
 
@@ -158,7 +158,7 @@ export default function NowhereToListPost() {
             It is what happens anywhere the supply is real and the rails are missing.
           </p>
 
-          <h2 className={`${DISPLAY} mt-6 text-title font-medium text-ink`}>
+          <h2 className={`t-head ${DISPLAY} mt-6 text-ink`}>
             The part we did not expect
           </h2>
 
@@ -177,8 +177,8 @@ export default function NowhereToListPost() {
             the reason the work has value.
           </p>
 
-          <div className={`${cardClass({ tone: "sunken", pad: "lg" })} mt-4`}>
-            <p className="m-0 text-small leading-[1.7] text-text-muted">
+          <div className={`${cardClass({ tone:"sunken", pad: "lg" })} mt-4`}>
+            <p className="m-0 text-body leading-[1.7] text-text-muted">
               <b className="text-ink">How these numbers were counted.</b> Taken from the live
               Sabię catalogue on 15 November 2026, using the same visibility filter the app
               uses: no test listings, nothing hidden from discovery, nothing inactive or

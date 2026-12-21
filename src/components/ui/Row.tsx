@@ -44,7 +44,7 @@ export default function Row({
       {leading && <div className="shrink-0">{leading}</div>}
       <div className="min-w-0 flex-1">
         <div className="text-body text-ink">{title}</div>
-        {subtitle && <div className="mt-0.5 text-small text-ink-muted">{subtitle}</div>}
+        {subtitle && <div className="mt-0.5 text-body text-ink-muted">{subtitle}</div>}
       </div>
       {trailing && <div className="shrink-0 text-right">{trailing}</div>}
       {action && <div className="shrink-0 self-center">{action}</div>}

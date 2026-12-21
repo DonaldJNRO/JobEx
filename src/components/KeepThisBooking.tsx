@@ -64,7 +64,7 @@ export default function KeepThisBooking({ email }: { email?: string | null }) {
 
   return (
     <div className={`${cardClass()} mt-4 text-left`}>
-      <p className="text-small font-semibold text-ink">Keep this booking</p>
+      <p className="text-body font-medium text-ink">Keep this booking</p>
       <p className="mt-1 text-caption leading-relaxed text-ink-muted">
         You booked as a guest, so this is saved to this browser only. Add a password and it stays
         yours on any device.

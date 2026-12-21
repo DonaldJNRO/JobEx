@@ -104,7 +104,7 @@ export default function ListingCard({
         // language of an app's settings screen, and it is the last piece of
         // card chrome that was still here after the border and the panel
         // background went.
-        className={`relative overflow-hidden bg-surface-sunken ${masonry ? "" : "aspect-[4/3]"}`}
+        className={`relative overflow-hidden bg-surface-sunken ${masonry ?"" : "aspect-[4/3]"}`}
         // THE BOX IS RESERVED BEFORE THE IMAGE ARRIVES. The ratio is stored on
         // the listing, so the tile is already the right height on the first
         // paint and the wall does not jump when the photos land. That is the

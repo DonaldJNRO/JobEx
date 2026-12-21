@@ -43,10 +43,10 @@ export default function BlogPage() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.08] text-ink`}>
+          <h1 className={`t-title ${DISPLAY} m-0 text-ink`}>
             Writing
           </h1>
-          <p className="mt-4 max-w-[58ch] text-heading leading-[1.6] text-text-muted">
+          <p className="t-lead mt-4 max-w-[58ch] text-text-muted">
             We register every business on Sabię in person, which means we end up knowing
             things about Lagos that are not written down anywhere. When one of them is worth
             your time, it goes here. Everything is counted rather than estimated, and we
@@ -57,23 +57,23 @@ export default function BlogPage() {
         <div className="mt-12 flex flex-col gap-5">
           {POSTS.map((post) => (
             <Link key={post.href} href={post.href} className="block no-underline">
-              <article className={`${cardClass({ pad: "lg", elevated: true })} transition-shadow`}>
+              <article className={`${cardClass({ pad:"lg", elevated: true })} transition-shadow`}>
                 <p className="m-0 text-caption uppercase tracking-[0.2em] text-text-muted">
                   {post.date} · {post.kicker}
                 </p>
-                <h2 className={`${DISPLAY} mt-3 mb-0 text-title font-medium leading-[1.2] text-ink`}>
+                <h2 className={`t-head ${DISPLAY} mt-3 mb-0 text-ink`}>
                   {post.title}
                 </h2>
                 <p className="mt-3 mb-0 text-body leading-[1.6] text-text-muted">
                   {post.standfirst}
                 </p>
-                <p className="mt-4 mb-0 text-small font-semibold text-primary">Read it</p>
+                <p className="mt-4 mb-0 text-body font-medium text-primary">Read it</p>
               </article>
             </Link>
           ))}
         </div>
 
-        <p className="mt-12 text-small text-text-muted">
+        <p className="mt-12 text-body text-text-muted">
           Every figure we state in public, and where it came from, is on our{" "}
           <Link href="/sources" className="text-primary underline underline-offset-[3px]">
             evidence page

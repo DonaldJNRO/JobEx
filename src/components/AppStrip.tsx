@@ -52,7 +52,7 @@ export default function AppStrip() {
         type="button"
         onClick={dismiss}
         aria-label="Dismiss"
-        className="w-9 h-9 -ml-2 shrink-0 inline-flex items-center justify-center text-ink-faint hover:text-ink rounded-lg"
+        className="w-9 h-9 -ml-2 shrink-0 inline-flex items-center justify-center text-ink-faint hover:text-ink"
       >
         <X size={16} />
       </button>
@@ -64,16 +64,16 @@ export default function AppStrip() {
 
           alt is empty on purpose: the line beside it already says "Get the
           app", and naming the icon too makes a screen reader say it twice. */}
-      <Image src="/images/sabie-app-icon.png" alt="" width={32} height={32} className="w-8 h-8 rounded-lg shrink-0" />
+      <Image src="/images/sabie-app-icon.png" alt="" width={32} height={32} className="w-8 h-8 shrink-0" />
       <div className="min-w-0 flex-1">
-        <p className="text-small font-semibold text-ink leading-tight">Get the app</p>
+        <p className="text-body font-medium text-ink leading-tight">Get the app</p>
         <p className="text-caption text-ink-muted leading-tight truncate">Plan the whole trip with your crew</p>
       </div>
       <a
         href={APP_STORE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="shrink-0 px-4 h-9 inline-flex items-center rounded-full bg-primary text-white text-small font-semibold"
+        className="shrink-0 px-4 h-9 inline-flex items-center bg-primary text-white text-body font-medium"
       >
         Get
       </a>

@@ -8,16 +8,16 @@ export default function NotFound() {
         <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
           <MapPin size={36} className="text-primary" />
         </div>
-        <h1 className="text-hero font-medium text-ink mb-2">404</h1>
-        <h2 className="text-title font-medium text-ink mb-2">Page not found</h2>
+        <h1 className="t-title text-ink mb-2">404</h1>
+        <h2 className="t-head text-ink mb-2">Page not found</h2>
         <p className="text-text-muted max-w-md mx-auto mb-8">
           Looks like this page went on a trip without telling us. Let&apos;s get you back on track.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/" className="bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-3 rounded-full transition-colors">
+          <Link href="/" className="bg-primary hover:bg-primary-dark text-white font-medium px-6 py-3 transition-colors">
             Go Home
           </Link>
-          <Link href="/" className="bg-surface-sunken hover:bg-line/40 font-semibold px-6 py-3 rounded-full transition-colors">
+          <Link href="/" className="bg-surface-sunken hover:bg-line/40 font-medium px-6 py-3 transition-colors">
             Explore Listings
           </Link>
         </div>

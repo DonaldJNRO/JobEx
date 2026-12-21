@@ -98,7 +98,7 @@ export default function AccountPage() {
   return (
     <main className="min-h-screen bg-surface">
       <div className="mx-auto max-w-2xl px-4 py-8">
-        <h1 className="text-title font-medium tracking-tight text-ink">Account</h1>
+        <h1 className="t-head text-ink">Account</h1>
 
         {/* WHO YOU ARE, and the first thing on the page you can change. */}
         <section className={`mt-6 ${cardClass()}`}>
@@ -112,7 +112,7 @@ export default function AccountPage() {
                 className="h-16 w-16 rounded-full object-cover"
               />
             ) : (
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-title font-medium text-primary">
+              <span className="t-head flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
                 {initial}
               </span>
             )}
@@ -139,11 +139,11 @@ export default function AccountPage() {
               </div>
             ) : (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-heading font-bold text-ink">{userProfile?.fullName || "Add your name"}</p>
+                <p className="text-body truncate font-medium text-ink">{userProfile?.fullName || "Add your name"}</p>
                 {userProfile?.handle && (
-                  <p className="truncate font-mono text-small text-ink-muted">{userProfile.handle}</p>
+                  <p className="truncate font-mono text-body text-ink-muted">{userProfile.handle}</p>
                 )}
-                <p className="truncate text-small text-ink-muted">{user.email}</p>
+                <p className="truncate text-body text-ink-muted">{user.email}</p>
               </div>
             )}
 
@@ -152,7 +152,7 @@ export default function AccountPage() {
                 type="button"
                 onClick={save}
                 disabled={saving}
-                className="shrink-0 rounded-xl bg-primary px-4 py-2.5 font-semibold text-white disabled:opacity-50"
+                className="shrink-0 bg-primary px-4 py-2.5 font-medium text-white disabled:opacity-50"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save"}
               </button>
@@ -161,7 +161,7 @@ export default function AccountPage() {
                 type="button"
                 onClick={() => setEditing(true)}
                 aria-label="Edit your profile"
-                className="shrink-0 rounded-xl p-2.5 text-ink-muted hover:bg-surface-sunken"
+                className="shrink-0 p-2.5 text-ink-muted hover:bg-surface-sunken"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -169,7 +169,7 @@ export default function AccountPage() {
           </div>
 
           {saved && (
-            <p className="mt-3 inline-flex items-center gap-1.5 text-small text-settled-ink">
+            <p className="mt-3 inline-flex items-center gap-1.5 text-body text-settled-ink">
               <Check className="h-4 w-4" /> Saved
             </p>
           )}
@@ -186,8 +186,8 @@ export default function AccountPage() {
             no way to disagree: somebody Nigerian living in London got the
             wrong one and could do nothing about it. */}
         <section className={`mt-5 ${cardClass()}`}>
-          <h2 className="font-bold text-ink">Show prices in</h2>
-          <p className="mt-1 text-small text-ink-muted">
+          <h2 className="font-medium text-ink">Show prices in</h2>
+          <p className="mt-1 text-body text-ink-muted">
             Operators set their own prices. We convert them so you can compare.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -217,8 +217,8 @@ export default function AccountPage() {
             writes, so changing it in either place changes it in both. */}
         {cities.length > 0 && (
           <section className={`mt-5 ${cardClass()}`}>
-            <h2 className="font-bold text-ink">Your city</h2>
-            <p className="mt-1 text-small text-ink-muted">
+            <h2 className="font-medium text-ink">Your city</h2>
+            <p className="mt-1 text-body text-ink-muted">
               We go deep in a few places rather than thin everywhere.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -246,7 +246,7 @@ export default function AccountPage() {
           </section>
         )}
 
-        <nav className={`mt-5 overflow-hidden ${cardClass({ pad: "none" })}`}>
+        <nav className={`mt-5 overflow-hidden ${cardClass({ pad:"none" })}`}>
           {[
             { icon: Calendar, label: "Your bookings", href: "/bookings", hint: "Codes, dates and receipts" },
             { icon: MessageSquare, label: "Your trips", href: "/trips", hint: "Plan with the people coming" },
@@ -259,8 +259,8 @@ export default function AccountPage() {
             >
               <Icon className="h-5 w-5 shrink-0 text-primary" />
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold text-ink">{label}</span>
-                <span className="block text-small text-ink-muted">{hint}</span>
+                <span className="block font-medium text-ink">{label}</span>
+                <span className="block text-body text-ink-muted">{hint}</span>
               </span>
             </Link>
           ))}

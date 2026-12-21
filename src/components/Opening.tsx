@@ -55,7 +55,7 @@ export default function Opening({ count, where }: { count: number; where: string
           max-w in `ch` rather than pixels, so the measure holds at both sizes
           without a second number: roughly 13 characters a line on a phone and
           16 on a desktop, which is two to three lines of sentence either way. */}
-      <h1 className="max-w-[16ch] text-balance text-hero font-medium leading-[1.02] tracking-[-0.02em] text-ink sm:text-monument">
+      <h1 className="t-statement max-w-[16ch] text-ink">
         We book the places the booking platforms overlooked.
       </h1>
 

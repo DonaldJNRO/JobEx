@@ -33,7 +33,7 @@ import { waitingWall } from "@/lib/feed-columns";
 /** One line of the caption: a grey bar exactly one line box tall. */
 function Bar({ width }: { width: string }) {
   return (
-    <span className={`inline-block ${width} rounded bg-surface-sunken align-middle`}>
+    <span className={`inline-block ${width} bg-surface-sunken align-middle`}>
       {/* A non-breaking space, not a height. The bar is as tall as a line of
           the type it stands in, whatever that type is set to. */}
       &nbsp;

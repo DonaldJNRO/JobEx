@@ -161,14 +161,14 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             {/* 4/3 on a phone, matching the hero and loading.tsx. This was
                 2.2/1 against a hero of 4/3, so the page reflowed the moment
                 the content arrived. */}
-            <div className="aspect-[4/3] sm:aspect-[2.5/1] rounded-2xl bg-surface-sunken animate-shimmer" />
+            <div className="aspect-[4/3] sm:aspect-[2.5/1] bg-surface-sunken animate-shimmer" />
             <div className="grid lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-4">
-                <div className="h-8 w-2/3 rounded-lg bg-surface-sunken" />
-                <div className="h-4 w-1/3 rounded-lg bg-surface-sunken" />
-                <div className="h-32 rounded-xl bg-surface-sunken" />
+                <div className="h-8 w-2/3 bg-surface-sunken" />
+                <div className="h-4 w-1/3 bg-surface-sunken" />
+                <div className="h-32 bg-surface-sunken" />
               </div>
-              <div className="h-64 rounded-2xl bg-surface-sunken" />
+              <div className="h-64 bg-surface-sunken" />
             </div>
           </div>
         </div>
@@ -186,9 +186,9 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
             <MapPin size={32} className="text-primary/40" />
           </div>
-          <h2 className="text-title font-medium text-ink">Listing not found</h2>
+          <h2 className="t-head text-ink">Listing not found</h2>
           <p className="text-text-muted mt-2">This listing may have been removed.</p>
-          <Link href="/" className="inline-flex items-center gap-2 mt-6 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary-dark transition-colors">
+          <Link href="/" className="inline-flex items-center gap-2 mt-6 bg-primary text-white px-6 py-3 font-medium hover:bg-primary-dark transition-colors">
             Browse Listings
           </Link>
         </div>
@@ -319,7 +319,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
           names it up here, and the price stops being the cheapest of
           everything and becomes the price of that thing. */}
       {pickedOffer ? (
-        <p className="text-small text-ink-muted mb-1">{pickedOffer}</p>
+        <p className="text-body text-ink-muted mb-1">{pickedOffer}</p>
       ) : null}
       {/* "from" WHEN IT IS A FLOOR. The figure was identical whether it was
           the cheapest of seventeen things or the price of the one thing they
@@ -328,11 +328,11 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
         {/* The word "from" comes from the price itself, which already knows
             whether this figure is a floor or the whole thing. Saying it
             again here is what produced "from from £4.50". */}
-        <span className="text-display font-medium text-ink">
+        <span className="t-figure text-ink">
           {pickedPrice ?? (priceBits.amount ? `${priceBits.from ? "from " : ""}${priceBits.amount}` : price)}
         </span>
       </div>
-      <p className="text-small text-ink-muted mb-6">{priceUnit || "\u00A0"}</p>
+      <p className="text-body text-ink-muted mb-6">{priceUnit || "\u00A0"}</p>
       <>
           {/* BOOK FINISHES HERE. It used to be a link to the App Store, which
               asked a guest who arrived from an Instagram bio to install an app
@@ -404,7 +404,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                 src={images[currentImage]}
                 alt={name}
                 fill
-                className={`object-cover transition-all duration-700 ${imageLoaded ? "scale-100 blur-0" : "scale-105 blur-sm"}`}
+                className={`object-cover transition-all duration-700 ${imageLoaded ?"scale-100 blur-0" : "scale-105 blur-sm"}`}
                 priority
                 sizes="100vw"
                 onLoad={() => setImageLoaded(true)}
@@ -450,7 +450,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
 
             {/* Image dots */}
             {images.length > 1 && (
-              <div className="absolute bottom-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 flex items-center gap-1 rounded-full bg-black/40 px-2 py-1.5 backdrop-blur-sm">
+              <div className="absolute bottom-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 flex items-center gap-1 bg-black/40 px-2 py-1.5 backdrop-blur-sm">
                 {images.slice(0, 8).map((_, i) => (
                   <button
                     key={i}
@@ -460,7 +460,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                     className="group/dot p-1.5"
                   >
                     <span
-                      className={`block h-1.5 rounded-full transition-all duration-300 ${i === currentImage ? "bg-white w-5" : "bg-white/50 w-1.5 group-hover/dot:bg-white/80"}`}
+                      className={`block h-1.5 transition-all duration-300 ${i === currentImage ?"bg-white w-5" : "bg-white/50 w-1.5 group-hover/dot:bg-white/80"}`}
                     />
                   </button>
                 ))}
@@ -489,9 +489,9 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                     costing you the corner of the photograph. The same word is
                     already a chip directly below the fold on this page, and
                     it is on the card you tapped to get here. */}
-                <h1 className="text-display sm:text-hero font-medium leading-[1.05] text-white">{name}</h1>
+                <h1 className="t-title text-white">{name}</h1>
                 {location && (
-                  <p className="text-white/90 text-small mt-1.5 flex items-center gap-1.5">
+                  <p className="text-white/90 text-body mt-1.5 flex items-center gap-1.5">
                     <MapPin size={14} /> {location}
                   </p>
                 )}
@@ -514,7 +514,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             drop shadow. That is the same mistake the rail had down the left
             of the home page. A hairline is enough to say "this is a panel",
             and the one gold button inside it is what says "press here". */}
-        <div className="bg-surface rounded-xl border border-line p-6">
+        <div className="bg-surface border border-line p-6">
           {bookingBlock}
         </div>
       </div>
@@ -538,7 +538,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             {(type || location) && (
               <div className="flex flex-wrap gap-2 reveal">
                 {type && (
-                  <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-caption font-semibold px-3.5 py-2 rounded-xl">
+                  <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-caption font-medium px-3.5 py-2">
                     <Globe size={12} /> {type}
                   </span>
                 )}
@@ -548,7 +548,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             {/* Description */}
             {listing.description && (
               <div className="reveal">
-                <h2 className="text-title font-medium text-ink mb-4">About this place</h2>
+                <h2 className="t-head text-ink mb-4">About this place</h2>
                 {/* CLAMPED, WITH A WAY DOWN. 28 of 60 descriptions run past
                     300 characters and one ran the full length of the page,
                     which pushes the menu, the hours and the map below where
@@ -557,8 +557,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                     worth reading, and it is not worth losing the rest of
                     the page to. Expanded, it stays expanded. */}
                 <p
-                  className={`text-ink-body leading-[1.8] whitespace-pre-line ${
-                    showAllDescription ? "" : "line-clamp-6"
+                  className={`text-ink-body leading-[1.8] whitespace-pre-line ${ showAllDescription ?"" : "line-clamp-6"
                   }`}
                 >
                   {listing.description}
@@ -567,7 +566,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                   <button
                     type="button"
                     onClick={() => setShowAllDescription(true)}
-                    className="mt-3 text-small font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+                    className="mt-3 text-body font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
                   >
                     Show more
                   </button>
@@ -578,16 +577,16 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             {/* Amenities */}
             {amenities.length > 0 && (
               <div className="reveal">
-                <h2 className="text-title font-medium text-ink mb-5">What this place offers</h2>
+                <h2 className="t-head text-ink mb-5">What this place offers</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {amenities.slice(0, 12).map((a) => {
                     const IconComp = AMENITY_ICONS[a.toLowerCase()] || Check;
                     return (
-                      <div key={a} className="flex items-center gap-3 p-3.5 rounded-xl bg-card border border-line group hover:border-secondary/20 transition-colors">
-                        <div className="w-9 h-9 rounded-lg bg-primary/12 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <div key={a} className="flex items-center gap-3 p-3.5 bg-card border border-line group hover:border-secondary/20 transition-colors">
+                        <div className="w-9 h-9 bg-primary/12 flex items-center justify-center group-hover:scale-110 transition-transform">
                           <IconComp size={16} className="text-primary" />
                         </div>
-                        <span className="text-small font-medium text-ink">{amenityLabel(a)}</span>
+                        <span className="text-body font-medium text-ink">{amenityLabel(a)}</span>
                       </div>
                     );
                   })}
@@ -653,9 +652,9 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                 than no map at all. */}
             {placeMap && (
               <div className="reveal">
-                <h2 className="text-title font-medium text-ink mb-1">Where you will be</h2>
-                <p className="mb-4 text-small text-ink-muted">{placeMap.label}</p>
-                <div className="overflow-hidden rounded-2xl border border-line bg-surface-sunken">
+                <h2 className="t-head text-ink mb-1">Where you will be</h2>
+                <p className="mb-4 text-body text-ink-muted">{placeMap.label}</p>
+                <div className="overflow-hidden border border-line bg-surface-sunken">
                   <iframe
                     src={placeMap.embedSrc}
                     title={`Map of ${listing.businessName || "this place"}`}
@@ -668,7 +667,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                   href={placeMap.mapsHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-2 text-small font-semibold text-secondary-ink underline underline-offset-4"
+                  className="mt-3 inline-flex items-center gap-2 text-body font-medium text-secondary-ink underline underline-offset-4"
                 >
                   <MapPin size={15} /> Open in maps
                 </a>
@@ -677,20 +676,20 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
 
             {(openingWeek.length > 0 || style || visitLine) && (
               <div className="reveal">
-                <h2 className="text-title font-medium text-ink mb-5">Good to know</h2>
+                <h2 className="t-head text-ink mb-5">Good to know</h2>
 
-                <div className={`divide-y divide-line ${cardClass({ pad: "none" })}`}>
+                <div className={`divide-y divide-line ${cardClass({ pad:"none" })}`}>
                   {visitLine && (
                     <div className="flex items-start gap-3 p-4">
                       <Shield size={16} className="text-primary shrink-0 mt-0.5" />
-                      <span className="text-small text-ink">{visitLine}</span>
+                      <span className="text-body text-ink">{visitLine}</span>
                     </div>
                   )}
 
                   {style && (
                     <div className="flex items-start gap-3 p-4">
                       <Users size={16} className="text-primary shrink-0 mt-0.5" />
-                      <span className="text-small text-ink">{style}</span>
+                      <span className="text-body text-ink">{style}</span>
                     </div>
                   )}
 
@@ -698,21 +697,21 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                     <div className="p-4">
                       <div className="flex items-center gap-3 mb-3">
                         <Clock size={16} className="text-primary shrink-0" />
-                        <span className="text-small font-semibold text-ink">Opening hours</span>
+                        <span className="text-body font-medium text-ink">Opening hours</span>
                         {/* Only when we can actually tell. `null` means the
                             document says nothing about today, and rendering
                             that as "Closed" would send somebody to a locked
                             door on a day the place was open. */}
                         {isOpenNow === true && (
-                          <span className="text-caption font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Open now</span>
+                          <span className="text-caption font-medium text-primary bg-primary/10 px-2 py-0.5">Open now</span>
                         )}
                         {isOpenNow === false && (
-                          <span className="text-caption font-semibold text-ink-muted bg-surface-sunken px-2 py-0.5 rounded-full">Closed now</span>
+                          <span className="text-caption font-medium text-ink-muted bg-surface-sunken px-2 py-0.5">Closed now</span>
                         )}
                       </div>
                       <dl className="space-y-1.5">
                         {openingWeek.map((row) => (
-                          <div key={row.day} className="flex justify-between gap-4 text-small">
+                          <div key={row.day} className="flex justify-between gap-4 text-body">
                             <dt className="text-text-muted">{row.label}</dt>
                             <dd className={row.closed ? "text-ink-muted" : "text-ink font-medium"}>{row.hours}</dd>
                           </div>
@@ -740,7 +739,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                   href={listing.menuPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-small font-semibold text-primary hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-2.5 text-body font-medium text-primary hover:underline underline-offset-4"
                 >
                   <Download size={16} /> See the menu
                 </a>
@@ -750,7 +749,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
 
           {/* Sidebar — Booking Card */}
           <div className="min-w-0 lg:col-span-1">
-            <div className="sticky top-24 bg-surface rounded-xl border border-line p-7">
+            <div className="sticky top-24 bg-surface border border-line p-7">
               {/* The sidebar carries it too, always. Where there is a list
                   the button delegates to the list rather than competing
                   with it, so one control is still the whole truth. */}
@@ -760,11 +759,11 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
               </div>
 
               {/* Quick info */}
-              <div className="space-y-4 text-small">
+              <div className="space-y-4 text-body">
                 {type && (
                   <div className="flex justify-between">
                     <span className="text-text-muted">Type</span>
-                    <span className="font-semibold text-ink text-right max-w-[60%]">{type}</span>
+                    <span className="font-medium text-ink text-right max-w-[60%]">{type}</span>
                   </div>
                 )}
               </div>
@@ -827,14 +826,13 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
       {listing && (
         <>
         <div
-          className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-transform duration-200 lg:hidden ${
-            priceGone ? "translate-y-0" : "translate-y-full"
+          className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-transform duration-200 lg:hidden ${ priceGone ?"translate-y-0" : "translate-y-full"
           }`}
           aria-hidden={!priceGone}
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="truncate text-heading font-medium leading-tight text-ink">
+              <p className="text-body truncate font-medium text-ink">
                 {pickedPrice ?? (priceBits.amount ? `${priceBits.from ? "from " : ""}${priceBits.amount}` : price)}
               </p>
               {/* WHAT THE FIGURE COVERS, which is the thing "£466 total"

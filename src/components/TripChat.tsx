@@ -171,18 +171,18 @@ export default function TripChat({
           {messages === null && (
             <div className="space-y-2" aria-busy="true">
               {[0, 1, 2].map((i) => (
-                <div key={i} className={`h-9 w-2/5 rounded-2xl bg-surface-sunken animate-shimmer ${i === 1 ? "ml-auto" : ""}`} />
+                <div key={i} className={`h-9 w-2/5 bg-surface-sunken animate-shimmer ${i === 1 ?"ml-auto" : ""}`} />
               ))}
             </div>
           )}
 
           {messages?.length === 0 && (
             <div className="mx-auto max-w-xs py-section text-center">
-              <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full text-heading font-bold ${avatar.tint}`}>
+              <span className={`text-body mx-auto flex h-14 w-14 items-center justify-center rounded-full font-medium ${avatar.tint}`}>
                 {avatar.initials}
               </span>
-              <p className="mt-4 font-semibold text-ink">{trip.title}</p>
-              <p className="mt-1.5 text-small leading-relaxed text-ink-muted">
+              <p className="mt-4 font-medium text-ink">{trip.title}</p>
+              <p className="mt-1.5 text-body leading-relaxed text-ink-muted">
                 {trip.kind === "chat"
                   // A one-to-one has nobody to add and no itinerary behind
                   // it, so neither trip sentence is true in one.
@@ -231,16 +231,14 @@ export default function TripChat({
                       {new Date(day).toLocaleDateString(undefined, { day: "numeric", month: "long" })}
                     </p>
                   )}
-                  <div className={`flex ${mine ? "justify-end" : "justify-start"} ${grouped ? "-mt-1" : ""}`}>
+                  <div className={`flex ${mine ?"justify-end" : "justify-start"} ${grouped ? "-mt-1" : ""}`}>
                     <div
-                      className={`max-w-[70%] rounded-2xl px-3.5 py-2 ${
-                        mine
-                          ? "bg-primary text-white rounded-br-md"
-                          : "bg-card text-ink shadow-sm rounded-bl-md"
+                      className={`max-w-[70%] px-3.5 py-2 ${ mine ?"bg-primary text-white"
+                          : "bg-card text-ink shadow-sm"
                       }`}
                     >
                       {!mine && !grouped && (
-                        <p className="mb-0.5 text-caption font-semibold text-ink-muted">{m.senderName}</p>
+                        <p className="mb-0.5 text-caption font-medium text-ink-muted">{m.senderName}</p>
                       )}
                       {/* THE MOMENT ITSELF, not a sentence about one.
                           Both cameras fired at once: the back is the scene,
@@ -250,7 +248,7 @@ export default function TripChat({
                           saying that. */}
                       {m.moment ? (
                         <>
-                          <div className="relative overflow-hidden rounded-xl">
+                          <div className="relative overflow-hidden">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={m.moment.backImageUrl ?? m.moment.frontImageUrl ?? ""}
@@ -264,7 +262,7 @@ export default function TripChat({
                                 src={m.moment.frontImageUrl}
                                 alt=""
                                 loading="lazy"
-                                className="absolute left-2 top-2 h-20 w-16 rounded-lg border-2 border-white/80 object-cover shadow"
+                                className="absolute left-2 top-2 h-20 w-16 border-2 border-white/80 object-cover shadow"
                               />
                             )}
                           </div>
@@ -275,12 +273,12 @@ export default function TripChat({
                           )}
                         </>
                       ) : (
-                        <p className={`whitespace-pre-wrap break-words leading-relaxed ${m.pending ? "opacity-70" : ""}`}>
+                        <p className={`whitespace-pre-wrap break-words leading-relaxed ${m.pending ?"opacity-70" : ""}`}>
                           {withBold(m.text)}
                         </p>
                       )}
-                      <div className={`mt-0.5 flex items-center gap-1 ${mine ? "justify-end" : "justify-start"}`}>
-                        <span className={`text-caption tabular-nums ${mine ? "text-white/60" : "text-ink-faint"}`}>
+                      <div className={`mt-0.5 flex items-center gap-1 ${mine ?"justify-end" : "justify-start"}`}>
+                        <span className={`text-caption tabular-nums ${mine ?"text-white/60" : "text-ink-faint"}`}>
                           {timeOf(m)}
                         </span>
                         {/* FOUR STATES, NOT TWO. Sending, failed, delivered,
@@ -292,7 +290,7 @@ export default function TripChat({
                           <button
                             type="button"
                             onClick={() => retry(m.clientMessageId as string)}
-                            className="text-caption font-semibold text-white underline underline-offset-2"
+                            className="text-caption font-medium text-white underline underline-offset-2"
                           >
                             Not sent. Tap to retry
                           </button>
@@ -335,7 +333,7 @@ export default function TripChat({
           onChange={(e) => setDraft(e.target.value)}
           placeholder={`Message ${trip.title}`}
           aria-label="Write a message"
-          className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-ink-faint"
+          className="min-w-0 flex-1 border border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-ink-faint"
         />
         {trip.kind === "trip" && !bieThread && (
           <button
@@ -344,7 +342,7 @@ export default function TripChat({
             disabled={!draft.trim() || asking}
             aria-label="Ask Bie"
             title="Ask Bie"
-            className="shrink-0 rounded-xl border border-line px-3 text-ink-muted hover:text-ink disabled:opacity-40"
+            className="shrink-0 border border-line px-3 text-ink-muted hover:text-ink disabled:opacity-40"
           >
             <Sparkles className="h-5 w-5" />
           </button>
@@ -353,7 +351,7 @@ export default function TripChat({
           type="submit"
           disabled={!draft.trim()}
           aria-label="Send"
-          className="shrink-0 rounded-xl bg-primary px-4 text-white disabled:opacity-40"
+          className="shrink-0 bg-primary px-4 text-white disabled:opacity-40"
         >
           <Send className="h-5 w-5" />
         </button>
@@ -368,7 +366,7 @@ export function NoTripPicked() {
     <div className="flex min-h-0 flex-1 items-center justify-center bg-surface">
       <div className="text-center">
         <MessageSquare className="mx-auto h-10 w-10 text-ink-faint/40" />
-        <p className="mt-3 text-small text-ink-muted">Pick a trip to open its chat.</p>
+        <p className="mt-3 text-body text-ink-muted">Pick a trip to open its chat.</p>
       </div>
     </div>
   );

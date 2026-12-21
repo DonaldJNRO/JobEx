@@ -41,13 +41,12 @@ export default function BookingFields({ booking }: { booking: TravellerBooking }
   ];
 
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 text-small">
+    <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 text-body">
       {rows.map((row) => (
         <div key={row.label} className="contents">
           <dt className="text-text-muted">{row.label}</dt>
           <dd
-            className={`m-0 text-right font-semibold ${
-              row.value ? "text-ink" : "text-ink-faint font-normal"
+            className={`m-0 text-right font-medium ${ row.value ?"text-ink" : "text-ink-faint font-normal"
             } ${row.mono && row.value ? "font-mono tracking-wide" : ""}`}
           >
             {row.value || row.missing}

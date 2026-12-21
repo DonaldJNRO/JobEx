@@ -191,7 +191,7 @@ function CommissionChart({ rows }: { rows: MonthRow[] }) {
           </text>
         </svg>
       </div>
-      <figcaption className="mt-3 text-small leading-[1.6] text-ink-muted">
+      <figcaption className="mt-3 text-body leading-[1.6] text-ink-muted">
         Commission revenue a month, December 2026 to November 2029. The dotted lines are
         Decembers, where the seasonality multiplier is 2.2. The twelve multipliers average
         exactly 1.00, so the shape is seasonal and not growth smuggled in.
@@ -338,16 +338,16 @@ export default function ModelStudio() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[760px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.06] text-balance text-ink`}>
+          <h1 className={`t-title ${DISPLAY} m-0 text-ink`}>
             The model
           </h1>
-          <p className="mt-5 max-w-[46ch] text-heading leading-[1.5] text-ink-muted">
+          <p className="t-lead mt-5 max-w-[46ch]">
             Three years of it, and every assumption is yours to change.
           </p>
           <p className="mt-5 max-w-[62ch] text-body leading-[1.7] text-ink-body">
             Change anything below and the whole thirty-six months recompute. Nothing is
             hidden, nothing is rounded to flatter us, and{" "}
-            <b className="font-semibold text-ink">
+            <b className="font-medium text-ink">
               {noDataCount} of these inputs are figures nobody has
             </b>
             , us included. Those are marked.
@@ -356,7 +356,7 @@ export default function ModelStudio() {
 
         {/* ── 1. the scenario switch ── */}
         <section className="mt-14">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             Pick a scenario
           </h2>
           <p className="mt-3 max-w-[62ch] text-body leading-[1.7] text-ink-body">
@@ -388,7 +388,7 @@ export default function ModelStudio() {
             ) : null}
           </div>
           {!pristine ? (
-            <p className="mt-3 m-0 text-small text-ink-muted">
+            <p className="mt-3 m-0 text-body text-ink-muted">
               You have changed something, so these are your numbers rather than ours.
             </p>
           ) : null}
@@ -396,7 +396,7 @@ export default function ModelStudio() {
 
         {/* ── 2. the outputs ── */}
         <section className="mt-14">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             What comes out
           </h2>
 
@@ -407,16 +407,16 @@ export default function ModelStudio() {
               steps down on a phone and the labels wrap instead. The
               overflow-x stays as a floor for something narrower still. */}
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full border-collapse text-caption sm:text-small">
+            <table className="w-full border-collapse text-caption sm:text-body">
               <thead>
                 <tr>
-                  <th className="w-[38%] border-b border-line-strong py-2.5 pr-2 text-left font-semibold text-ink">
+                  <th className="w-[38%] border-b border-line-strong py-2.5 pr-2 text-left font-medium text-ink">
                     <span className="sr-only">Line</span>
                   </th>
                   {years.map((y) => (
                     <th
                       key={y.year}
-                      className="border-b border-line-strong py-2.5 pl-2 text-right font-semibold text-ink sm:pl-3"
+                      className="border-b border-line-strong py-2.5 pl-2 text-right font-medium text-ink sm:pl-3"
                     >
                       Year {y.year}
                     </th>
@@ -430,7 +430,7 @@ export default function ModelStudio() {
                       <th
                         colSpan={4}
                         className={cx(
-                          "pb-1.5 pt-6 text-left text-caption font-semibold uppercase tracking-[0.16em] text-ink-faint",
+                          "pb-1.5 pt-6 text-left text-caption font-medium uppercase tracking-[0.16em] text-ink-faint",
                           idx === 0 && "pt-4",
                         )}
                       >
@@ -438,7 +438,7 @@ export default function ModelStudio() {
                       </th>
                     </tr>
                   ) : (
-                    <tr key={r.key as string} className={r.kind === "total" ? "font-semibold" : undefined}>
+                    <tr key={r.key as string} className={r.kind === "total" ? "font-medium" : undefined}>
                       <td
                         className={cx(
                           "border-b py-2 pr-2 text-left",
@@ -468,13 +468,13 @@ export default function ModelStudio() {
             </table>
           </div>
 
-          <p className="mt-4 text-small leading-[1.7] text-ink-muted">
+          <p className="mt-4 text-body leading-[1.7] text-ink-muted">
             Year 1 is December 2026 to November 2027. Flow lines sum across the year.
             Businesses, reps and cash are where they stand in the last month of it.
           </p>
 
           <div className="mt-8">
-            <h3 className={`${DISPLAY} m-0 mb-4 text-heading font-semibold text-ink`}>
+            <h3 className={`t-head ${DISPLAY} m-0 mb-4 text-ink`}>
               Commission revenue, month by month
             </h3>
             <CommissionChart rows={rows} />
@@ -489,7 +489,7 @@ export default function ModelStudio() {
               <Download size={18} aria-hidden />
               Download the workbook
             </button>
-            <p className="mt-3 m-0 max-w-[62ch] text-small leading-[1.7] text-ink-muted">
+            <p className="mt-3 m-0 max-w-[62ch] text-body leading-[1.7] text-ink-muted">
               An Excel file with three sheets: the profit and loss, all thirty-six months,
               and the assumptions with where each one came from. It carries whatever you have
               changed above, not our defaults.
@@ -499,13 +499,13 @@ export default function ModelStudio() {
 
         {/* ── 3. the assumptions ── */}
         <section className="mt-14">
-          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
+          <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
             Every assumption
           </h2>
 
           <div className={cx("mt-5", cardClass({ tone: "sunken", pad: "md" }))}>
-            <p className="m-0 text-small font-semibold text-ink">What the marks mean</p>
-            <ul className="mt-3 m-0 flex list-none flex-col gap-2 p-0 text-small">
+            <p className="m-0 text-body font-medium text-ink">What the marks mean</p>
+            <ul className="mt-3 m-0 flex list-none flex-col gap-2 p-0 text-body">
               {(["measured", "estimate", "none"] as Provenance[]).map((p) => (
                 <li key={p} className="flex flex-wrap items-center gap-2">
                   <span className={pillClass({ tone: PROV_TONE[p] })}>{PROVENANCE_LABEL[p]}</span>
@@ -524,7 +524,7 @@ export default function ModelStudio() {
           {GROUPS.map((group) => (
             <div key={group} className="mt-9">
               <h3
-                className={`${DISPLAY} m-0 border-b border-line pb-2.5 text-heading font-semibold text-ink`}
+                className={`text-body ${DISPLAY} m-0 border-b border-line pb-2.5 font-medium text-ink`}
               >
                 {group}
               </h3>
@@ -535,7 +535,7 @@ export default function ModelStudio() {
                   return (
                     <div key={m.key as string} className="border-b border-line py-4">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <label htmlFor={id} className="m-0 text-body font-semibold text-ink">
+                        <label htmlFor={id} className="m-0 text-body font-medium text-ink">
                           {m.label}
                         </label>
                         <span className={pillClass({ tone: PROV_TONE[m.provenance] })}>
@@ -591,7 +591,7 @@ export default function ModelStudio() {
                               <span className="text-body text-ink-muted" aria-hidden>%</span>
                             ) : null}
                             {m.kind === "month" ? (
-                              <span className="text-small text-ink-muted">
+                              <span className="text-body text-ink-muted">
                                 {m.key === "raiseMonth" || m.key === "founderStart" || m.key === "engineerStart" || m.key === "opsStart"
                                   ? rows[Math.min(35, Math.max(0, Math.round(value as number) - 1))]?.label
                                   : null}
@@ -604,9 +604,9 @@ export default function ModelStudio() {
                       <p
                         id={`${id}-note`}
                         className={cx(
-                          "mt-2.5 m-0 border-l-2 pl-3 text-small leading-[1.6]",
+                          "mt-2.5 m-0 border-l-2 pl-3 text-body leading-[1.6]",
                           m.provenance === "none"
-                            ? "border-alarm-line font-semibold text-alarm-ink"
+                            ? "border-alarm-line font-medium text-alarm-ink"
                             : "border-line text-ink-muted",
                         )}
                       >
@@ -622,7 +622,7 @@ export default function ModelStudio() {
 
         <section className="mt-14">
           <div className={cardClass({ tone: "sunken", pad: "lg" })}>
-            <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
+            <h2 className={`t-head ${DISPLAY} m-0 text-ink`}>
               What this model does not do
             </h2>
             <ul className="mt-5 m-0 flex list-none flex-col gap-3 p-0 text-body leading-[1.7] text-ink-body">
@@ -646,7 +646,7 @@ export default function ModelStudio() {
           </div>
         </section>
 
-        <p className="mt-12 text-small italic text-ink-faint">
+        <p className="mt-12 text-body italic text-ink-faint">
           Think one of these numbers is wrong? Write to{" "}
           <a
             href="mailto:hello@sabieapp.com"

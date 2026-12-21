@@ -77,14 +77,14 @@ export default function RoomList({
   if (rooms === null) {
     return (
       <section>
-        <div className="h-5 w-28 rounded bg-surface-sunken animate-shimmer" />
-        <div className={`mt-3 divide-y divide-line ${cardClass({ pad: "none" })}`}>
+        <div className="h-5 w-28 bg-surface-sunken animate-shimmer" />
+        <div className={`mt-3 divide-y divide-line ${cardClass({ pad:"none" })}`}>
           {[0, 1, 2].map((i) => (
             <div key={i} className="flex items-center gap-3 p-3">
-              <div className="h-16 w-20 shrink-0 rounded-xl bg-surface-sunken animate-shimmer" />
+              <div className="h-16 w-20 shrink-0 bg-surface-sunken animate-shimmer" />
               <div className="min-w-0 flex-1 space-y-2">
-                <div className="h-4 w-1/2 rounded bg-surface-sunken animate-shimmer" />
-                <div className="h-3 w-1/3 rounded bg-surface-sunken animate-shimmer" />
+                <div className="h-4 w-1/2 bg-surface-sunken animate-shimmer" />
+                <div className="h-3 w-1/3 bg-surface-sunken animate-shimmer" />
               </div>
             </div>
           ))}
@@ -108,10 +108,10 @@ export default function RoomList({
 
   return (
     <section className="reveal">
-      <h2 className="text-title font-medium text-ink">Pick a room</h2>
+      <h2 className="t-head text-ink">Pick a room</h2>
       {/* WILL WE FIT, answered before the prices. Airbnb puts this directly
           under the title and it is the first thing anybody checks. */}
-      <p className="mb-3 mt-1 text-small text-ink-muted">{stayFacts(rooms).join(" · ")}</p>
+      <p className="mb-3 mt-1 text-body text-ink-muted">{stayFacts(rooms).join(" · ")}</p>
       {/* SIDE BY SIDE, SWIPED. A stacked list of seven rooms is seven
           scrolls before you have seen what is on offer, and the photo gets
           a thumbnail because a list row has nowhere to put one. A card you
@@ -152,7 +152,7 @@ export default function RoomList({
               // sliver. At 78 one room owned the screen and the carousel
               // read as a very tall single card you happened to be able to
               // push sideways.
-              className={`w-[66%] max-w-[18rem] shrink-0 snap-start overflow-hidden text-left transition-transform duration-150 active:scale-[0.985] ${cardClass({ pad: "none" })}`}
+              className={`w-[66%] max-w-[18rem] shrink-0 snap-start overflow-hidden text-left transition-transform duration-150 active:scale-[0.985] ${cardClass({ pad:"none" })}`}
             >
               {/* 3:2, not 4:3. Seven rooms of 4:3 plus their details made
                   each card taller than the screen it sits in. */}
@@ -168,7 +168,7 @@ export default function RoomList({
               </span>
 
               <span className="block p-3.5">
-                <span className="block truncate font-semibold text-ink">{room.name}</span>
+                <span className="block truncate font-medium text-ink">{room.name}</span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-caption text-ink-muted">
                   {room.maxGuests ? (
                     <span className="inline-flex items-center gap-1"><Users size={11} /> {room.maxGuests}</span>
@@ -176,7 +176,7 @@ export default function RoomList({
                   {photos > 0 && <span>{photos} {photos === 1 ? "photo" : "photos"}</span>}
                 </span>
                 <span className="mt-2 flex items-baseline justify-between gap-2">
-                  <span className="text-heading font-medium text-ink">
+                  <span className="text-body font-medium text-ink">
                     {money(room.priceAmount ?? null, room.priceCurrency)}
                   </span>
                   <span className={ROW_ACTION}>

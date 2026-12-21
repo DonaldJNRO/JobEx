@@ -312,8 +312,7 @@ export default function HomeFeed({
       <div
         data-sticky-filters
         data-hidden={barHidden ? "true" : undefined}
-        className={`sticky top-16 z-20 border-b border-line bg-surface/95 backdrop-blur transition-transform duration-200 motion-reduce:transition-none ${
-          barHidden ? "-translate-y-full md:translate-y-0" : "translate-y-0"
+        className={`sticky top-16 z-20 border-b border-line bg-surface/95 backdrop-blur transition-transform duration-200 motion-reduce:transition-none ${ barHidden ?"-translate-y-full md:translate-y-0" : "translate-y-0"
         }`}
       >
         <div className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -342,14 +341,14 @@ export default function HomeFeed({
                  initialScale 1 with no maximum-scale, correctly, so nothing
                  prevents it. The height comes down instead, which costs
                  nothing. ios-viewport.test.mjs guards the size. */
-              className="w-full rounded-xl border border-line bg-card py-2 pl-9 pr-9 text-body text-ink placeholder:text-ink-faint"
+              className="w-full border border-line bg-card py-2 pl-9 pr-9 text-body text-ink placeholder:text-ink-faint"
             />
             {term && (
               <button
                 type="button"
                 onClick={() => setTerm("")}
                 aria-label="Clear search"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-ink-muted hover:bg-surface-sunken"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 text-ink-muted hover:bg-surface-sunken"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -384,7 +383,7 @@ export default function HomeFeed({
               type="button"
               onClick={() => setTab(c.id)}
               aria-pressed={active}
-              className={`snap-start whitespace-nowrap ${pillClass({ size: "md", chosen: active })}`}
+              className={`snap-start whitespace-nowrap ${pillClass({ size:"md", chosen: active })}`}
             >
               {c.id === "all" ? "For you" : c.label}
             </button>

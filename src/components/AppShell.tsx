@@ -192,8 +192,7 @@ export default function AppShell({
                 // 14px, not 16. Chrome should sit BELOW content, and the rail
                 // was setting its labels at the same size as the name of a
                 // business.
-                className={`relative flex items-center gap-3 py-2 pl-4 pr-3 text-small transition-colors ${
-                  active ? "font-medium text-ink" : "font-normal text-ink-faint hover:text-ink"
+                className={`relative flex items-center gap-3 py-2 pl-4 pr-3 text-body transition-colors ${ active ?"font-medium text-ink" : "font-normal text-ink-faint hover:text-ink"
                 }`}
               >
                 {active && (
@@ -224,9 +223,7 @@ export default function AppShell({
                 key={l.href}
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className={`flex items-center gap-3 py-1.5 pl-4 pr-3 text-caption transition-colors ${
-                  pathname === l.href
-                    ? "font-medium text-ink"
+                className={`flex items-center gap-3 py-1.5 pl-4 pr-3 text-caption transition-colors ${ pathname === l.href ?"font-medium text-ink"
                     : "text-ink-faint hover:text-ink"
                 }`}
               >
@@ -283,8 +280,7 @@ export default function AppShell({
                 key={t.href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-caption font-medium ${
-                  active ? "text-primary" : "text-ink-muted"
+                className={`flex flex-1 flex-col items-center gap-0.5 py-2.5 text-caption font-medium ${ active ?"text-primary" : "text-ink-muted"
                 }`}
               >
                 <span className="relative">

@@ -20,8 +20,8 @@ export default function PageHeader({ title, sub, actions }: Props) {
             any of this, and this one component sets the title on /trips,
             /cart, /bookings, /account and the signed-out gate, so five pages
             were sitting at the old ratio behind one line. */}
-        <h1 className="text-display sm:text-hero font-medium tracking-tight text-ink text-balance">{title}</h1>
-        {sub && <p className="mt-1.5 text-small text-ink-muted">{sub}</p>}
+        <h1 className="t-title text-ink">{title}</h1>
+        {sub && <p className="mt-1.5 text-body text-ink-muted">{sub}</p>}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </header>

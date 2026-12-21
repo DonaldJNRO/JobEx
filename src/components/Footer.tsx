@@ -27,15 +27,15 @@ export default function Footer() {
                 budget splitting", neither of which exists anywhere on this
                 website, under a wordmark, in the footer of the listings, the
                 legal pages and everything else. */}
-            <p className="text-small leading-relaxed">
+            <p className="text-body leading-relaxed">
               Stays, experiences and places to eat, visited by us and bookable in one place. Lagos, Abuja, Jos and London.
             </p>
           </div>
 
           {/* Product */}
           <div>
-            <h4 className="text-small font-semibold text-ink mb-4 uppercase tracking-wider">Product</h4>
-            <ul className="space-y-2.5 text-small">
+            <h4 className="text-body font-medium text-ink mb-4 uppercase tracking-wider">Product</h4>
+            <ul className="space-y-2.5 text-body">
               <li><Link href="/" className="inline-flex items-center min-h-9 hover:text-ink transition-colors">Explore</Link></li>
               <li><Link href="/?category=stays" className="inline-flex items-center min-h-9 hover:text-ink transition-colors">Stays</Link></li>
               <li><Link href="/?category=experiences" className="inline-flex items-center min-h-9 hover:text-ink transition-colors">Experiences</Link></li>
@@ -46,8 +46,8 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-small font-semibold text-ink mb-4 uppercase tracking-wider">Company</h4>
-            <ul className="space-y-2.5 text-small">
+            <h4 className="text-body font-medium text-ink mb-4 uppercase tracking-wider">Company</h4>
+            <ul className="space-y-2.5 text-body">
               <li><Link href="/how-it-works" className="inline-flex items-center min-h-9 hover:text-ink transition-colors">How it works</Link></li>
               <li><Link href="/about" className="inline-flex items-center min-h-9 hover:text-ink transition-colors">About</Link></li>
               {/* BACK IN, 15 Nov 2026. The note here said to restore this "the
@@ -75,8 +75,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-small font-semibold text-ink mb-4 uppercase tracking-wider">Get in Touch</h4>
-            <ul className="space-y-3 text-small">
+            <h4 className="text-body font-medium text-ink mb-4 uppercase tracking-wider">Get in Touch</h4>
+            <ul className="space-y-3 text-body">
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 <span>20 Wenlock Road, London, N1 7GU, UK</span>

@@ -20,8 +20,8 @@ export default function EmptyState({ icon, title, body, action, bare }: Props) {
   const inner = (
     <div className="px-6 py-section text-center">
       {icon && <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center text-ink-faint">{icon}</div>}
-      <p className="text-heading font-bold text-ink">{title}</p>
-      {body && <p className="mx-auto mt-2 max-w-sm text-small leading-relaxed text-ink-muted">{body}</p>}
+      <p className="text-body font-medium text-ink">{title}</p>
+      {body && <p className="mx-auto mt-2 max-w-sm text-body leading-relaxed text-ink-muted">{body}</p>}
       {action && <div className="mt-6 flex justify-center">{action}</div>}
     </div>
   );
