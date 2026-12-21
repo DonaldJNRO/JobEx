@@ -155,7 +155,15 @@ export default function AppShell({
           // with no rail and no sense that there is room for anything. The
           // rail is 224px, which leaves 544 on the narrowest tablet, more
           // than a phone has in total.
-          className="fixed left-0 top-16 bottom-0 z-30 hidden w-56 flex-col gap-1 overflow-y-auto border-r border-line bg-card px-3 py-5 md:flex"
+          // CREAM, NOT WHITE, and this was most of what was wrong with it.
+          // bg-card is #ffffff and the page, the navbar above it and the feed
+          // beside it are all #FAF6ED. So a pure white panel ran the full
+          // height of the window down the left of a cream page, under a cream
+          // navbar, with a hairline between them doing nothing: the panel was
+          // announcing itself by colour. Every reference measured puts its
+          // navigation on the same ground as the page and lets one rule do
+          // the separating. One hairline, one ground.
+          className="fixed left-0 top-16 bottom-0 z-30 hidden w-56 flex-col gap-0.5 overflow-y-auto border-r border-line bg-surface px-3 py-6 md:flex"
         >
           {[...tabs, ...RAIL_ONLY].map((t) => {
             const active = t.exact ? pathname === t.href : pathname.startsWith(t.href);
@@ -168,12 +176,34 @@ export default function AppShell({
                 key={t.href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-body transition-colors ${
-                  active ? "bg-primary/10 font-bold text-primary" : "font-medium text-ink-muted hover:bg-surface-sunken hover:text-ink"
+                // NO BOX, AND NOTHING BOLD. The current page was a filled
+                // rounded-xl panel with its label at weight 700, which made
+                // the navigation both the only rounded container left on the
+                // site and the heaviest type on the screen, beside card names
+                // that are now 16px at 500. Hover painted another fill.
+                //
+                // A 2px rule on the rail's own edge says "here" instead. It
+                // is how an editorial nav marks a section, it costs no
+                // container, and it reads at a glance in a way a colour shift
+                // alone would not. The label carries the rest: ink at weight
+                // 500 against faint ink at 400, which is exactly the two-step
+                // a card uses for its name against its place.
+                //
+                // 14px, not 16. Chrome should sit BELOW content, and the rail
+                // was setting its labels at the same size as the name of a
+                // business.
+                className={`relative flex items-center gap-3 py-2 pl-4 pr-3 text-small transition-colors ${
+                  active ? "font-medium text-ink" : "font-normal text-ink-faint hover:text-ink"
                 }`}
               >
+                {active && (
+                  <span aria-hidden className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-ink" />
+                )}
                 <span className="relative">
-                  <Icon className="h-[22px] w-[22px]" />
+                  {/* 18px at stroke 1.5, down from 22 at the lucide default
+                      of 2. The icons were the largest and heaviest marks in
+                      the window, louder than the photographs they sit beside. */}
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
                   {t.badge && unread > 0 && (
                     <span className={`absolute -right-1.5 -top-1.5 min-w-[16px] text-center leading-4 ${COUNT_BADGE}`}>
                       {unread > 9 ? "9+" : unread}
@@ -188,18 +218,26 @@ export default function AppShell({
           {/* mt-auto, so it sits on the bottom edge however tall the rail
               is, and the 628px of nothing becomes the gap between the two
               groups rather than a stretch of panel after the last link. */}
-          <div className="mt-auto flex flex-col gap-0.5 border-t border-line pt-3">
+          <div className="mt-auto flex flex-col gap-0.5 border-t border-line pt-4">
             {RAIL_PAGES.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className={`rounded-lg px-3 py-1.5 text-caption transition-colors ${
+                className={`flex items-center gap-3 py-1.5 pl-4 pr-3 text-caption transition-colors ${
                   pathname === l.href
-                    ? "font-semibold text-ink"
+                    ? "font-medium text-ink"
                     : "text-ink-faint hover:text-ink"
                 }`}
               >
+                {/* THE SAME GAP THE ICONS LEAVE, as an empty box rather than
+                    a hand-measured indent. These links have no icon, so at a
+                    plain pl-4 they started 30px to the left of every label
+                    above them: two left edges in one 224px column, which is
+                    the kind of thing that reads as "off" without anybody
+                    being able to say why. Sized from the icon, so changing
+                    the icon moves both. */}
+                <span aria-hidden className="h-[18px] w-[18px] shrink-0" />
                 {l.label}
               </Link>
             ))}
@@ -228,7 +266,11 @@ export default function AppShell({
           // A phone in landscape has about 380px of height and this bar
           // plus the navbar were taking a third of it.
           data-chrome="bar"
-          className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-card pb-[env(safe-area-inset-bottom,0px)] md:hidden"
+          // Cream, for the reason the rail is: this was the one white
+          // surface on a phone screen that is otherwise entirely cream and
+          // photographs, so the tab bar read as a strip bolted to the bottom
+          // rather than the foot of the page.
+          className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom,0px)] md:hidden"
         >
           {tabs.map((t) => {
             const active = t.exact ? pathname === t.href : pathname.startsWith(t.href);

@@ -103,5 +103,26 @@ ok(/<h3 className="font-medium text-body/.test(card), "the name is 16px at weigh
 ok(!/font-semibold|font-bold/.test(card), "no weight above 500 anywhere on the card");
 ok(!/text-small/.test(card), "and no 14px: the card is two sizes, 16 and 12");
 
+console.log("\nand the chrome sits below the content, on the content's own ground");
+// THE RAIL WAS WHITE ON A CREAM PAGE. bg-card is #ffffff; the page, the
+// navbar above it and the feed beside it are all #FAF6ED. So a pure white
+// panel ran the window's full height down the left of a cream page, with a
+// hairline between them doing nothing, and the phone's tab bar did the same
+// along the bottom. Every reference measured puts its navigation on the same
+// ground as the page. The hairline separates; the colour should not.
+const shell = code("src/components/AppShell.tsx");
+ok(!/bg-card/.test(shell), "the rail and the tab bar are on the page's cream, not white");
+ok(/border-r border-line/.test(shell), "and one hairline does the separating");
+
+// The current page was a filled rounded-xl panel with its label at weight
+// 700: the only rounded container left on the site once the tiles went
+// square, and the heaviest type on a screen whose card names are 16px at 500.
+ok(!/rounded-(xl|lg|2xl|full)/.test(shell), "nothing in the chrome is a rounded container");
+ok(!/font-(semibold|bold|extrabold)/.test(shell), "and nothing in it is bolder than the card names beside it");
+ok(/w-\[2px\] bg-ink/.test(shell), "the current page is marked by a rule, not a box");
+// 14px against the feed's 16. Navigation that is set at the same size as the
+// name of a business is competing with it.
+ok(!/text-body/.test(shell), "and the rail's labels sit a step below the content");
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);
