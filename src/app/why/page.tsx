@@ -391,7 +391,7 @@ export default function WhyPage() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[760px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-bold leading-[1.06] text-balance text-ink`}>
+          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.06] text-balance text-ink`}>
             Nobody goes and looks
           </h1>
           <p className="mt-5 max-w-[46ch] text-heading leading-[1.5] text-ink-muted">
@@ -410,7 +410,7 @@ export default function WhyPage() {
 
         {/* ── How to read the marks, including the ones against us. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-balance text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
             How to read this
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -445,7 +445,7 @@ export default function WhyPage() {
              says. Hiding it loses nothing; a sideways-scrolling table with two
              columns off the edge would lose a reader. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
             The comparison
           </h2>
 
@@ -551,7 +551,7 @@ export default function WhyPage() {
 
         {/* ── The statistic, with the part that weakens it. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-balance text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
             Seven in ten, and how we counted it
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -642,7 +642,7 @@ export default function WhyPage() {
 
         {/* ── What a visit is, including the listings that do not carry one yet. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-balance text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
             What a visit actually is
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -681,7 +681,7 @@ export default function WhyPage() {
 
         {/* ── The limits of the visit, said by us rather than found by them. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-balance text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
             What a visit does not prove
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">

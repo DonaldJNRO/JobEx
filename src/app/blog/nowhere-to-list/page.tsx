@@ -74,7 +74,7 @@ export default function NowhereToListPost() {
           <p className="text-caption uppercase tracking-[0.2em] text-text-muted">
             15 November 2026 · Field notes
           </p>
-          <h1 className={`${DISPLAY} mt-4 text-hero font-bold leading-[1.08] text-balance text-ink`}>
+          <h1 className={`${DISPLAY} mt-4 text-hero font-medium leading-[1.08] text-balance text-ink`}>
             We knocked on 88 doors in Lagos
           </h1>
           <p className="mt-5 text-heading leading-[1.6] text-text-muted">
@@ -97,7 +97,7 @@ export default function NowhereToListPost() {
             once we had a hundred of them in one list.
           </p>
 
-          <h2 className={`${DISPLAY} mt-6 text-title font-bold text-ink`}>
+          <h2 className={`${DISPLAY} mt-6 text-title font-medium text-ink`}>
             Most of a city is not a hotel
           </h2>
 
@@ -114,7 +114,7 @@ export default function NowhereToListPost() {
               {NOT_A_STAY.map((row) => (
                 <li key={row.group} className="flex items-baseline gap-4">
                   <span
-                    className={`${DISPLAY} w-9 shrink-0 text-right text-title font-bold tabular-nums text-primary`}
+                    className={`${DISPLAY} w-9 shrink-0 text-right text-title font-medium tabular-nums text-primary`}
                   >
                     {row.n}
                   </span>
@@ -140,7 +140,7 @@ export default function NowhereToListPost() {
             you book and pay for any of them</b>. They can be found. They cannot be reserved.
           </p>
 
-          <h2 className={`${DISPLAY} mt-6 text-title font-bold text-ink`}>
+          <h2 className={`${DISPLAY} mt-6 text-title font-medium text-ink`}>
             Which is why it happens on Instagram
           </h2>
 
@@ -158,7 +158,7 @@ export default function NowhereToListPost() {
             It is what happens anywhere the supply is real and the rails are missing.
           </p>
 
-          <h2 className={`${DISPLAY} mt-6 text-title font-bold text-ink`}>
+          <h2 className={`${DISPLAY} mt-6 text-title font-medium text-ink`}>
             The part we did not expect
           </h2>
 

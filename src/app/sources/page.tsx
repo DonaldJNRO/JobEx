@@ -122,7 +122,7 @@ function Row({
 }) {
   return (
     <div className="grid items-start gap-3.5 border-b border-line py-6 sm:grid-cols-[168px_1fr] sm:gap-7">
-      <p className={`${DISPLAY} m-0 min-w-0 text-display font-bold leading-[1.05] tabular-nums text-secondary-ink`}>
+      <p className={`${DISPLAY} m-0 min-w-0 text-display font-medium leading-[1.05] tabular-nums text-secondary-ink`}>
         {figure}
         <span
           className={`${MONO} mt-1.5 block text-caption font-normal uppercase leading-[1.5] tracking-[0.16em] text-ink-faint sm:mt-2`}
@@ -190,7 +190,7 @@ export default function SourcesPage() {
             Sabię · Investor deck
           </p>
           <h1
-            className={`${DISPLAY} mt-3.5 mb-0 text-display font-bold sm:text-hero leading-[1.08] tracking-normal text-balance text-ink`}
+            className={`${DISPLAY} mt-3.5 mb-0 text-display font-medium sm:text-hero leading-[1.08] tracking-normal text-balance text-ink`}
           >
             Evidence
           </h1>
@@ -663,7 +663,7 @@ export default function SourcesPage() {
           <SectionHead label="How we handle figures" />
 
           <div className="mt-5 rounded-[14px] border border-line bg-card p-6 text-body text-ink-muted">
-            <h3 className={`${DISPLAY} m-0 mb-3 text-title font-semibold text-ink`}>
+            <h3 className={`${DISPLAY} m-0 mb-3 text-title font-medium text-ink`}>
               There is no published Nigerian total for travel booking fraud
             </h3>
             <p className="m-0 mb-3.5">
@@ -678,7 +678,7 @@ export default function SourcesPage() {
               why nobody has built for it.
             </p>
 
-            <h3 className={`${DISPLAY} mt-6 mb-3 text-title font-semibold text-ink`}>
+            <h3 className={`${DISPLAY} mt-6 mb-3 text-title font-medium text-ink`}>
               Figures we deliberately do not use
             </h3>
             <ul className="m-0 mb-3.5 list-disc pl-5">
@@ -694,7 +694,7 @@ export default function SourcesPage() {
               </li>
             </ul>
 
-            <h3 className={`${DISPLAY} mt-6 mb-3 text-title font-semibold text-ink`}>
+            <h3 className={`${DISPLAY} mt-6 mb-3 text-title font-medium text-ink`}>
               Evidence that cuts against us
             </h3>
             <p className="m-0">

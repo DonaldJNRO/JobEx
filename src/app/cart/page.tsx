@@ -93,7 +93,7 @@ function CartContents() {
   return (
     <main className="min-h-screen bg-surface">
       <div className="mx-auto max-w-2xl px-4 py-8">
-        <h1 className="text-title font-bold tracking-tight text-ink">My trip</h1>
+        <h1 className="text-title font-medium tracking-tight text-ink">My trip</h1>
 
         {trips === null && (
           <div className="mt-8 space-y-3" aria-busy="true">
@@ -124,7 +124,7 @@ function CartContents() {
             <div className={`mt-6 flex items-center justify-between gap-4 ${cardClass({ pad: "sm" })}`}>
               <div>
                 <p className="text-caption uppercase tracking-wider text-ink-faint">Trip total</p>
-                <p className="mt-0.5 text-title font-bold tabular-nums text-ink">
+                <p className="mt-0.5 text-title font-medium tabular-nums text-ink">
                   {price(cart.total)}
                 </p>
                 {cart.waiting > 0 && (
@@ -244,7 +244,7 @@ export default function CartPage() {
       fallback={
         <main className="min-h-screen bg-surface">
           <div className="mx-auto max-w-2xl px-4 py-8">
-            <h1 className="text-title font-bold tracking-tight text-ink">My trip</h1>
+            <h1 className="text-title font-medium tracking-tight text-ink">My trip</h1>
             <div className="mt-8 space-y-3" aria-busy="true">
               {[0, 1].map((i) => <Skeleton key={i} className="h-28" />)}
             </div>

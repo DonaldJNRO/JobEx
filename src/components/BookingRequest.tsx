@@ -466,7 +466,7 @@ export default function BookingRequest({
             {codeState.status === "ready" ? (
               <div className="mb-4 rounded-2xl border border-line bg-surface-sunken px-4 py-3">
                 <p className="text-caption text-ink-muted">Booking code</p>
-                <p className="text-title font-bold tracking-wide text-ink">{codeState.code}</p>
+                <p className="text-title font-medium tracking-wide text-ink">{codeState.code}</p>
                 <p className="mt-1 text-caption text-ink-muted">
                   Show this when you arrive.{contact.includes("@") ? " We have emailed it to you." : ""}
                 </p>
@@ -947,7 +947,7 @@ export default function BookingRequest({
                       a date and no checkout, so there is no stay length to
                       total. Showing it bare reads as the price of the whole
                       booking. */}
-                  <span className="block text-title font-semibold text-ink">
+                  <span className="block text-title font-medium text-ink">
                     {money.display}
                     {/* THE UNIT, NOT THE NAME. This appended the offer's
                         own name to the figure, so a total read "£12 skate

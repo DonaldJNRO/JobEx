@@ -28,7 +28,7 @@ export default function LegalPage({
     <div className="min-h-screen bg-surface">
       <div className="mx-auto max-w-2xl px-4 py-page sm:px-6">
         <header className="mb-section border-b border-line pb-stack">
-          <h1 className="text-display font-semibold tracking-tight text-ink">{title}</h1>
+          <h1 className="text-display sm:text-hero font-medium tracking-tight text-ink">{title}</h1>
           <p className="mt-2 text-small text-ink-faint">Last updated {updated}</p>
         </header>
 

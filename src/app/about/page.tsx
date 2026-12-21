@@ -99,7 +99,7 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-primary to-primary-dark py-page text-center">
         <div className="max-w-3xl mx-auto px-4">
-          <h1 className="text-display sm:text-hero font-extrabold text-white mb-4 text-balance">About Sabię</h1>
+          <h1 className="text-display sm:text-hero font-medium text-white mb-4 text-balance">About Sabię</h1>
           <p className="text-heading text-white/85 leading-relaxed">
             The trusted way to discover, book and pay for real experiences back home.
           </p>
@@ -113,7 +113,7 @@ export default function AboutPage() {
           says the thing neither card can say alone. The answer follows. */}
       <section className="border-y border-line bg-surface-sunken py-section">
         <div className="max-w-5xl mx-auto px-gutter sm:px-6 lg:px-8">
-          <h2 className="text-title sm:text-display font-bold text-ink text-balance">
+          <h2 className="text-title sm:text-display font-medium text-ink text-balance">
             Nobody can tell a real business from a fake one.
           </h2>
           <p className="mt-4 max-w-2xl text-heading leading-relaxed text-ink-muted">
@@ -126,13 +126,13 @@ export default function AboutPage() {
                 <p className={`${DISPLAY} text-caption font-semibold uppercase tracking-widest text-secondary-ink`}>
                   {c.eyebrow}
                 </p>
-                <p className="mt-3 text-heading font-bold text-ink">{c.lead}</p>
+                <p className="mt-3 text-heading font-medium text-ink">{c.lead}</p>
                 <p className="mt-2 text-text-muted leading-relaxed">{c.body}</p>
               </div>
             ))}
           </div>
 
-          <p className="mt-stack text-title font-bold text-ink text-balance">
+          <p className="mt-stack text-title font-medium text-ink text-balance">
             Neither side is the problem. The missing layer between them is.
           </p>
           <p className="mt-2 max-w-2xl text-text-muted leading-relaxed">
@@ -146,7 +146,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto px-gutter sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-title font-bold text-ink mb-4">What we did about it</h2>
+              <h2 className="text-title font-medium text-ink mb-4">What we did about it</h2>
               {/* THE PROBLEM COMES FIRST NOW, AND THE CATALOGUE SECOND.
                   Changed 15 Nov 2026, and the reason is worth keeping.
 
@@ -204,7 +204,7 @@ export default function AboutPage() {
               ].map((s) => (
                 <div key={s.label} className="bg-card p-5 rounded-2xl border border-line text-center">
                   <s.icon size={24} className="mx-auto text-primary mb-2" />
-                  <p className="font-bold text-small text-ink">{s.label}</p>
+                  <p className="font-medium text-small text-ink">{s.label}</p>
                   <p className="text-caption text-text-muted mt-0.5">{s.desc}</p>
                 </div>
               ))}
@@ -216,7 +216,7 @@ export default function AboutPage() {
       {/* Team */}
       <section className="py-page bg-card">
         <div className="max-w-5xl mx-auto px-gutter sm:px-6 lg:px-8">
-          <h2 className="text-title font-bold text-ink text-center mb-12">Meet the Team</h2>
+          <h2 className="text-title font-medium text-ink text-center mb-12">Meet the Team</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {TEAM.map((t) => (
               <div key={t.name} className="text-center">
@@ -242,7 +242,7 @@ export default function AboutPage() {
           initial. */}
       <section className="py-section bg-card border-t border-line">
         <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-title font-bold text-ink text-center mb-10">What people told us</h2>
+          <h2 className="text-title font-medium text-ink text-center mb-10">What people told us</h2>
           <div className={`grid gap-6 ${TESTIMONIALS.length > 2 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
             {TESTIMONIALS.map((t) => (
               <figure key={t.name} className="rounded-2xl border border-line bg-surface p-6">
@@ -251,7 +251,7 @@ export default function AboutPage() {
                   {t.photo ? (
                     <Image src={t.photo} alt="" width={40} height={40} className="rounded-full object-cover" />
                   ) : (
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-medium text-primary">
                       {t.avatar}
                     </span>
                   )}

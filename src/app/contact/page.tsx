@@ -55,7 +55,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-surface">
       <section className="bg-gradient-to-br from-primary to-primary-dark py-section text-center">
-        <h1 className="text-display font-extrabold text-white">Get in touch</h1>
+        <h1 className="text-display sm:text-hero font-medium text-white">Get in touch</h1>
         <p className="text-white/85 mt-3">We&apos;d love to hear from you</p>
       </section>
 
@@ -64,7 +64,7 @@ export default function ContactPage() {
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
-              <h2 className="text-title font-bold text-ink mb-6">Contact information</h2>
+              <h2 className="text-title font-medium text-ink mb-6">Contact information</h2>
               <div className="space-y-5">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">

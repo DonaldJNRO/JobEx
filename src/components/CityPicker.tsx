@@ -132,7 +132,7 @@ export default function CityPicker({
 
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-title font-bold tracking-tight text-ink">Where are you going?</h2>
+                <h2 className="text-title font-medium tracking-tight text-ink">Where are you going?</h2>
                 <p className="mt-1.5 text-small leading-relaxed text-text-muted">
                   We go deep in a few places rather than thin everywhere. Your feed leans toward the city you pick.
                 </p>

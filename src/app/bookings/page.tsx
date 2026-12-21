@@ -87,7 +87,7 @@ export default function BookingsPage() {
     <div className="min-h-screen bg-surface">
       <div className="mx-auto max-w-3xl px-4 py-section">
         <header className="mb-8">
-          <h1 className="text-title font-bold text-ink">My bookings</h1>
+          <h1 className="text-title font-medium text-ink">My bookings</h1>
           <p className="mt-1.5 text-small text-text-muted">
             Your code is what you say at the door.
           </p>

@@ -186,7 +186,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
             <MapPin size={32} className="text-primary/40" />
           </div>
-          <h2 className="text-title font-bold text-ink">Listing not found</h2>
+          <h2 className="text-title font-medium text-ink">Listing not found</h2>
           <p className="text-text-muted mt-2">This listing may have been removed.</p>
           <Link href="/" className="inline-flex items-center gap-2 mt-6 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary-dark transition-colors">
             Browse Listings
@@ -328,7 +328,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
         {/* The word "from" comes from the price itself, which already knows
             whether this figure is a floor or the whole thing. Saying it
             again here is what produced "from from £4.50". */}
-        <span className="text-display font-extrabold text-ink">
+        <span className="text-display font-medium text-ink">
           {pickedPrice ?? (priceBits.amount ? `${priceBits.from ? "from " : ""}${priceBits.amount}` : price)}
         </span>
       </div>
@@ -383,7 +383,13 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             // absolutely positioned and therefore no content at all, so the
             // hero collapsed to a few hundred pixels in the top left corner
             // and the rest of the page ran full width beside it.
-            className="relative w-full aspect-[4/3] sm:aspect-[2.5/1] overflow-hidden sm:rounded-b-3xl select-none"
+            // SQUARE, like every other photograph on this site. This carried
+            // sm:rounded-b-3xl, a 24px curve on the bottom two corners of the
+            // hero, which is the single largest photograph on the site and
+            // the one the feed's tile morphs INTO. The feed's tiles went to a
+            // radius of zero; this one did not, so the morph ended by growing
+            // corners. Aman's property photography is square, and so is ours.
+            className="relative w-full aspect-[4/3] sm:aspect-[2.5/1] overflow-hidden select-none"
             // THE OTHER END OF THE MORPH. The card sets this same name on
             // the photo you tapped, so the browser treats the two as one
             // element and animates between them: the picture travels from
@@ -410,7 +416,13 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             )}
 
             {/* Gradient overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
+            {/* ONE SCRIM, AND IT DOES THE WHOLE JOB. The title and the
+                location each carried a drop-shadow as well, which is the
+                crude version of this and reads as an outline round the
+                letters rather than light on a photograph. Slightly stronger
+                at the foot now that it is the only thing holding the text
+                up. */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
 
             {/* Nav arrows */}
             {/* Desktop only. At phone width these sat at top-1/2 of a short
@@ -471,12 +483,15 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             {/* Title overlay at bottom */}
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
               <div className="max-w-6xl mx-auto">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-black/55 text-white text-caption font-semibold px-3 py-1 rounded-full backdrop-blur-sm">{category}</span>
-                </div>
-                <h1 className="text-title sm:text-display font-extrabold text-white drop-shadow-lg">{name}</h1>
+                {/* THE CATEGORY PILL IS GONE, for the reason it went from the
+                    cards: a dark translucent badge sat on EVERY listing, and
+                    a label that appears on everything tells you nothing while
+                    costing you the corner of the photograph. The same word is
+                    already a chip directly below the fold on this page, and
+                    it is on the card you tapped to get here. */}
+                <h1 className="text-display sm:text-hero font-medium leading-[1.05] text-white">{name}</h1>
                 {location && (
-                  <p className="text-white/90 text-small mt-1.5 flex items-center gap-1.5 drop-shadow">
+                  <p className="text-white/90 text-small mt-1.5 flex items-center gap-1.5">
                     <MapPin size={14} /> {location}
                   </p>
                 )}
@@ -493,7 +508,13 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
           the sticky sidebar card carries it instead, so there is never more
           than one Book button on screen. */}
       <div ref={priceCardRef} className="lg:hidden max-w-6xl mx-auto px-4 sm:px-6 pt-6">
-        <div className="bg-card rounded-2xl border border-line p-6 shadow-lg shadow-black/5">
+        {/* CREAM AND A HAIRLINE, NOT WHITE AND A SHADOW. bg-card is #ffffff
+            and this page is #FAF6ED, so the two panels that carry the whole
+            booking decision were white rectangles floating on cream under a
+            drop shadow. That is the same mistake the rail had down the left
+            of the home page. A hairline is enough to say "this is a panel",
+            and the one gold button inside it is what says "press here". */}
+        <div className="bg-surface rounded-xl border border-line p-6">
           {bookingBlock}
         </div>
       </div>
@@ -527,7 +548,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             {/* Description */}
             {listing.description && (
               <div className="reveal">
-                <h2 className="text-heading font-bold text-ink mb-4">About this place</h2>
+                <h2 className="text-title font-medium text-ink mb-4">About this place</h2>
                 {/* CLAMPED, WITH A WAY DOWN. 28 of 60 descriptions run past
                     300 characters and one ran the full length of the page,
                     which pushes the menu, the hours and the map below where
@@ -557,7 +578,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             {/* Amenities */}
             {amenities.length > 0 && (
               <div className="reveal">
-                <h2 className="text-heading font-bold text-ink mb-5">What this place offers</h2>
+                <h2 className="text-title font-medium text-ink mb-5">What this place offers</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {amenities.slice(0, 12).map((a) => {
                     const IconComp = AMENITY_ICONS[a.toLowerCase()] || Check;
@@ -632,7 +653,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                 than no map at all. */}
             {placeMap && (
               <div className="reveal">
-                <h2 className="text-heading font-bold text-ink mb-1">Where you will be</h2>
+                <h2 className="text-title font-medium text-ink mb-1">Where you will be</h2>
                 <p className="mb-4 text-small text-ink-muted">{placeMap.label}</p>
                 <div className="overflow-hidden rounded-2xl border border-line bg-surface-sunken">
                   <iframe
@@ -656,7 +677,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
 
             {(openingWeek.length > 0 || style || visitLine) && (
               <div className="reveal">
-                <h2 className="text-heading font-bold text-ink mb-5">Good to know</h2>
+                <h2 className="text-title font-medium text-ink mb-5">Good to know</h2>
 
                 <div className={`divide-y divide-line ${cardClass({ pad: "none" })}`}>
                   {visitLine && (
@@ -729,7 +750,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
 
           {/* Sidebar — Booking Card */}
           <div className="min-w-0 lg:col-span-1">
-            <div className="sticky top-24 bg-card rounded-2xl border border-line p-7 shadow-xl shadow-black/5 ">
+            <div className="sticky top-24 bg-surface rounded-xl border border-line p-7">
               {/* The sidebar carries it too, always. Where there is a list
                   the button delegates to the list rather than competing
                   with it, so one control is still the whole truth. */}
@@ -806,14 +827,14 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
       {listing && (
         <>
         <div
-          className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-transform duration-200 lg:hidden ${
+          className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3 transition-transform duration-200 lg:hidden ${
             priceGone ? "translate-y-0" : "translate-y-full"
           }`}
           aria-hidden={!priceGone}
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="truncate text-heading font-extrabold leading-tight text-ink">
+              <p className="truncate text-heading font-medium leading-tight text-ink">
                 {pickedPrice ?? (priceBits.amount ? `${priceBits.from ? "from " : ""}${priceBits.amount}` : price)}
               </p>
               {/* WHAT THE FIGURE COVERS, which is the thing "£466 total"

@@ -98,7 +98,7 @@ export default function AccountPage() {
   return (
     <main className="min-h-screen bg-surface">
       <div className="mx-auto max-w-2xl px-4 py-8">
-        <h1 className="text-title font-bold tracking-tight text-ink">Account</h1>
+        <h1 className="text-title font-medium tracking-tight text-ink">Account</h1>
 
         {/* WHO YOU ARE, and the first thing on the page you can change. */}
         <section className={`mt-6 ${cardClass()}`}>
@@ -112,7 +112,7 @@ export default function AccountPage() {
                 className="h-16 w-16 rounded-full object-cover"
               />
             ) : (
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-title font-bold text-primary">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-title font-medium text-primary">
                 {initial}
               </span>
             )}

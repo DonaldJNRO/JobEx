@@ -132,7 +132,7 @@ export default function HowItWorksPage() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[760px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-bold leading-[1.06] text-balance text-ink`}>
+          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.06] text-balance text-ink`}>
             How Sabię works
           </h1>
           <p className="mt-5 max-w-[46ch] text-heading leading-[1.5] text-ink-muted">
@@ -142,7 +142,7 @@ export default function HowItWorksPage() {
 
         {/* ── The visit. First, because it is the thing nobody else does. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-balance text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
             Before a place goes on Sabię, we go to it
           </h2>
           <div className="mt-5 flex flex-col gap-4 text-body leading-[1.7] text-ink-body">
@@ -164,7 +164,7 @@ export default function HowItWorksPage() {
 
         {/* ── The traveller's half. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
             When you book
           </h2>
 
@@ -194,7 +194,7 @@ export default function HowItWorksPage() {
         {/* ── The operator's half. A marketplace that explains one side has
              explained nothing, which is the same note the about page carries. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
             If you run a business
           </h2>
 
@@ -211,7 +211,7 @@ export default function HowItWorksPage() {
         {/* ── The promise that protects our own operators from our own name. ── */}
         <section className="mt-16">
           <div className={cardClass({ tone: "sunken", pad: "lg" })}>
-            <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-balance text-ink`}>
+            <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
               What Sabię will never ask you for
             </h2>
             <ul className="mt-5 m-0 flex list-none flex-col gap-3 p-0">
@@ -238,7 +238,7 @@ export default function HowItWorksPage() {
 
         {/* ── Questions. ── */}
         <section className="mt-16">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
             Questions people ask
           </h2>
           <dl className="mt-6 m-0 flex flex-col">

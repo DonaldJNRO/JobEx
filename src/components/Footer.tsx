@@ -87,9 +87,9 @@ export default function Footer() {
               </li>
             </ul>
             <div className="flex gap-3 mt-5">
-              <a href="https://twitter.com/sabieapp" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-surface-sunken flex items-center justify-center hover:bg-line-strong transition-colors text-caption font-bold">X</a>
-              <a href="https://instagram.com/sabieapp" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-surface-sunken flex items-center justify-center hover:bg-line-strong transition-colors text-caption font-bold">IG</a>
-              <a href="https://linkedin.com/company/sabieapp" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-surface-sunken flex items-center justify-center hover:bg-line-strong transition-colors text-caption font-bold">in</a>
+              <a href="https://twitter.com/sabieapp" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-surface-sunken flex items-center justify-center hover:bg-line-strong transition-colors text-caption font-medium">X</a>
+              <a href="https://instagram.com/sabieapp" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-surface-sunken flex items-center justify-center hover:bg-line-strong transition-colors text-caption font-medium">IG</a>
+              <a href="https://linkedin.com/company/sabieapp" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-surface-sunken flex items-center justify-center hover:bg-line-strong transition-colors text-caption font-medium">in</a>
             </div>
           </div>
         </div>

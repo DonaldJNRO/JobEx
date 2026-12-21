@@ -298,7 +298,7 @@ export default function RoomGallery({
 
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-heading font-extrabold text-ink">
+            <p className="text-heading font-medium text-ink">
               {quote.subtotal !== null
                 ? money(quote.subtotal, room.priceCurrency)
                 : money(room.priceAmount ?? null, room.priceCurrency)}

@@ -124,5 +124,36 @@ ok(/w-\[2px\] bg-ink/.test(shell), "the current page is marked by a rule, not a 
 // name of a business is competing with it.
 ok(!/text-body/.test(shell), "and the rail's labels sit a step below the content");
 
+console.log("\nand the inversion is gone from every page, not just the home page");
+// THE AUDIT THAT PRODUCED THIS SECTION. Sixteen pages were measured in a
+// real browser at 1440x900, reading the computed size and weight of every
+// element that renders its own text. Before:
+//
+//   /                 5.5 to 1        the one page that had been redesigned
+//   /why /sources     3.5 to 1        the editorial pages
+//   /listing/*        2.3 to 1        the page where somebody spends money
+//   /trips /cart /bookings /auth/*
+//                     1.5 to 1        five pages behind one shared component
+//
+// and 56 headings set at weight 600, 700 or 800. Revolut uses weight 700
+// twice on an 8,709px page. The site now has none at all, anywhere, and no
+// page is below 3.5 to 1.
+const everyTsx = files.map(code).join("\n");
+ok(!/font-(extrabold|black)(?![\w-])/.test(everyTsx), "nothing on the site is set above weight 700");
+// A display size is a voice. A voice does not also need to shout.
+const SIZE = /(?:sm:|md:|lg:|xl:)?text-(?:title|display|hero|monument)(?![\w-])/;
+const HEAVY = /font-(?:semibold|bold|extrabold|black)(?![\w-])/;
+const shouting = [];
+for (const f of files) {
+  for (const line of code(f).split("\n")) {
+    if (SIZE.test(line) && HEAVY.test(line)) shouting.push(f.replace("src/", "") + ": " + line.trim().slice(0, 60));
+  }
+}
+ok(shouting.length === 0, shouting.length ? shouting[0] : "and no display size is paired with a weight above 500");
+
+// Five pages sat at 1.5 to 1 because one component set their title at 24px.
+const header = code("src/components/ui/PageHeader.tsx");
+ok(/text-display sm:text-hero/.test(header), "the shared page title is 36px on a phone and 56px above it");
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);

@@ -238,7 +238,7 @@ export default function OfferScreen({
         {group.tiers.length === 0 && (
           <footer className="shrink-0 border-t border-line bg-card px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-4">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-heading font-extrabold text-ink">{money(group.fromPrice)}</p>
+              <p className="text-heading font-medium text-ink">{money(group.fromPrice)}</p>
               <Button size="lg" onClick={() => onPick(group.name, slot || undefined, day || undefined)}>Book this</Button>
             </div>
           </footer>

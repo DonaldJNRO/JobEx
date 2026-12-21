@@ -108,7 +108,7 @@ export default function RoomList({
 
   return (
     <section className="reveal">
-      <h2 className="text-heading font-bold text-ink">Pick a room</h2>
+      <h2 className="text-title font-medium text-ink">Pick a room</h2>
       {/* WILL WE FIT, answered before the prices. Airbnb puts this directly
           under the title and it is the first thing anybody checks. */}
       <p className="mb-3 mt-1 text-small text-ink-muted">{stayFacts(rooms).join(" · ")}</p>
@@ -176,7 +176,7 @@ export default function RoomList({
                   {photos > 0 && <span>{photos} {photos === 1 ? "photo" : "photos"}</span>}
                 </span>
                 <span className="mt-2 flex items-baseline justify-between gap-2">
-                  <span className="text-heading font-extrabold text-ink">
+                  <span className="text-heading font-medium text-ink">
                     {money(room.priceAmount ?? null, room.priceCurrency)}
                   </span>
                   <span className={ROW_ACTION}>

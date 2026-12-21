@@ -43,7 +43,7 @@ export default function BlogPage() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-bold leading-[1.08] text-ink`}>
+          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.08] text-ink`}>
             Writing
           </h1>
           <p className="mt-4 max-w-[58ch] text-heading leading-[1.6] text-text-muted">
@@ -61,7 +61,7 @@ export default function BlogPage() {
                 <p className="m-0 text-caption uppercase tracking-[0.2em] text-text-muted">
                   {post.date} · {post.kicker}
                 </p>
-                <h2 className={`${DISPLAY} mt-3 mb-0 text-title font-bold leading-[1.2] text-ink`}>
+                <h2 className={`${DISPLAY} mt-3 mb-0 text-title font-medium leading-[1.2] text-ink`}>
                   {post.title}
                 </h2>
                 <p className="mt-3 mb-0 text-body leading-[1.6] text-text-muted">

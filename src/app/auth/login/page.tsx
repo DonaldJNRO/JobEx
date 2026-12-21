@@ -55,7 +55,7 @@ export default function LoginPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <Image src="/images/logo-sabie.jpg" alt="Sabię" width={48} height={48} className="rounded-xl mx-auto mb-4" />
-          <h1 className="text-title font-bold text-ink">Welcome back</h1>
+          <h1 className="text-display sm:text-hero font-medium text-ink">Welcome back</h1>
           <p className="text-small text-text-muted mt-1">Log in to your Sabię account</p>
         </div>
 

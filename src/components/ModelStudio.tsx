@@ -338,7 +338,7 @@ export default function ModelStudio() {
     <div className="bg-surface">
       <div className="mx-auto max-w-[760px] px-5 py-16 sm:px-6 sm:py-20">
         <header>
-          <h1 className={`${DISPLAY} m-0 text-hero font-bold leading-[1.06] text-balance text-ink`}>
+          <h1 className={`${DISPLAY} m-0 text-hero font-medium leading-[1.06] text-balance text-ink`}>
             The model
           </h1>
           <p className="mt-5 max-w-[46ch] text-heading leading-[1.5] text-ink-muted">
@@ -356,7 +356,7 @@ export default function ModelStudio() {
 
         {/* ── 1. the scenario switch ── */}
         <section className="mt-14">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
             Pick a scenario
           </h2>
           <p className="mt-3 max-w-[62ch] text-body leading-[1.7] text-ink-body">
@@ -396,7 +396,7 @@ export default function ModelStudio() {
 
         {/* ── 2. the outputs ── */}
         <section className="mt-14">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
             What comes out
           </h2>
 
@@ -499,7 +499,7 @@ export default function ModelStudio() {
 
         {/* ── 3. the assumptions ── */}
         <section className="mt-14">
-          <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-ink`}>
+          <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-ink`}>
             Every assumption
           </h2>
 
@@ -622,7 +622,7 @@ export default function ModelStudio() {
 
         <section className="mt-14">
           <div className={cardClass({ tone: "sunken", pad: "lg" })}>
-            <h2 className={`${DISPLAY} m-0 text-title font-bold leading-[1.2] text-balance text-ink`}>
+            <h2 className={`${DISPLAY} m-0 text-title font-medium leading-[1.2] text-balance text-ink`}>
               What this model does not do
             </h2>
             <ul className="mt-5 m-0 flex list-none flex-col gap-3 p-0 text-body leading-[1.7] text-ink-body">
