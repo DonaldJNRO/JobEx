@@ -46,7 +46,7 @@ export default function BlogPage() {
           <h1 className={`t-title ${DISPLAY} m-0 text-ink`}>
             Writing
           </h1>
-          <p className="t-lead mt-4 max-w-[58ch] text-text-muted">
+          <p className="t-lead mt-4 max-w-[58ch] text-ink-muted">
             We register every business on Sabię in person, which means we end up knowing
             things about Lagos that are not written down anywhere. When one of them is worth
             your time, it goes here. Everything is counted rather than estimated, and we
@@ -58,13 +58,13 @@ export default function BlogPage() {
           {POSTS.map((post) => (
             <Link key={post.href} href={post.href} className="block no-underline">
               <article className={`${cardClass({ pad:"lg", elevated: true })} transition-shadow`}>
-                <p className="m-0 text-caption uppercase tracking-[0.2em] text-text-muted">
+                <p className="m-0 text-caption uppercase tracking-[0.2em] text-ink-muted">
                   {post.date} · {post.kicker}
                 </p>
                 <h2 className={`t-head ${DISPLAY} mt-3 mb-0 text-ink`}>
                   {post.title}
                 </h2>
-                <p className="mt-3 mb-0 text-body leading-[1.6] text-text-muted">
+                <p className="mt-3 mb-0 text-body leading-[1.6] text-ink-muted">
                   {post.standfirst}
                 </p>
                 <p className="mt-4 mb-0 text-body font-medium text-primary">Read it</p>
@@ -73,7 +73,7 @@ export default function BlogPage() {
           ))}
         </div>
 
-        <p className="mt-12 text-body text-text-muted">
+        <p className="mt-12 text-body text-ink-muted">
           Every figure we state in public, and where it came from, is on our{" "}
           <Link href="/sources" className="text-primary underline underline-offset-[3px]">
             evidence page

@@ -65,19 +65,19 @@ export default function NowhereToListPost() {
       <div className="mx-auto max-w-[720px] px-5 py-16 sm:px-6 sm:py-20">
         <Link
           href="/blog"
-          className="text-body text-text-muted underline underline-offset-4 hover:text-ink"
+          className="text-body text-ink-muted underline underline-offset-4 hover:text-ink"
         >
           Back to writing
         </Link>
 
         <header className="mt-8">
-          <p className="text-caption uppercase tracking-[0.2em] text-text-muted">
+          <p className="text-caption uppercase tracking-[0.2em] text-ink-muted">
             15 November 2026 · Field notes
           </p>
           <h1 className={`t-title ${DISPLAY} mt-4 text-ink`}>
             We knocked on 88 doors in Lagos
           </h1>
-          <p className="t-lead mt-5 text-text-muted">
+          <p className="t-lead mt-5 text-ink-muted">
             Twenty-three of our businesses are places to stay. Booking.com and Airbnb have a
             category for those. For the other sixty-eight, they have nothing at all.
           </p>
@@ -120,7 +120,7 @@ export default function NowhereToListPost() {
                   </span>
                   <span className="min-w-0">
                     <span className="font-medium text-ink">{row.group}</span>
-                    <span className="block text-body text-text-muted">{row.detail}</span>
+                    <span className="block text-body text-ink-muted">{row.detail}</span>
                   </span>
                 </li>
               ))}
@@ -178,7 +178,7 @@ export default function NowhereToListPost() {
           </p>
 
           <div className={`${cardClass({ tone:"sunken", pad: "lg" })} mt-4`}>
-            <p className="m-0 text-body leading-[1.7] text-text-muted">
+            <p className="m-0 text-body leading-[1.7] text-ink-muted">
               <b className="text-ink">How these numbers were counted.</b> Taken from the live
               Sabię catalogue on 15 November 2026, using the same visibility filter the app
               uses: no test listings, nothing hidden from discovery, nothing inactive or

@@ -121,5 +121,29 @@ ok(/text-ink-faint/.test(shell) && /text-ink(?![\w-])/.test(shell),
   "the rail separates its current page from the rest by ink");
 ok(!/bg-card/.test(shell), "and sits on the page's own ground, not a white panel");
 
+console.log("\ntwo inks on cream, and no third one hiding behind a sensible name");
+// THE GATE DID NOT CHECK COLOUR, and that is how this was missed. The home
+// page, the listing page and the city sheet all looked right while 50
+// elements rendered in #6b6b70, a grey-PURPLE left over from before the
+// brand moved off purple. It survived because --color-text-muted was still
+// declared, so Tailwind kept generating text-text-muted and the name reads
+// as perfectly sensible. A dead token is a utility the build goes on
+// offering, and somebody takes it.
+const DEAD = ["text-primary", "text-muted", "neutral-light", "neutral-dark",
+              "card-light", "card-dark", "border-light", "border-dark"];
+for (const t of DEAD) {
+  ok(!new RegExp(`--color-${t}\\s*:`).test(css), `--color-${t} is gone from the theme`);
+}
+const stray = [];
+for (const f of files) {
+  for (const m of code(f).matchAll(/(?<![\w-])(?:text|bg|border)-(?:text-(?:primary|muted)|neutral-(?:light|dark)|card-(?:light|dark)|border-(?:light|dark))(?![\w-])/g)) {
+    stray.push(`${f.replace("src/", "")}: ${m[0]}`);
+  }
+}
+ok(stray.length === 0, stray.length ? `${stray.length} still on a retired colour, e.g. ${stray[0]}` : "and nothing asks for one");
+// The two that are real.
+ok(/--color-ink:\s*#2C2C2A/i.test(css), "the ink is the brand's charcoal");
+ok(/--color-ink-muted:\s*#5F5E5A/i.test(css), "and the fact beside it is the brand's stone");
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);

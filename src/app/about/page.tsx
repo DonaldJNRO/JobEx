@@ -127,7 +127,7 @@ export default function AboutPage() {
                   {c.eyebrow}
                 </p>
                 <p className="text-body mt-3 font-medium text-ink">{c.lead}</p>
-                <p className="mt-2 text-text-muted leading-relaxed">{c.body}</p>
+                <p className="mt-2 text-ink-muted leading-relaxed">{c.body}</p>
               </div>
             ))}
           </div>
@@ -135,7 +135,7 @@ export default function AboutPage() {
           <p className="mt-stack t-head text-ink">
             Neither side is the problem. The missing layer between them is.
           </p>
-          <p className="mt-2 max-w-2xl text-text-muted leading-relaxed">
+          <p className="mt-2 max-w-2xl text-ink-muted leading-relaxed">
             Every scam in this market is paid before anyone turns up, and every good business in it is unbookable for exactly the same reason.
           </p>
         </div>
@@ -168,13 +168,13 @@ export default function AboutPage() {
                   split are still the iOS app's alone, which is why the copy
                   below claims one trip, one chat and one basket, and claims
                   no wallet and no splitting. */}
-              <p className="text-text-muted leading-relaxed mb-4">
+              <p className="text-ink-muted leading-relaxed mb-4">
                 Booking a hotel has been solved for twenty years. Everything else, the restaurants and the salons and the studios and the days out, still happens over phone calls, voice notes, and a cousin who knows somebody. So we go to those places ourselves, we film them, and we make them bookable.
               </p>
-              <p className="text-text-muted leading-relaxed mb-4">
+              <p className="text-ink-muted leading-relaxed mb-4">
                 A named representative walks in, films the place, records her own prices, and we run the shopfront until she claims it. She fills in no forms, because there was never a form. And the money waits: a licensed provider holds it until the guest has been, so a fake listing earns nothing and there is no reason to build one.
               </p>
-              <p className="text-text-muted leading-relaxed">
+              <p className="text-ink-muted leading-relaxed">
                 Nobody goes home alone, so the trip, the chat and the basket are one place. What the group decides is a thing the group can actually book.
               </p>
             </div>
@@ -205,7 +205,7 @@ export default function AboutPage() {
                 <div key={s.label} className="bg-card p-5 border border-line text-center">
                   <s.icon size={24} className="mx-auto text-primary mb-2" />
                   <p className="font-medium text-body text-ink">{s.label}</p>
-                  <p className="text-caption text-text-muted mt-0.5">{s.desc}</p>
+                  <p className="text-caption text-ink-muted mt-0.5">{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -224,7 +224,7 @@ export default function AboutPage() {
                   <Image src={t.image} alt={t.name} fill className="object-cover" />
                 </div>
                 <h3 className="font-medium text-body text-ink">{t.name}</h3>
-                <p className="text-caption text-text-muted mt-0.5">{t.role}</p>
+                <p className="text-caption text-ink-muted mt-0.5">{t.role}</p>
               </div>
             ))}
           </div>
@@ -257,7 +257,7 @@ export default function AboutPage() {
                   )}
                   <span className="min-w-0">
                     <span className="block truncate font-medium text-ink">{t.name}</span>
-                    <span className="block truncate text-body text-text-muted">{t.role}</span>
+                    <span className="block truncate text-body text-ink-muted">{t.role}</span>
                   </span>
                 </figcaption>
               </figure>
@@ -269,7 +269,7 @@ export default function AboutPage() {
       {/* Backed By */}
       <section className="py-section">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <p className="text-caption font-medium text-text-muted uppercase tracking-widest mb-6">Backed by</p>
+          <p className="text-caption font-medium text-ink-muted uppercase tracking-widest mb-6">Backed by</p>
           <div className="flex items-center justify-center gap-12 opacity-60">
             <Image src="/images/barclays-eagle-labs-logo.svg" alt="Barclays Eagle Labs" width={140} height={36} />
             <Image src="/images/fv-partner-new24.svg" alt="Foundervine" width={100} height={36} />

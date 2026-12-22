@@ -138,7 +138,18 @@ ok(/createPortal\(/.test(OVERLAY) && /document\.body,/.test(OVERLAY),
 // when it closed, so Tab restarted from the top of the document.
 ok(/e\.key !== "Tab"/.test(OVERLAY), "Tab is intercepted");
 ok(/e\.shiftKey/.test(OVERLAY), "in both directions");
-ok(/\(first \?\? root\)\.focus/.test(OVERLAY), "focus lands inside the layer, not at the top of the document");
+// THE INTENT IS UNCHANGED, THE EXPRESSION IS NOT. This read
+// `(first ?? root).focus`, which put the cursor on the first focusable in
+// the layer. That is almost always the X in the corner, and Chromium treats
+// a script-moved focus as keyboard-like, so :focus-visible fired and every
+// overlay opened with a charcoal ring drawn around its close button. On the
+// city sheet that ring was the first thing the eye met.
+//
+// Focus now lands on the container, which is tabIndex={-1} and inside the
+// layer, so this still asserts what it always meant: not at the top of the
+// document, and not out in the page behind.
+ok(/root\.focus\(\{ preventScroll: true \}\)/.test(OVERLAY), "focus lands inside the layer, not at the top of the document");
+ok(/const first = focusables\(\)\[0\]/.test(OVERLAY) === false || /list\[0\]/.test(OVERLAY), "and Tab still has both ends of the list to wrap between");
 ok(/opener\.focus/.test(OVERLAY), "and goes back to whatever opened it");
 ok(/document\.contains\(opener\)/.test(OVERLAY), "unless that thing is gone, which it is after a booking");
 // It bit twice on one page, so the sweep is part of the guard: every

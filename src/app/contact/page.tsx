@@ -72,7 +72,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="font-medium text-body text-ink">Address</p>
-                    <p className="text-body text-text-muted">20 Wenlock Road, London, N1 7GU, UK</p>
+                    <p className="text-body text-ink-muted">20 Wenlock Road, London, N1 7GU, UK</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -89,7 +89,7 @@ export default function ContactPage() {
 
             <div>
               <h3 className="font-medium text-body text-ink mb-3">For businesses</h3>
-              <p className="text-body text-text-muted leading-relaxed">
+              <p className="text-body text-ink-muted leading-relaxed">
                 Want to list your property, experience, or event on Sabię? Visit{" "}
                 <a href="https://studio.sabieapp.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">
                   Sabię Studio
@@ -105,7 +105,7 @@ export default function ContactPage() {
               <div className="text-center py-12">
                 <CheckCircle size={48} className="mx-auto text-settled-ink mb-4" />
                 <h3 className="t-head text-ink">Message sent</h3>
-                <p className="text-body text-text-muted mt-2">
+                <p className="text-body text-ink-muted mt-2">
                   It is with us now. We reply to {CONTACT_EMAIL} within a working day.
                 </p>
                 <button onClick={() => setSubmitted(false)} className="mt-6 text-body text-primary font-medium hover:underline">

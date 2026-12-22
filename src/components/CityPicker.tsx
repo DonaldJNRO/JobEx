@@ -126,14 +126,23 @@ export default function CityPicker({
             role="dialog"
             aria-modal="true"
             aria-label="Where are you going?"
-            className="max-h-[85dvh] w-full overflow-y-auto bg-card p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:max-w-md sm: sm:pb-6"
+            // CREAM, AND A DANGLING CLASS. This was bg-card, #ffffff, on a
+            // site whose every other surface is #FAF6ED: a white sheet over a
+            // cream page, which is the mistake the rail and the listing
+            // panels already had. It also carried a bare "sm:" with nothing
+            // after it, left behind when the radius sweep removed
+            // sm:rounded-2xl from the middle of the string.
+            //
+            // It separates from the page by the scrim behind it, which is
+            // what a scrim is for, and by one hairline.
+            className="max-h-[85dvh] w-full overflow-y-auto border border-line bg-surface p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:max-w-md sm:pb-6"
           >
             <div className="mx-auto mb-5 h-1 w-10 bg-line sm:hidden" />
 
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="t-head text-ink">Where are you going?</h2>
-                <p className="mt-1.5 text-body leading-relaxed text-text-muted">
+                <p className="mt-1.5 text-body leading-relaxed text-ink-muted">
                   We go deep in a few places rather than thin everywhere. Your feed leans toward the city you pick.
                 </p>
               </div>
@@ -147,8 +156,13 @@ export default function CityPicker({
               </button>
             </div>
 
-            <p className="mt-6 text-body text-text-muted">Live now</p>
-            <ul className="mt-2 overflow-hidden bg-surface-sunken">
+            <p className="mt-7 text-caption uppercase tracking-[0.08em] text-ink-muted">Live now</p>
+            {/* NOT A PANEL INSIDE A PANEL. This list was bg-surface-sunken, so
+                the sheet held a grey slab, and each city's categories were
+                white chips inside that slab: three grounds stacked inside one
+                dialog on a cream page. Hairlines between the rows do the
+                separating and the sheet keeps one ground. */}
+            <ul className="mt-2 border-t border-line">
               {live.map((c) => {
                 const picked = c.id === selected;
                 const flag = flagFor(c.country);
@@ -160,7 +174,11 @@ export default function CityPicker({
                       aria-current={picked ? "true" : undefined}
                       className="flex w-full items-center gap-3 px-4 py-4 text-left hover:bg-surface"
                     >
-                      {flag && <span className="t-head" aria-hidden="true">{flag}</span>}
+                      {/* An emoji, at reading size. t-head put it at 20px on
+                          a phone and 32px on a desktop, in the display role,
+                          so a flag was set larger than the city it belongs
+                          to and the row's tallest thing was a picture. */}
+                      {flag && <span className="text-body leading-none" aria-hidden="true">{flag}</span>}
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline gap-2">
                           <span className="text-body font-medium text-ink">{c.name}</span>
@@ -170,20 +188,25 @@ export default function CityPicker({
                             </span>
                           )}
                         </span>
+                        {/* ONE LINE, NOT FOUR BOXES. Each category was a
+                            filled chip in a flex-wrap, so Lagos, which has
+                            all four, broke onto a second row and left
+                            "Events" sitting alone under the others while
+                            Abuja, with two, did not. Rows of different
+                            heights down a list read as broken. These are
+                            facts about a city, so they are set the way every
+                            other fact on this site is: 12px, muted, joined
+                            by the separator the cards already use. */}
                         {!!c.categories?.length && (
-                          <span className="mt-1.5 flex flex-wrap gap-1.5">
-                            {c.categories.map((id) => (
-                              <span key={id} className="bg-card px-2.5 py-1 text-caption text-ink-muted">
-                                {CATEGORY_LABELS[id as keyof typeof CATEGORY_LABELS] || id}
-                              </span>
-                            ))}
+                          <span className="mt-1 block text-caption text-ink-muted">
+                            {c.categories
+                              .map((id) => CATEGORY_LABELS[id as keyof typeof CATEGORY_LABELS] || id)
+                              .join(" · ")}
                           </span>
                         )}
                       </span>
                       {picked && (
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary">
-                          <Check className="h-4 w-4 text-white" strokeWidth={3} />
-                        </span>
+                        <Check className="h-4 w-4 shrink-0 text-ink" strokeWidth={2} aria-hidden="true" />
                       )}
                     </button>
                   </li>

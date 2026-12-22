@@ -145,7 +145,7 @@ export default function RoomGallery({
         // into whatever height is going and fills it, so there is no dead
         // space and no letterbox. A minimum, so it cannot be squeezed to a
         // strip when a room does have a lot to say.
-        className="flex max-h-[42dvh] min-h-[30dvh] min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth bg-neutral-dark [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex max-h-[42dvh] min-h-[30dvh] min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth bg-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, i) => (
           <div key={item.src} className="relative flex w-full shrink-0 snap-center items-center justify-center">

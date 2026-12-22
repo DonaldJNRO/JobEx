@@ -187,7 +187,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
             <MapPin size={32} className="text-primary/40" />
           </div>
           <h2 className="t-head text-ink">Listing not found</h2>
-          <p className="text-text-muted mt-2">This listing may have been removed.</p>
+          <p className="text-ink-muted mt-2">This listing may have been removed.</p>
           <Link href="/" className="inline-flex items-center gap-2 mt-6 bg-primary text-white px-6 py-3 font-medium hover:bg-primary-dark transition-colors">
             Browse Listings
           </Link>
@@ -352,7 +352,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
               on the spot when the listing takes payment, is not a cafe and
               has an allocation. It has fired 14 times. Every listing's page
               still promised a 12 hour wait. */}
-          <p className="text-caption text-text-muted text-center mt-3">
+          <p className="text-caption text-ink-muted text-center mt-3">
             {instant
               // THE SERVER'S SENTENCE, WHOLE. This prefixed it with "Confirmed
               // on the spot." and bookingTerms already returns exactly that
@@ -373,7 +373,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
   return (
     <div ref={revealRef} className="min-h-screen bg-surface">
       {/* Image Gallery */}
-      <div className="relative bg-neutral-dark">
+      <div className="relative bg-ink">
         <div className="max-w-6xl mx-auto">
           <div
             // w-full IS LOAD BEARING. An element carrying a
@@ -410,7 +410,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                 onLoad={() => setImageLoaded(true)}
               />
             ) : (
-              <div className="w-full h-full bg-neutral-dark flex items-center justify-center">
+              <div className="w-full h-full bg-ink flex items-center justify-center">
                 <MapPin size={64} className="text-ink/10" />
               </div>
             )}
@@ -712,7 +712,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                       <dl className="space-y-1.5">
                         {openingWeek.map((row) => (
                           <div key={row.day} className="flex justify-between gap-4 text-body">
-                            <dt className="text-text-muted">{row.label}</dt>
+                            <dt className="text-ink-muted">{row.label}</dt>
                             <dd className={row.closed ? "text-ink-muted" : "text-ink font-medium"}>{row.hours}</dd>
                           </div>
                         ))}
@@ -762,7 +762,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
               <div className="space-y-4 text-body">
                 {type && (
                   <div className="flex justify-between">
-                    <span className="text-text-muted">Type</span>
+                    <span className="text-ink-muted">Type</span>
                     <span className="font-medium text-ink text-right max-w-[60%]">{type}</span>
                   </div>
                 )}
@@ -807,7 +807,7 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                 {([
                   ...(visitedBySabie(listing) ? [{ icon: Shield, text: "Visited by Sabię" }] : []),
                 ]).map((badge) => (
-                  <div key={badge.text} className="flex items-center gap-2.5 text-caption text-text-muted">
+                  <div key={badge.text} className="flex items-center gap-2.5 text-caption text-ink-muted">
                     <badge.icon size={14} className="text-primary shrink-0" />
                     {badge.text}
                   </div>

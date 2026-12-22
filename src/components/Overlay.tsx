@@ -51,11 +51,23 @@ export default function Overlay({ children }: { children: ReactNode }) {
         (el) => el.offsetParent !== null || el === document.activeElement,
       );
 
-    // Into the layer, on the first thing worth focusing. The container
-    // itself when there is nothing, so the reader lands inside the dialog
-    // rather than at the top of the page behind it.
-    const first = focusables()[0];
-    (first ?? root).focus({ preventScroll: true });
+    // ONTO THE DIALOG, NOT ONTO ITS CLOSE BUTTON.
+    //
+    // This focused focusables()[0], and the first focusable inside a sheet is
+    // almost always the X in its corner. Chromium treats focus moved by
+    // script as keyboard-like, so :focus-visible fired and every overlay on
+    // this site opened with a 2px charcoal ring drawn around its close
+    // button: on the city sheet that ring was the first thing the eye landed
+    // on, a boxed X sitting beside the heading.
+    //
+    // The container is already tabIndex={-1}, so focusing it keeps the
+    // reader inside the dialog, reads its aria-label, and leaves Tab to
+    // reach the controls in order. WAI-ARIA's dialog pattern prefers this
+    // exactly when the first control is a Close button, because landing on
+    // "Close" announces the way out before the thing itself.
+    //
+    // `first` is still computed below, where the Tab trap needs it.
+    root.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;

@@ -56,7 +56,7 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <Image src="/images/logo-sabie.jpg" alt="Sabię" width={48} height={48} className="mx-auto mb-4" />
           <h1 className="t-title text-ink">Welcome back</h1>
-          <p className="text-body text-text-muted mt-1">Log in to your Sabię account</p>
+          <p className="text-body text-ink-muted mt-1">Log in to your Sabię account</p>
         </div>
 
         {/* Card */}
@@ -79,7 +79,7 @@ export default function LoginPage() {
 
           <div className="flex items-center gap-3 my-5">
             <hr className="flex-1 border-line" />
-            <span className="text-caption text-text-muted">or</span>
+            <span className="text-caption text-ink-muted">or</span>
             <hr className="flex-1 border-line" />
           </div>
 
@@ -91,11 +91,11 @@ export default function LoginPage() {
                 was for disappeared. The label is visible, not sr-only, because
                 that second problem affects everybody, not only screen readers. */}
             <div>
-              <label htmlFor="login-email" className="block text-body text-text-muted mb-1.5">
+              <label htmlFor="login-email" className="block text-body text-ink-muted mb-1.5">
                 Email
               </label>
               <div className="relative">
-                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
                 <input
                   id="login-email"
                   type="email"
@@ -108,11 +108,11 @@ export default function LoginPage() {
               </div>
             </div>
             <div>
-              <label htmlFor="login-password" className="block text-body text-text-muted mb-1.5">
+              <label htmlFor="login-password" className="block text-body text-ink-muted mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
                 <input
                   id="login-password"
                   type={showPassword ? "text" : "password"}
@@ -131,7 +131,7 @@ export default function LoginPage() {
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-text-muted hover:text-ink"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-ink-muted hover:text-ink"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -143,7 +143,7 @@ export default function LoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-body text-text-muted mt-6">
+        <p className="text-center text-body text-ink-muted mt-6">
           Don&apos;t have an account?{" "}
           <Link href="/auth/signup" className="text-primary font-medium hover:underline">Sign up</Link>
         </p>

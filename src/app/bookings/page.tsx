@@ -88,7 +88,7 @@ export default function BookingsPage() {
       <div className="mx-auto max-w-3xl px-4 py-section">
         <header className="mb-8">
           <h1 className="t-head text-ink">My bookings</h1>
-          <p className="mt-1.5 text-body text-text-muted">
+          <p className="mt-1.5 text-body text-ink-muted">
             Your code is what you say at the door.
           </p>
         </header>
@@ -133,7 +133,7 @@ export default function BookingsPage() {
                       />
                     ) : (
                       <div className="flex h-16 w-16 shrink-0 items-center justify-center bg-surface-sunken">
-                        <MapPin size={20} className="text-text-muted/40" />
+                        <MapPin size={20} className="text-ink-muted/40" />
                       </div>
                     )}
                     <div className="min-w-0 flex-1">

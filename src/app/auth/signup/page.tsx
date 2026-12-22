@@ -53,7 +53,7 @@ export default function SignupPage() {
         <div className="text-center mb-8">
           <Image src="/images/logo-sabie.jpg" alt="Sabię" width={48} height={48} className="mx-auto mb-4" />
           <h1 className="t-title text-ink">Create your account</h1>
-          <p className="text-body text-text-muted mt-1">Join Sabię and start planning trips</p>
+          <p className="text-body text-ink-muted mt-1">Join Sabię and start planning trips</p>
         </div>
 
         <div className="bg-card border border-line p-8 shadow-sm">
@@ -74,7 +74,7 @@ export default function SignupPage() {
 
           <div className="flex items-center gap-3 my-5">
             <hr className="flex-1 border-line" />
-            <span className="text-caption text-text-muted">or</span>
+            <span className="text-caption text-ink-muted">or</span>
             <hr className="flex-1 border-line" />
           </div>
 
@@ -85,35 +85,35 @@ export default function SignupPage() {
                 44px minimum. The password rule moves out of the placeholder to
                 a hint under the field, where it survives being typed into. */}
             <div>
-              <label htmlFor="signup-name" className="block text-body text-text-muted mb-1.5">Full name</label>
+              <label htmlFor="signup-name" className="block text-body text-ink-muted mb-1.5">Full name</label>
               <div className="relative">
-                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
                 <input id="signup-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required className={fieldClass({ icon: true })} />
               </div>
             </div>
             <div>
-              <label htmlFor="signup-email" className="block text-body text-text-muted mb-1.5">Email</label>
+              <label htmlFor="signup-email" className="block text-body text-ink-muted mb-1.5">Email</label>
               <div className="relative">
-                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+                <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
                 <input id="signup-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required className={fieldClass({ icon: true })} />
               </div>
             </div>
             <div>
-              <label htmlFor="signup-password" className="block text-body text-text-muted mb-1.5">Password</label>
+              <label htmlFor="signup-password" className="block text-body text-ink-muted mb-1.5">Password</label>
               <div className="relative">
-                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
                 <input id="signup-password" type={showPassword ? "text" : "password"} autoComplete="new-password" aria-describedby="signup-password-hint" value={password} onChange={(e) => setPassword(e.target.value)} required className={fieldClass({ icon: true, trailing: true })} />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-text-muted hover:text-ink"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-ink-muted hover:text-ink"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
-              <p id="signup-password-hint" className="mt-1.5 text-caption text-text-muted">
+              <p id="signup-password-hint" className="mt-1.5 text-caption text-ink-muted">
                 At least 6 characters.
               </p>
             </div>
@@ -122,12 +122,12 @@ export default function SignupPage() {
             </Button>
           </form>
 
-          <p className="text-caption text-text-muted text-center mt-4">
+          <p className="text-caption text-ink-muted text-center mt-4">
             By signing up, you agree to our <Link href="/terms" className="text-primary hover:underline">Terms</Link> and <Link href="/privacy" className="text-primary hover:underline">Privacy Policy</Link>.
           </p>
         </div>
 
-        <p className="text-center text-body text-text-muted mt-6">
+        <p className="text-center text-body text-ink-muted mt-6">
           Already have an account?{" "}
           <Link href="/auth/login" className="text-primary font-medium hover:underline">Log in</Link>
         </p>

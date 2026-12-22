@@ -111,7 +111,7 @@ export default function OfferScreen({
                 const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
                 if (i !== at) setAt(i);
               }}
-              className="flex snap-x snap-mandatory overflow-x-auto bg-neutral-dark [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex snap-x snap-mandatory overflow-x-auto bg-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {media.map((m, i) => (
                 <div key={m.src} className="relative aspect-[4/3] w-full shrink-0 snap-center">

@@ -44,7 +44,7 @@ export default function BookingFields({ booking }: { booking: TravellerBooking }
     <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 text-body">
       {rows.map((row) => (
         <div key={row.label} className="contents">
-          <dt className="text-text-muted">{row.label}</dt>
+          <dt className="text-ink-muted">{row.label}</dt>
           <dd
             className={`m-0 text-right font-medium ${ row.value ?"text-ink" : "text-ink-faint font-normal"
             } ${row.mono && row.value ? "font-mono tracking-wide" : ""}`}

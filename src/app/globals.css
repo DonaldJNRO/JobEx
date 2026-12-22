@@ -72,14 +72,22 @@
   --color-action-wash: #F9EDD9;   /* a gold chip that is NOT pressable, with secondary-ink at 4.92:1 */
   --color-ink-wash: #E5E2D9;      /* the neutral chip, replacing bg-primary/10 */
   --color-focus: #2C2C2A;         /* 12.97:1 on cream. Full opacity: a /30 ring composites to 1.3:1 and is why nothing on this site shows focus today */
-  --color-neutral-light: #f8f7f4;
-  --color-neutral-dark: #0f0f13;
-  --color-text-primary: #3a3a42;
-  --color-text-muted: #6b6b70;
-  --color-card-light: #ffffff;
-  --color-card-dark: #18181f;
-  --color-border-light: rgba(0, 0, 0, 0.06);
-  --color-border-dark: rgba(255, 255, 255, 0.06);
+  /* EIGHT DEAD TOKENS USED TO SIT HERE, and one of them was doing damage.
+     They are the leftovers of the pre-cream, pre-de-purpling palette:
+     neutral-light/dark, text-primary/muted, card-light/dark and
+     border-light/dark, every one of them with zero consumers by the time
+     they were deleted. Nothing to do with the brand's cream, charcoal and
+     gold, and three of them carry a dark-mode value on a site whose html is
+     declared color-scheme: light.
+
+     --color-text-muted was #6b6b70, a grey-PURPLE, and 50 elements across
+     the site had drifted onto it, including the city sheet's own body copy,
+     because text-text-muted reads as a sensible name and Tailwind generated
+     the utility for free. The system has two inks on cream and that was a
+     silent third.
+
+     A dead token is not harmless. It is a utility class the build keeps
+     offering, and somebody will take it. */
 
   /* SEMANTIC SURFACES AND INK, so a colour is chosen by what it IS rather than
      by what it looks like. The site was built dark with 311 hardcoded

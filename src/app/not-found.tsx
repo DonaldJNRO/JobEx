@@ -10,7 +10,7 @@ export default function NotFound() {
         </div>
         <h1 className="t-title text-ink mb-2">404</h1>
         <h2 className="t-head text-ink mb-2">Page not found</h2>
-        <p className="text-text-muted max-w-md mx-auto mb-8">
+        <p className="text-ink-muted max-w-md mx-auto mb-8">
           Looks like this page went on a trip without telling us. Let&apos;s get you back on track.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
