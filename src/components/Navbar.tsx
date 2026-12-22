@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { cx, BUTTON } from "@/lib/ui-recipes";
 import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
@@ -120,11 +121,31 @@ export default function Navbar() {
                 <Link href="/auth/login" className="text-body font-medium text-ink-muted hover:text-ink px-4 py-2 transition-colors">
                   Log in
                 </Link>
-                {/* PURPLE, because purple is the action. This was gold, and
-                    the button it leads to on the signup page was purple: the
-                    same act, two colours, one tap apart. Gold is the bee's
-                    colour and it stays an accent. */}
-                <Link href="/auth/signup" className="text-body font-medium bg-primary hover:bg-primary-dark text-white px-5 py-2.5 transition-colors">
+                {/* GOLD, THROUGH THE RECIPE, and the comment that used to sit
+                    here is the reason this needed saying out loud.
+
+                    It read "PURPLE, because purple is the action. This was
+                    gold, and the button it leads to on the signup page was
+                    purple: the same act, two colours, one tap apart." Every
+                    word of that is now false. The site was de-purpled,
+                    --color-primary is charcoal, and globals.css states in
+                    capitals that the action is gold and that charcoal marks
+                    the things that are simply true. The comment survived the
+                    colour change and went on justifying a hardcoded fill,
+                    which is precisely the drift globals.css warns about.
+
+                    And the bug it described is still here, inverted: the
+                    signup page's own submit button goes through
+                    BUTTON.variant.primary and is GOLD, so the button leading
+                    to it was charcoal and the button it lands on was gold.
+                    The same act, two colours, one tap apart.
+
+                    So it takes the recipe rather than spelling a fill, which
+                    is what stops this happening a third time. */}
+                <Link
+                  href="/auth/signup"
+                  className={cx(BUTTON.base, BUTTON.variant.primary, "px-5 py-2.5 text-body")}
+                >
                   Sign up
                 </Link>
               </>
@@ -169,7 +190,13 @@ export default function Navbar() {
           ) : (
             <>
               <Link href="/auth/login" className="block text-body font-medium py-2.5 px-3 text-ink-muted" onClick={() => setMobileOpen(false)}>Log in</Link>
-              <Link href="/auth/signup" className="block text-body font-medium bg-primary hover:bg-primary-dark text-white text-center py-3 mt-2" onClick={() => setMobileOpen(false)}>Sign up</Link>
+              <Link
+                href="/auth/signup"
+                className={cx(BUTTON.base, BUTTON.variant.primary, "mt-2 w-full py-3 text-body")}
+                onClick={() => setMobileOpen(false)}
+              >
+                Sign up
+              </Link>
             </>
           )}
         </div>
