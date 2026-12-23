@@ -66,11 +66,11 @@ export default function SignupForm() {
       <div className={cardClass({ tone: "sunken", pad: "md" })}>
         <p className="t-head text-ink">You are on the list.</p>
         <p className="mt-2 text-body text-ink-body">
-          We will add you to the test and send you the link to install Sabię. It usually
-          takes a day. Keep an eye on that email address.
+          We will add you to the test and send you the link to install Sabię. That can take
+          a few days over the holidays, so keep an eye on that email address.
         </p>
         <p className="mt-3 text-caption text-ink-muted">
-          Nothing else to do for now. If you do not hear from us within three days, reply
+          Nothing else to do for now. If you have not heard from us by the new year, reply
           to whoever sent you this.
         </p>
       </div>
