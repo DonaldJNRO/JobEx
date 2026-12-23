@@ -55,7 +55,13 @@ export default function Opening({ count, where }: { count: number; where: string
           max-w in `ch` rather than pixels, so the measure holds at both sizes
           without a second number: roughly 13 characters a line on a phone and
           16 on a desktop, which is two to three lines of sentence either way. */}
-      <h1 className="t-statement max-w-[16ch] text-ink">
+      {/* IT ARRIVES, RATHER THAN BEING THERE. No JavaScript: .rise-in is a
+          CSS animation with backwards fill, so it runs the moment the
+          stylesheet lands and holds the 0% state through its delay instead of
+          flashing in first. 20px of travel rather than the usual 14, because
+          a line this size needs further to move before the eye reads it as
+          moving at all. */}
+      <h1 className="t-statement rise-in max-w-[16ch] text-ink" style={{ ["--rise" as string]: "20px" }}>
         We book the places the booking platforms overlooked.
       </h1>
 
@@ -69,7 +75,12 @@ export default function Opening({ count, where }: { count: number; where: string
           12px, uppercase, tracked out. Every reference measured parks its
           small print at 12px and keeps it there: Revolut uses that size 110
           times on one page. */}
-      <p className="mt-5 text-caption uppercase tracking-[0.08em] text-ink-faint sm:mt-7">
+      {/* One stagger step behind the line, so the count reads as a
+          consequence of the sentence rather than arriving beside it. */}
+      <p
+        className="rise-in mt-5 text-caption uppercase tracking-[0.08em] text-ink-faint sm:mt-7"
+        style={{ ["--delay" as string]: "110ms" }}
+      >
         {count} {count === 1 ? "place" : "places"} in {where}
       </p>
     </section>

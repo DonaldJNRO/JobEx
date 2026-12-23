@@ -135,7 +135,12 @@ export default function CityPicker({
             //
             // It separates from the page by the scrim behind it, which is
             // what a scrim is for, and by one hairline.
-            className="max-h-[85dvh] w-full overflow-y-auto border border-line bg-surface p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:max-w-md sm:pb-6"
+            // IT RISES. The sheet used to appear, fully formed, in one
+            // frame, which is the single clearest tell that a thing is a div
+            // and not an object. 20px, the lead travel, because it is a
+            // surface rather than a card in a list.
+            className="rise-in max-h-[85dvh] w-full overflow-y-auto border border-line bg-surface p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:max-w-md sm:pb-6"
+            style={{ ["--rise" as string]: "20px" }}
           >
             <div className="mx-auto mb-5 h-1 w-10 bg-line sm:hidden" />
 

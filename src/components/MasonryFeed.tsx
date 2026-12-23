@@ -20,6 +20,7 @@
 // rectangle in a wall of photographs reads as broken rather than as missing.
 
 import ListingCard from "./ListingCard";
+import Reveal, { stagger } from "./Reveal";
 import { splitColumns } from "@/lib/masonry";
 import { useFeedColumns } from "@/lib/useFeedColumns";
 import { getListingImage, type Listing } from "@/lib/listings";
@@ -50,8 +51,14 @@ export default function MasonryFeed({ listings }: { listings: Listing[] }) {
       {split.map((column, i) => (
         <div key={i} className="flex min-w-0 flex-1 flex-col gap-4 sm:gap-5">
           {column.map((listing, j) => (
+            // THE WALL ASSEMBLES INSTEAD OF BEING THERE. Each tile waits for
+            // the viewport and then rises 14px as it fades, staggered down
+            // its own column so the columns move together rather than the
+            // right-hand one trailing. The stagger is capped at six steps,
+            // or the twentieth card in a column would wait over a second and
+            // somebody scrolling fast would reach a row that had not begun.
+            <Reveal key={listing.id} delay={stagger(j)}>
             <ListingCard
-              key={listing.id}
               listing={listing}
               masonry
               // The stagger runs down each column rather than across the
@@ -59,6 +66,7 @@ export default function MasonryFeed({ listings }: { listings: Listing[] }) {
               // the right-hand one trailing the left.
               index={j}
             />
+            </Reveal>
           ))}
         </div>
       ))}

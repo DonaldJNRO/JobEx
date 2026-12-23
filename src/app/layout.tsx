@@ -156,6 +156,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             test, and the whole point is that both finish before anything is
             painted. Wrapped because localStorage throws in a private window,
             where the strip simply shows. */}
+        {/* MOTION IS OPT-IN, AND THE OPT-IN IS THIS LINE.
+            globals.css hides a [data-reveal] element only under
+            html[data-motion="on"], so a visitor whose JavaScript never
+            arrives sees the page in full rather than a wall of invisible
+            cards waiting for an observer that will not run. Blocking and in
+            <head>, before the first paint, so there is no frame where a card
+            is visible and then hidden again.
+
+            prefers-reduced-motion is checked HERE as well as in the
+            stylesheet. The CSS alone would be enough to stop the movement,
+            but leaving the attribute off means the hidden state is never
+            applied at all, so nothing depends on a class arriving. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var h=document.documentElement;try{if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)h.dataset.motion='on'}catch(e){h.dataset.motion='on'}})()`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var h=document.documentElement;try{if(localStorage.getItem(${JSON.stringify(APP_STRIP_KEY)})){h.dataset.appstrip='off';return}}catch(e){}var u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)&&/Safari/.test(u)&&!/CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV|MicroMessenger/.test(u))h.dataset.appstrip='off'})()`,

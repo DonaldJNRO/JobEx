@@ -412,65 +412,112 @@
 ::-webkit-scrollbar-thumb { background: rgba(28,28,34,0.20); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(28,28,34,0.35); }
 
-/* ── Animations ── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-14px); }
+/* ── MOTION ──────────────────────────────────────────────────────────────
+   WHAT WAS HERE, AND WHY ALMOST ALL OF IT IS GONE.
+
+   Twelve keyframes and ten animate-* utilities were defined in this file and
+   the site used THREE of them: shimmer, spin and pulse, all of which are
+   loading states rather than motion. float, float-delayed, pulse-glow,
+   gradient-x, blob, count-up, scale-in, slide-in-right and slide-up had zero
+   consumers between them. They are the vocabulary of a 2021 landing page,
+   blobs and floating cards and animating gradients, and they sat here for
+   years describing a site this never was.
+
+   So nothing on sabieapp.com moved. Not the feed, not the headline, not a
+   card under the cursor, not the move from one page to the next. That is
+   most of what reads as "a brochure" however well the type is set: every
+   site this one is measured against is produced, and motion is the cheapest
+   production there is.
+
+   THE VOCABULARY IS FOUR NUMBERS, and they are not negotiable per component,
+   which is how the last lot ended up with ten.
+
+     travel    14px for a thing in a list, 20px for the one line at the top.
+               Further than about 24 and it reads as a slide rather than as
+               something settling.
+     duration  420ms. Under 250 nothing registers; over 600 the page feels
+               like it is thinking.
+     easing    cubic-bezier(0.16, 1, 0.3, 1). Expo-out: almost all the
+               distance is covered in the first third, so it arrives fast and
+               settles slowly, which is what "expensive" feels like. Linear
+               and ease-in-out both read as cheap.
+     stagger   55ms. Enough to see a sequence, not enough to wait for one.
+
+   ONLY opacity AND transform. Both are composited on the GPU, so a wall of
+   forty-three cards animating costs no layout and no paint. Anything that
+   moves a width, a height or a top is a dropped frame on a mid-range Android
+   on Nigerian mobile data, which is who this is for. */
+
+:root {
+  --motion-travel: 14px;
+  --motion-travel-lead: 20px;
+  --motion-duration: 420ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-stagger: 55ms;
 }
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, var(--rise, var(--motion-travel)), 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+
+/* ABOVE THE FOLD, AND IT NEEDS NO JAVASCRIPT.
+   The one line at the top runs the moment the stylesheet lands. `backwards`
+   is what makes that safe: the element is held at the keyframe's 0% state
+   through its delay instead of flashing in at full opacity first. If the
+   stylesheet never arrives the text is simply there, which is the right
+   failure. */
+.rise-in {
+  animation: rise-in var(--motion-duration) var(--motion-ease) var(--delay, 0ms) backwards;
 }
-@keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+
+/* BELOW THE FOLD, WHICH DOES NEED IT.
+   A card cannot animate on arrival because it arrives a thousand pixels down
+   the page. So it waits for the viewport, and that means JavaScript, and that
+   means the hidden state has to be something only JavaScript can ask for, or
+   a visitor whose bundle never loads gets a blank wall of invisible cards.
+
+   The gate is an attribute on <html>, set by a blocking script in <head>
+   before the first paint, which is the same trick the app strip already uses
+   to avoid shoving the page down when it mounts. No script, no attribute, no
+   hidden state: everything is simply visible. */
+html[data-motion="on"] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--rise, var(--motion-travel)), 0);
+  transition:
+    opacity var(--motion-duration) var(--motion-ease) var(--delay, 0ms),
+    transform var(--motion-duration) var(--motion-ease) var(--delay, 0ms);
+  /* The browser is told what is about to change so it can promote the layer
+     once, rather than on the first frame of forty-three transitions. */
+  will-change: opacity, transform;
 }
-@keyframes slide-up {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
+html[data-motion="on"] [data-reveal="in"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  /* Dropped the moment it has arrived. A permanent will-change holds a
+     compositor layer per card for the life of the page. */
+  will-change: auto;
 }
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
+
+/* THE WHOLE THING, OFF, FOR ANYBODY WHO ASKED.
+   The blanket rule further up already collapses every duration to 0.01ms,
+   but a reveal that depends on a class arriving would then snap rather than
+   simply be there. Stated again, explicitly, because this is the one place
+   where getting it wrong hides content. */
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
+  html[data-motion="on"] [data-reveal],
+  html[data-motion="on"] [data-reveal="in"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
+
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
-/* THE LAST OF THE OLD PURPLE. rgba(68,54,109) is #44366d written in decimal,
-   so it survived the brand change: every search was for the hex. A keyframe
-   is exactly where a colour hides, because nothing reads it until it runs. */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(44, 44, 42, 0.4); }
-  50% { box-shadow: 0 0 0 12px rgba(44, 44, 42, 0); }
-}
-@keyframes gradient-x {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes blob {
-  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-}
-
-.animate-float { animation: float 6s ease-in-out infinite; }
-.animate-float-delayed { animation: float 6s ease-in-out infinite 2s; }
-.animate-fade-in-up { animation: fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
-.animate-scale-in { animation: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.animate-slide-up { animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.animate-slide-in-right { animation: slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
-.animate-gradient-x { animation: gradient-x 3s ease infinite; background-size: 200% 200%; }
-.animate-blob { animation: blob 7s ease-in-out infinite; }
 .animate-shimmer {
   /* A white sheen is invisible on a white page. This is the loading skeleton. */
   background: linear-gradient(90deg, transparent 25%, rgba(28,28,34,0.06) 50%, transparent 75%);
