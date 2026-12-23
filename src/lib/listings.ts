@@ -317,6 +317,42 @@ export async function getListingById(id: string): Promise<Listing | null> {
   return null;
 }
 
+/**
+ * A business id from `businesses_index`, which is NOT an ad document id.
+ *
+ * A BUSINESS IS STORED TWICE AND THE TWO IDS NEVER MATCH. Measured
+ * 23 Dec 2026: 128 index documents, 116 carrying an `adId`, and **zero**
+ * whose own id equals it. The index id is a composite built from the
+ * owner, the role and the name, like
+ * `0bty…fgj2_food_beverage_manager_the_ice_cream_factory`, while the ad
+ * lives at `ads/<Role>/documents/miZd2EZQVNMw1jm6Czbd`.
+ *
+ * So `/b/<index id>` answered 404 while `/b/<ad id>` redirected perfectly,
+ * on the same business, on the same day. The app shared the index id
+ * before 29 Oct 2026, which means every business link shared in that
+ * period is still dead in somebody's WhatsApp. This is what brings them
+ * back.
+ *
+ * TRIED AFTER the direct id lookup and BEFORE the prefix guess. The direct
+ * hit is cheaper, and an exact match in the index should always beat a
+ * fuzzy match on the front of an id.
+ *
+ * An index entry with no `adId` resolves to nothing, which is correct:
+ * twelve of them have no listing behind them at all, and a 404 is the
+ * honest answer for a business that is not there.
+ */
+export async function getListingByBusinessId(id: string): Promise<Listing | null> {
+  try {
+    const snap = await getDoc(doc(db, "businesses_index", id));
+    if (!snap.exists()) return null;
+    const adId = String((snap.data() as { adId?: unknown })?.adId ?? "").trim();
+    if (!adId) return null;
+    return await getListingById(adId);
+  } catch {
+    return null;
+  }
+}
+
 /** Every ad document, across all six role collections. Small enough to do
     (thirty-odd listings) and only reached on the fallback paths below. */
 export async function getAllListings(): Promise<Listing[]> {
@@ -438,6 +474,10 @@ export async function resolveListing(param: string): Promise<ResolvedListing | n
 
   const byId = await getListingById(value);
   if (byId) return found(byId);
+
+  // The id the app shared before 29 Oct 2026. See getListingByBusinessId.
+  const byBusiness = await getListingByBusinessId(value);
+  if (byBusiness) return found(byBusiness);
 
   return found(await getListingByIdPrefix(value));
 }
