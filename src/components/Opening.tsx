@@ -43,8 +43,9 @@ export default function Opening({ count, where }: { count: number; where: string
   return (
     <section className="px-gutter pt-8 pb-7 sm:px-6 sm:pt-16 sm:pb-10 lg:px-8">
       {/* 56px on a phone, 88px from the tablet up. Both are rungs of the
-          scale, monument having been added for this one line and reserved to
-          it. leading at 1.02 and tracking at -0.02em are Revolut's figures to
+          scale. This ran at 88px on a desktop for one day and it was too
+          big; 88 was Revolut's number and three of the four sites measured
+          sit near 2 to 1, not 5.5. leading at 1.02 and tracking at -0.02em are Revolut's figures to
           two decimal places: at this size the default 1.2 line-height opens
           gaps a reader falls into, and letters set for 16px are too loose.
 
@@ -61,7 +62,7 @@ export default function Opening({ count, where }: { count: number; where: string
           flashing in first. 20px of travel rather than the usual 14, because
           a line this size needs further to move before the eye reads it as
           moving at all. */}
-      <h1 className="t-statement rise-in max-w-[16ch] text-ink" style={{ ["--rise" as string]: "20px" }}>
+      <h1 className="t-statement rise-in max-w-[16ch] text-ink" style={{ ["--rise" as string]: "18px" }}>
         We book the places the booking platforms overlooked.
       </h1>
 

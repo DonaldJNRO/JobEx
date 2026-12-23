@@ -42,17 +42,22 @@ const code = (f) => readFileSync(f, "utf8")
   .replace(/^[ \t]*\/\/[^\n]*/gm, "");
 const all = files.map(code).join("\n");
 
-console.log("\nsix sizes, in five roles");
+console.log("\nfive sizes, in five roles");
 const rung = (n) => {
   const m = css.match(new RegExp(`--text-${n}:\\s*([\\d.]+)rem`));
   return m ? parseFloat(m[1]) * 16 : null;
 };
-const SCALE = { monument: 88, hero: 56, title: 32, head: 20, body: 16, caption: 12 };
+const SCALE = { hero: 56, title: 32, head: 20, body: 16, caption: 12 };
 for (const [n, px] of Object.entries(SCALE)) ok(rung(n) === px, `${n} is ${px}px`);
 const defined = (css.match(/--text-[a-z]+:/g) || []).length;
-ok(defined === 6, `six rungs defined, not ${defined}`);
-// The three the site used to reach for when it could not decide.
-for (const dead of ["display", "heading", "small"]) {
+ok(defined === 5, `five rungs defined, not ${defined}`);
+// The three the site used to reach for when it could not decide, and a
+// fourth that was reached for once. monument was 88px, Revolut's figure, and
+// it was too big the first time it was looked at on a real screen: three of
+// the four sites measured sit near 2 to 1 against their body, and the scale
+// was built toward the single outlier. The statement shares the page-title
+// pair now and is told apart by its measure and its leading.
+for (const dead of ["display", "heading", "small", "monument"]) {
   ok(rung(dead) === null, `--text-${dead} is gone`);
   ok(!new RegExp(`(?<![\\w-])(?:sm:)?text-${dead}(?![\\w-])`).test(all), `and nothing asks for text-${dead}`);
 }
@@ -83,7 +88,7 @@ ok(/\.t-statement,\s*\n\s*\.t-title,\s*\n\s*\.t-head\s*\{[^}]*font-weight:\s*500
 const raw = [];
 for (const f of files) {
   if (/globals\.css|system\/page/.test(f)) continue;
-  for (const m of code(f).matchAll(/(?<![\w-])(?:sm:|md:|lg:)?text-(monument|hero|title|head)(?![\w-])/g)) {
+  for (const m of code(f).matchAll(/(?<![\w-])(?:sm:|md:|lg:)?text-(hero|title|head)(?![\w-])/g)) {
     raw.push(`${f.replace("src/", "")}: ${m[0]}`);
   }
 }

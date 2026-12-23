@@ -25,8 +25,8 @@ export const metadata = {
 };
 
 const SIZES = [
-  { role: "Statement", phone: "56", desk: "88", cls: "t-statement", note: "the home page, and nothing else" },
-  { role: "Page title", phone: "32", desk: "56", cls: "t-title", note: "every other page" },
+  { role: "Statement", phone: "32", desk: "56", cls: "t-statement", note: "a sentence, held to 16 characters a line" },
+  { role: "Page title", phone: "32", desk: "56", cls: "t-title", note: "the same pair, looser leading, a few words" },
   { role: "Section head", phone: "20", desk: "32", cls: "t-head", note: "inside a page" },
   { role: "Body", phone: "16", desk: "16", cls: "text-body font-sans", note: "anything a person reads" },
   { role: "Label", phone: "12", desk: "12", cls: "text-caption font-sans", note: "a fact ON something" },
@@ -60,7 +60,7 @@ export default function SystemPage() {
           The system
         </h1>
         <p className="mt-5 text-body text-ink-muted">
-          Six sizes in five roles, two weights, two inks, one action, no corners.
+          Five sizes in five roles, two weights, two inks, one action, no corners.
           Decided once, against four sites measured in a browser.
         </p>
       </header>

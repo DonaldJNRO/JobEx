@@ -13,10 +13,12 @@ export default function PageHeader({ title, sub, actions }: Props) {
       <div className="min-w-0">
         {/* 36px on a phone, 56px from the tablet up, where this was 24px flat.
             THE SCALE HAS TWO REGISTERS AND THIS IS THE SECOND ONE. The home
-            page's opening line is the monument, 56 to 88, and it is the only
-            thing on the site allowed up there. Every other page title is one
-            rung down, display to hero, which is 3.5 to 1 against the body on
-            a desktop. It was 1.5 to 1, the ratio the whole site ran at before
+            page's opening line and a page title now share this pair, 32 to
+            56, which is 3.5 to 1 against the body on a desktop. The home page
+            had its own rung above this, 88px, and it was too big: that was
+            Revolut's figure, and Revolut is the outlier of the four sites
+            measured. What separates a statement from a title is the measure
+            and the leading, not the size. It was 1.5 to 1, the ratio the whole site ran at before
             any of this, and this one component sets the title on /trips,
             /cart, /bookings, /account and the signed-out gate, so five pages
             were sitting at the old ratio behind one line. */}

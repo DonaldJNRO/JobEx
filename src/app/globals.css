@@ -185,7 +185,7 @@
      above it. Six numbers, five roles, and nothing in between to reach for.
 
        role                        phone   desktop
-       statement (home page only)     56        88
+       statement (home page only)     32        56
        page title                     32        56
        section head                   20        32
        body                           16        16
@@ -194,7 +194,16 @@
      32 is not invented: Aman's headings measure 31.08px and Grok's 28px,
      so it is where a heading actually sits on the sites this is measured
      against. */
-  --text-monument: 5.5rem;   /* 88 */
+  /* 88px LIVED HERE AND IT WAS TOO BIG. It was Revolut's figure, 87.57px,
+     and the mistake was treating one of four measured sites as the rule.
+     Grok's front page runs 28px against a 16px body, Aman's headings 31px,
+     SpaceX's largest type is 13px. Three of the four sit near 2:1; Revolut
+     at 5.5:1 is the outlier, and I built the whole scale toward the outlier.
+
+     The statement now shares the page-title pair, 32 on a phone and 56 above
+     it, which is 3.5:1 and sits between Aman and Revolut rather than past
+     both. A rung that one line uses, and that the person who owns the brand
+     winces at, is not a rung. */
   --text-hero: 3.5rem;       /* 56 */
   --text-title: 2rem;        /* 32 */
   --text-head: 1.25rem;      /* 20 */
@@ -208,7 +217,7 @@
      decision are written down beside it. Where a rule and a component
      disagree, the component is wrong.
 
-     SIX TYPE SIZES IN FIVE ROLES, down from eight sizes in no roles. The site used hero, display, title,
+     FIVE TYPE SIZES IN FIVE ROLES, down from eight sizes in no roles. The site used hero, display, title,
      heading, body, small and caption across 403 places, and the shape of
      that usage was the finding: text-small 164 times against text-body 33.
      THE SITE WAS SET IN 14px. Not as a decision anybody made, but because
@@ -287,8 +296,13 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
-  /* 56 on a phone, 88 above it. The home page, and nothing else. */
-  .t-statement { font-size: var(--text-hero); line-height: 1.02; }
+  /* 32 on a phone, 56 above it: the same pair as a page title, and that is
+     deliberate rather than an accident of deleting a rung. What still tells
+     them apart is not size. A title is two or three words and sets at 1.06;
+     a statement is a whole sentence held to a 16-character measure and sets
+     at 1.02, because a sentence at this size with a title's leading opens
+     gaps between its lines that a reader falls into. */
+  .t-statement { font-size: var(--text-title); line-height: 1.02; }
   /* 32 on a phone, 56 above it. The title of every other page. */
   .t-title     { font-size: var(--text-title); line-height: 1.06; }
   /* 20 on a phone, 32 above it. A section inside a page. */
@@ -330,7 +344,7 @@
   }
 
   @media (min-width: 640px) {
-    .t-statement { font-size: var(--text-monument); }
+    .t-statement { font-size: var(--text-hero); }
     .t-title     { font-size: var(--text-hero); line-height: 1.04; }
     .t-head      { font-size: var(--text-title); line-height: 1.15; }
   }
