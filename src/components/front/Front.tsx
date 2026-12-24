@@ -33,6 +33,7 @@ import type { Listing, KnownCity } from "@/lib/listings";
 import { listingSlug, listingPlace, categoryOf, CATEGORY_LABELS, inCity, areaIndexFrom } from "@/lib/listings";
 import { matchesSearch } from "@/lib/listing-search";
 import { pickHero, HERO_SLUGS } from "@/lib/hero-listing";
+import { APP_STORE_URL } from "@/lib/app-links";
 import { getListingImage } from "@/lib/listings";
 import Masthead from "./Masthead";
 import Opening from "./Opening";
@@ -112,7 +113,7 @@ export default function Front({
       {/* Airbnb puts this directly under the masthead; with a full-screen
           hero in the way it sits here instead, which is the same position
           relative to the first thing you read. */}
-      <div className="px-gutter py-section sm:px-8">
+      <div id="find" className="scroll-mt-24 px-gutter py-section sm:px-8">
         <Search cities={cities} city={city} onCity={setCity} term={term} onTerm={setTerm} />
       </div>
 
@@ -175,7 +176,8 @@ export default function Front({
           title="Plan the whole thing with your crew"
           body="One thread for the trip. Ask Bie where to go, split what it costs, and keep the booking where everyone can see it."
           footnote="The app is free. You only pay when you book something."
-          cta={{ label: "Get the app", href: "/auth/signup" }}
+          // "Get the app" went to a web sign-up form, which is not the app.
+          cta={{ label: "Get the app", href: APP_STORE_URL }}
           phone="/images/app-mockup-4.png"
           phoneAlt="A trip thread in the Sabię app"
         />

@@ -73,12 +73,25 @@ export default function Opening({ listing, count, where }: { listing: Listing; c
             Every one of them visited by somebody from Sabię before it went on here.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
-            <Link
-              href="/auth/signup"
+            {/* AN ANCHOR, NOT A SIGN-UP. This pointed at /auth/signup, and
+                clicking it put a "Create your account" form in front of
+                somebody who had not yet seen one place. The whole page above
+                it says "here are real places and somebody went and checked
+                them"; the one button said "email and password first".
+
+                You can browse this entire catalogue without an account. The
+                wall belongs at the booking, which is where it already is,
+                not at the front door. Sign up is in the masthead for anyone
+                who actually wants it.
+
+                So the button does what it says: a trip starts by finding
+                somewhere, and that is two hundred pixels down this page. */}
+            <a
+              href="#find"
               className="rounded-control bg-action px-7 py-3 text-body font-medium text-action-ink transition-colors hover:bg-action-hover"
             >
               Start a trip
-            </Link>
+            </a>
             <span className="text-caption uppercase tracking-[0.08em] text-surface/85">
               {count} {count === 1 ? "place" : "places"} in {where}
             </span>

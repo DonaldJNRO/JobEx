@@ -19,6 +19,7 @@
  */
 
 import { Search as SearchIcon } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { KnownCity } from "@/lib/listings";
 
 export default function Search({
@@ -34,6 +35,22 @@ export default function Search({
   term: string;
   onTerm: (t: string) => void;
 }) {
+  const box = useRef<HTMLInputElement>(null);
+
+  // THE CURSOR LANDS IN THE FIELD. The hero's button is an anchor to #find,
+  // and scroll-behavior: smooth on <html> does the travel; without this the
+  // page merely moves and the visitor has to click again to start typing.
+  // Hash first for a direct link, then hashchange for the button itself,
+  // which does not reload.
+  useEffect(() => {
+    const focus = () => {
+      if (window.location.hash === "#find") box.current?.focus({ preventScroll: true });
+    };
+    focus();
+    window.addEventListener("hashchange", focus);
+    return () => window.removeEventListener("hashchange", focus);
+  }, []);
+
   return (
     <form
       role="search"
@@ -67,6 +84,7 @@ export default function Search({
         {/* 16px and it has to stay 16px: Safari zooms a focused input under
             16 and does not zoom back. ios-viewport.test.mjs guards it. */}
         <input
+          ref={box}
           value={term}
           onChange={(e) => onTerm(e.target.value)}
           placeholder="Stays, food, a barber"
