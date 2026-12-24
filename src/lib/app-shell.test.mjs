@@ -2,7 +2,7 @@
 //
 // Run: tsx src/lib/app-shell.test.mjs
 
-import { showsShell, showsBottomBar, showsFooter, isChatRoute, isMarketingRoute } from "./app-shell.ts";
+import { showsShell, showsBottomBar, showsFooter, showsNavbar, isChatRoute, isMarketingRoute } from "./app-shell.ts";
 
 let fails = 0;
 const ok = (cond, label) => {
@@ -10,7 +10,14 @@ const ok = (cond, label) => {
 };
 
 console.log("\nthe app surfaces get the shell");
-for (const p of ["/", "/explore", "/listing/arrows-den", "/trips", "/cart", "/bookings", "/account"]) {
+// "/" IS NOT HERE ANY MORE, and that is the change rather than a casualty
+// of it. The front page was an app surface: the shared Navbar above it, the
+// 224px icon rail down its left, the shared Footer under it. Airbnb, SpaceX,
+// Revolut and Aman were each loaded in a browser and not one has a rail on
+// its home page. A door should not be assembled out of the furniture from
+// the rooms behind it, so src/components/front supplies its own masthead,
+// hero, index and foot, and every one of these helpers stands down for "/".
+for (const p of ["/explore", "/listing/arrows-den", "/trips", "/cart", "/bookings", "/account"]) {
   ok(showsShell(p), p);
 }
 
@@ -18,7 +25,7 @@ console.log("\nand the footer is on the website pages only");
 for (const p of ["/about", "/terms", "/privacy", "/contact", "/auth/login", "/sources"]) {
   ok(showsFooter(p), `${p} has a footer`);
 }
-for (const p of ["/", "/trips", "/cart", "/bookings", "/account", "/listing/x"]) {
+for (const p of ["/trips", "/cart", "/bookings", "/account", "/listing/x"]) {
   ok(!showsFooter(p), `${p} does not`);
 }
 
@@ -57,6 +64,14 @@ ok(showsShell("/blogging"), "/blogging is not /blog");
 ok(!showsShell("/about/team"), "but /about/team is under /about");
 
 console.log("\nnothing throws on the shapes a router can hand you");
+// The front page takes none of the shared chrome: it brings all four.
+ok(!showsShell("/"), "the front page has no rail");
+ok(!showsFooter("/"), "nor the shared footer");
+ok(!showsBottomBar("/"), "nor the phone bar");
+ok(!showsNavbar("/"), "nor the shared top bar");
+ok(showsNavbar("/cart"), "but every other surface still has one");
+// An unknown path is NOT the front page. isFrontPage compares exactly, so
+// an empty pathname still gets the whole shell, which is the safer failure.
 ok(showsShell("") === true, "empty string");
 ok(isChatRoute("") === false, "empty string is not a chat");
 ok(typeof showsShell("/trips/a/b") === "boolean", "a deeper trips path still answers");
