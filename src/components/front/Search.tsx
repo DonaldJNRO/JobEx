@@ -38,7 +38,7 @@ export default function Search({
     <form
       role="search"
       onSubmit={(e) => e.preventDefault()}
-      className="flex w-full max-w-[560px] items-stretch border border-line bg-card"
+      className="flex w-full max-w-[560px] items-stretch overflow-hidden rounded-control border border-line bg-card"
     >
       <label className="flex min-w-0 flex-[0_0_38%] flex-col justify-center px-5 py-3">
         <span className="text-caption uppercase tracking-[0.08em] text-ink-muted">Where</span>
@@ -80,7 +80,7 @@ export default function Search({
       <button
         type="submit"
         aria-label="Search"
-        className="flex shrink-0 items-center justify-center bg-action px-6 text-action-ink transition-colors hover:bg-action-hover"
+        className="flex shrink-0 items-center justify-center bg-action px-7 text-action-ink transition-colors hover:bg-action-hover"
       >
         <SearchIcon className="h-5 w-5" />
       </button>

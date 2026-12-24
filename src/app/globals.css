@@ -241,30 +241,40 @@
      has 15 and SpaceX 29, and both are setting 12-13px chrome in it,
      which is the inversion this whole exercise started from.
 
-     ONE RADIUS, AND IT IS ZERO. 157 uses across ELEVEN shapes: full, xl,
-     lg, 2xl, 3xl, bare, and five partials. Aman's property tiles measure
-     0px and the photograph fills the tile. Ours are the same kind of
-     thing, documentary photographs of real rooms, and they want an edge,
-     not a bevel. The single exception is a true circle, for an avatar or
-     a round icon button, which is a shape rather than a softened corner.
+     TWO RADII AND A CIRCLE, down from ELEVEN shapes across 157 uses: full,
+     xl, lg, 2xl, 3xl, bare and five partials. See the tokens below for
+     which two and where the numbers came from.
 
      TWO INKS ON CREAM. Seven text colours were in use and two of them,
      text-ink and text-primary, are THE SAME HEX under two names; a third,
      ink-body, is a fourth near-black nobody can tell from the first. One
      ink for the word, one for the fact beside it. */
-  /* THERE IS NO RADIUS TOKEN, and that is the rule rather than an omission.
-     A token invites a choice, and the choice has been made: nothing on this
-     site has a corner. The absence of a `rounded-` class anywhere in the
-     markup IS the system, and design-system.test.mjs fails the build on the
-     first one that comes back. `rounded-full` survives for a true circle,
-     which is a shape rather than a softened corner.
+  /* THE TWO RADII, measured rather than chosen.
 
-     This was briefly --radius-none and --radius-circle, and
-     scripts/token-collision-check.mjs rejected the first of them: Tailwind
-     v4 turns every --radius-* token into a utility, so --radius-none
-     generates .rounded-none and collides with the keyword that already
-     means that. The same trap that once made every inline-block on this
-     site 24px wide. */
+     THIS FILE SAID ZERO FOR A WHILE AND THAT WAS WRONG. The figure came
+     from Aman, which does measure 0px, and Aman was never one of the three
+     sites this page is meant to be a mix of. Measured at 1440 in a real
+     browser, the three that were:
+
+       Airbnb    20px, 128 times, and its PHOTOGRAPHS are 20px
+       Revolut   pill, 48 times, the commonest shape on the page; its
+                 photographs are 22.5px
+       SpaceX    2px, ten times, which is square, and it has no photo
+                 cards at all
+
+     Two of the three round their photographs and one rounds nearly
+     everything. A square tile is SpaceX's answer, and SpaceX is selling
+     rockets rather than a catalogue of rooms.
+
+     tile      a photograph, a card, a panel: something with content in it.
+     control   a thing you press or type into, and it is a pill, which is
+               what Airbnb's search bar and Revolut's buttons both are.
+
+     A true circle keeps rounded-full. Named by ROLE and not by value, for
+     the reason --spacing-block once generated .inline-block { inline-size }
+     and made every inline-block on this site 24px wide. */
+  --radius-tile: 1.25rem;    /* 20px, Airbnb's figure */
+  --radius-control: 9999px;  /* a pill */
 }
 
 /* ── THE THREE DISPLAY ROLES, AS CLASSES ───────────────────────────────

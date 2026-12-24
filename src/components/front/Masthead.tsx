@@ -86,7 +86,7 @@ export default function Masthead() {
               charcoal label. Never white on gold: that measures 2.01:1. */}
           <Link
             href="/auth/signup"
-            className="bg-action px-5 py-2.5 text-body font-medium text-action-ink transition-colors hover:bg-action-hover"
+            className="rounded-control bg-action px-5 py-2.5 text-body font-medium text-action-ink transition-colors hover:bg-action-hover"
           >
             Sign up
           </Link>

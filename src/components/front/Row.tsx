@@ -60,7 +60,7 @@ export default function Row({ title, listings }: { title: string; listings: List
               href={`/listing/${listingSlug(l)}`}
               className="group w-[72vw] shrink-0 snap-start sm:w-[300px]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-surface-sunken">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-tile bg-surface-sunken">
                 <Image
                   src={img}
                   alt={l.businessName || l.title || ""}
