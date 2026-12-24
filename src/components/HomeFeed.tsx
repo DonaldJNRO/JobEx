@@ -45,12 +45,16 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import { MapPin, Search, X } from "lucide-react";
 import AppStrip from "@/components/AppStrip";
 import MasonryFeed from "@/components/MasonryFeed";
-import Opening from "@/components/Opening";
+import Hero from "@/components/Hero";
+import { pickHero, pickFeatured } from "@/lib/hero-listing";
+import Featured from "@/components/home/Featured";
+import Visited from "@/components/home/Visited";
 import FeedSkeleton from "@/components/FeedSkeleton";
 import { getPublicCatalogue, listingPlace, categoryOf, categoryLabelOf, getListingImage, getListingPriceParts, CATEGORY_IDS, CATEGORY_LABELS, Listing } from "@/lib/listings";
 import { getKnownCities, inCity, areaIndexFrom, type KnownCity } from "@/lib/listings";
 import CityPicker from "@/components/CityPicker";
 import { matchesSearch } from "@/lib/listing-search";
+import { listingSlug } from "@/lib/listings";
 import { chromeHidden } from "@/lib/scroll-chrome";
 import { DEFAULT_CITY_ID } from "@/lib/listing-place";
 
@@ -219,6 +223,15 @@ export default function HomeFeed({
     ? cities.find((c) => c.id === city)?.name ?? "Lagos"
     : "every city we cover";
 
+  // THE PHOTOGRAPH AT THE TOP, chosen from the whole catalogue rather than
+  // from the filtered feed. A visitor who has narrowed to Food & Drink in
+  // Nottingham should still meet the site's best photograph; the hero is the
+  // front door, not a search result. lib/hero-listing.ts explains why the
+  // eligible set is named by hand and not ranked.
+  const hero = useMemo(() => pickHero(listings, listingSlug), [listings]);
+  // Three more, never the hero, from the same hand-picked list.
+  const featured = useMemo(() => pickFeatured(listings, listingSlug, hero), [listings, hero]);
+
   const pickCity = (id: string | null) => {
     setCity(id);
     try {
@@ -280,12 +293,31 @@ export default function HomeFeed({
     // sixty lazy images swapping in is several hundred of those scans, paid
     // for in dropped frames, on the one page that must never scroll badly.
     <div className="min-h-screen bg-surface">
-      {/* THE ONE LINE. See components/Opening.tsx for why a band exists here
-          at all, given that the comment below argues against one, and for why
-          the pixels it costs are not the pixels the filter bar gave back.
-          Counted from `feed`, the same array the wall renders, so the number
-          at the top and the number of tiles below it cannot disagree. */}
-      <Opening count={feed.length} where={whereLabel} />
+      {/* THE FIRST SCREEN IS A PHOTOGRAPH NOW. components/Hero.tsx carries
+          the reasoning: every one of the four reference sites measured opens
+          on an image, and this one opened on 606px of empty cream.
+
+          Null only if none of the hand-picked hero listings is live, in
+          which case the page simply starts at the filter bar rather than
+          reaching for whatever photograph happens to be first. A bad hero is
+          worse than no hero. */}
+      {hero && <Hero listing={hero} count={feed.length} where={whereLabel} />}
+
+      {/* THE STEP BETWEEN ONE ENORMOUS PHOTOGRAPH AND A GRID OF THUMBNAILS,
+          which the page did not have. Every reference measured has one:
+          Airbnb's named rows, Aman's full-bleed sections, Revolut's one
+          product per band. */}
+      <Featured listings={featured} />
+
+      {/* AND THE WALL IS A SECTION NOW, not the page continuing. Without a
+          name over it, forty-three tiles under three large ones read as the
+          same thing twice. */}
+      <div className="px-gutter pt-2 sm:px-8">
+        <h2 className="t-head text-ink">Everywhere else</h2>
+        <p className="mt-2 text-body text-ink-muted">
+          All {feed.length} of them, in {whereLabel}.
+        </p>
+      </div>
 
       {/* ONE BAR, NOT A HERO.
           This was a 28px headline, a subtitle, a city row and a search box
@@ -415,6 +447,11 @@ export default function HomeFeed({
         />
       )}
 
+
+      {/* THE CLAIM THE BUSINESS RESTS ON, on the only inverted surface the
+          page has. Both sentences are already live on /why; a front page is
+          not where you invent a promise. */}
+      <Visited />
 
       {/* THE APP ASK, AND IT IS NO LONGER THE FIRST THING ON THE PAGE.
           It sat above everything, so the first screen opened on a black pill

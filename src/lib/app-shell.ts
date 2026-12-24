@@ -32,9 +32,33 @@ export function isChatRoute(pathname: string): boolean {
   return (pathname || "") === "/trips";
 }
 
-/** The rail, on every app surface. */
+/**
+ * THE FRONT PAGE IS NOT AN APP SURFACE, and treating it as one is the
+ * structural mistake underneath seven rounds of restyling.
+ *
+ * `/` carried the 224px icon rail down its left side, which is a dashboard
+ * pattern. Airbnb, SpaceX, Revolut and Aman were all loaded in a browser and
+ * measured, and NOT ONE of them has a rail on its home page: they are
+ * full-width, top nav only, footer at the bottom. The rail is right for
+ * /cart and /bookings, where somebody is inside the product doing a job. It
+ * is wrong for the door.
+ *
+ * The phone's bottom bar STAYS, deliberately. Airbnb has one on mobile and
+ * it is how a thumb moves between surfaces; it is the desktop rail that
+ * reads as an internal tool, not the bar.
+ */
+export function isFrontPage(pathname: string): boolean {
+  // EXACTLY "/", and not the `|| "/"` normalisation the other helpers use.
+  // Those fall back to "/" so an empty path is treated as a known route; if
+  // this did the same, an unknown or empty pathname would lose the rail and
+  // the bottom bar, which is the wrong failure. An unrecognised route should
+  // get the full shell, not the front page's chrome.
+  return pathname === "/";
+}
+
+/** The rail, on every app surface except the front page. */
 export function showsShell(pathname: string): boolean {
-  return !isMarketingRoute(pathname);
+  return !isMarketingRoute(pathname) && !isFrontPage(pathname);
 }
 
 /** A listing: the page carries its own price and action at the bottom. */
@@ -54,10 +78,14 @@ export function isListingRoute(pathname: string): boolean {
  * stacked would also push the real one up off the thumb.
  */
 export function showsBottomBar(pathname: string): boolean {
+  // The front page keeps it although it no longer has the rail: the bar is
+  // how a thumb reaches Chat and Cart, and dropping both would leave a phone
+  // visitor with a hamburger and nothing else.
+  if (isFrontPage(pathname)) return true;
   return showsShell(pathname) && !isChatRoute(pathname) && !isListingRoute(pathname);
 }
 
-/** The footer, on the website pages only. */
+/** The footer, on the website pages and on the front page. */
 export function showsFooter(pathname: string): boolean {
-  return isMarketingRoute(pathname);
+  return isMarketingRoute(pathname) || isFrontPage(pathname);
 }

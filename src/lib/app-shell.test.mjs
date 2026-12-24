@@ -10,7 +10,13 @@ const ok = (cond, label) => {
 };
 
 console.log("\nthe app surfaces get the shell");
-for (const p of ["/", "/explore", "/listing/arrows-den", "/trips", "/cart", "/bookings", "/account"]) {
+// "/" IS NO LONGER HERE, and that is the point of this change rather than a
+// casualty of it. The front page carried the 224px icon rail, which is a
+// dashboard pattern: Airbnb, SpaceX, Revolut and Aman were each loaded in a
+// browser and not one has a rail on its home page. The rail is right for
+// /cart and /bookings, where somebody is inside the product doing a job, and
+// wrong for the door.
+for (const p of ["/explore", "/listing/arrows-den", "/trips", "/cart", "/bookings", "/account"]) {
   ok(showsShell(p), p);
 }
 
@@ -18,7 +24,8 @@ console.log("\nand the footer is on the website pages only");
 for (const p of ["/about", "/terms", "/privacy", "/contact", "/auth/login", "/sources"]) {
   ok(showsFooter(p), `${p} has a footer`);
 }
-for (const p of ["/", "/trips", "/cart", "/bookings", "/account", "/listing/x"]) {
+// and "/" has gained one, because a front page ends in a footer.
+for (const p of ["/trips", "/cart", "/bookings", "/account", "/listing/x"]) {
   ok(!showsFooter(p), `${p} does not`);
 }
 
@@ -57,6 +64,11 @@ ok(showsShell("/blogging"), "/blogging is not /blog");
 ok(!showsShell("/about/team"), "but /about/team is under /about");
 
 console.log("\nnothing throws on the shapes a router can hand you");
+ok(!showsShell("/"), "the front page has no rail");
+ok(showsFooter("/"), "and does have a footer");
+ok(showsBottomBar("/"), "but keeps the phone bar, which is how a thumb leaves it");
+// An unknown path is not the front page. isFrontPage compares exactly, so an
+// empty string still gets the whole shell rather than the door's chrome.
 ok(showsShell("") === true, "empty string");
 ok(isChatRoute("") === false, "empty string is not a chat");
 ok(typeof showsShell("/trips/a/b") === "boolean", "a deeper trips path still answers");
