@@ -47,26 +47,19 @@ export default function Opening({ listing, count, where }: { listing: Listing; c
       />
       <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/45 to-transparent" />
 
-      {/* THE PRODUCT, IN THE PICTURE. Revolut composites a phone showing a
-          real balance into the lower half of its hero photograph, and that
-          is the difference between a mood and a claim. This is the real app,
-          not a rendering: the screenshots are in public/images and the frame
-          is drawn here. Hidden below lg, where it would cover the sentence
-          rather than sit beside it. */}
-      <div className="pointer-events-none absolute bottom-0 right-[6%] hidden w-[250px] translate-y-10 lg:block">
-        <div className="overflow-hidden rounded-device border border-surface/25 shadow-2xl shadow-ink/60">
-          <Image
-            src="/images/app-mockup-2.png"
-            alt="The Sabię app, searching stays, events and food"
-            width={1290}
-            height={2796}
-            sizes="250px"
-            className="h-auto w-full"
-          />
-        </div>
-      </div>
+      {/* THERE WAS A PHONE HERE AND IT MEANT NOTHING.
+          Revolut composites one into its hero and it was copied straight
+          across. Their reason does not transfer: Revolut IS the phone app,
+          so showing the app is showing the product. Sabię's product on this
+          screen is a place you can book, and you book it on the site you are
+          already looking at. A phone floating in the picture said "download
+          our app" over a photograph whose whole job is "this is a real place
+          and you can have it", and it covered a third of the photograph to
+          say it.
+          The app band further down is about the app, so it keeps its phone.
+          That one is the product. */}
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-gutter pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:px-8 sm:pb-14 lg:pr-[22rem]">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-gutter pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:px-8 sm:pb-14">
         <div className="min-w-0">
           {/* Cream, not white. The brand has a white and this is not it. */}
           <h1 className="t-statement max-w-[17ch] text-surface">
