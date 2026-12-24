@@ -1,0 +1,83 @@
+"use client";
+
+/**
+ * A named row of places that runs off the right edge. Airbnb's shape.
+ *
+ * WHY A ROW AND NOT A WALL. Forty-three tiles in one masonry grid reads as
+ * "everything we have", and the eye reads the worst photograph in it. The
+ * same places in named rows read as chosen, and a row running off the edge
+ * implies more without claiming it. Airbnb cannot show its whole catalogue
+ * so it leads with search and then runs rows; we can show ours, and rows are
+ * still the better way to show it.
+ *
+ * SCROLLED, NOT CAROUSELLED. No arrows, no autoplay, no dots. A native
+ * overflow scroller with snap points works with a trackpad, a touchscreen,
+ * a shift-wheel and a keyboard, costs no JavaScript, and never gets stuck
+ * mid-slide. The arrows on Airbnb's rows exist because their cards are
+ * wider than the gesture affordance; ours are not.
+ */
+
+import Image from "next/image";
+import Link from "next/link";
+import {
+  getListingImage,
+  getListingLocation,
+  listingSlug,
+  type Listing,
+} from "@/lib/listings";
+import { priceLine } from "@/lib/listing-price";
+
+export default function Row({ title, listings }: { title: string; listings: Listing[] }) {
+  if (listings.length === 0) return null;
+
+  return (
+    // SECTION ABOVE, STACK BELOW. Equal padding on both sides put 112px
+    // between one row's prices and the next row's heading, which reads as a
+    // gap rather than as rhythm: a heading belongs to the row under it, so
+    // the space above it has to be clearly larger than the space below. 56
+    // and 24, both tokens, no new numbers.
+    //
+    // Written as a line comment, not a JSX one: a {/* */} block here is a
+    // second root node beside the <section> and Turbopack refuses the build.
+    <section className="pb-stack pt-section">
+      <div className="flex items-baseline justify-between gap-6 px-gutter sm:px-8">
+        <h2 className="t-head text-ink">{title}</h2>
+        <span className="shrink-0 text-caption uppercase tracking-[0.08em] text-ink-muted">
+          {listings.length}
+        </span>
+      </div>
+
+      {/* scroll-pl matches the page gutter, because scroll-snap-align: start
+          snaps to the SCROLLPORT edge and ignores padding: without it the
+          first card of every flick sits half under the left margin. */}
+      <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-4 px-gutter pb-2 scrollbar-hide sm:scroll-pl-8 sm:gap-5 sm:px-8">
+        {listings.map((l) => {
+          const img = getListingImage(l);
+          if (!img) return null;
+          return (
+            <Link
+              key={l.id}
+              href={`/listing/${listingSlug(l)}`}
+              className="group w-[72vw] shrink-0 snap-start sm:w-[300px]"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden bg-surface-sunken">
+                <Image
+                  src={img}
+                  alt={l.businessName || l.title || ""}
+                  fill
+                  sizes="(max-width: 640px) 72vw, 300px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+              </div>
+              <h3 className="mt-3 truncate text-body font-medium text-ink">
+                {l.businessName || l.title || "Listing"}
+              </h3>
+              <p className="mt-0.5 text-caption text-ink-muted">{getListingLocation(l)}</p>
+              <p className="mt-0.5 text-caption text-ink">{priceLine(l)}</p>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
