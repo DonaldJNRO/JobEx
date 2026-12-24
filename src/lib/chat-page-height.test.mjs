@@ -39,8 +39,18 @@ const ok = (cond, name) => {
 console.log("=== THE CHAT PAGE ADDS UP ===\n");
 
 console.log("the two pieces of chrome it has to clear");
-ok(/<main className="pt-16">/.test(layout),
-  "the navbar is fixed and main pads 4rem (pt-16) for it");
+// THE PADDING MOVED, THE RULE DID NOT. This read `<main className="pt-16">`
+// in layout.tsx. layout.tsx is a Server Component and cannot know the route,
+// and the front page is the one page the shared navbar does NOT cover: its
+// own masthead floats over a full-bleed photograph, and 64px of padding
+// there put a cream strip above the picture with the masthead's cream links
+// invisible on it. AppShell already knows the route, so the padding is
+// applied there, conditionally. /trips still gets it, so every number below
+// is unchanged.
+ok(/<main>\{children\}<\/main>/.test(code(layout)),
+  "layout no longer pads every page for a bar one page does not have");
+ok(/showsNavbar\(pathname\) \? "pt-16"/.test(code(shell)),
+  "the navbar is fixed and the shell pads 4rem (pt-16) for it, where the bar exists");
 const BAR = "calc(4.5rem+env(safe-area-inset-bottom,0px))";
 ok(code(shell).includes(`pb-[${BAR}]`),
   "the tab bar is fixed and the shell pads 4.5rem plus the safe area for it");

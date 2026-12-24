@@ -47,15 +47,49 @@ export default function Opening({ listing, count, where }: { listing: Listing; c
       />
       <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/45 to-transparent" />
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-gutter pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:px-8 sm:pb-14">
+      {/* THE PRODUCT, IN THE PICTURE. Revolut composites a phone showing a
+          real balance into the lower half of its hero photograph, and that
+          is the difference between a mood and a claim. This is the real app,
+          not a rendering: the screenshots are in public/images and the frame
+          is drawn here. Hidden below lg, where it would cover the sentence
+          rather than sit beside it. */}
+      <div className="pointer-events-none absolute bottom-0 right-[6%] hidden w-[250px] translate-y-10 lg:block">
+        <div className="overflow-hidden rounded-device border border-surface/25 shadow-2xl shadow-ink/60">
+          <Image
+            src="/images/app-mockup-2.png"
+            alt="The Sabię app, searching stays, events and food"
+            width={1290}
+            height={2796}
+            sizes="250px"
+            className="h-auto w-full"
+          />
+        </div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-gutter pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:px-8 sm:pb-14 lg:pr-[22rem]">
         <div className="min-w-0">
           {/* Cream, not white. The brand has a white and this is not it. */}
           <h1 className="t-statement max-w-[17ch] text-surface">
             We book the places the booking platforms overlooked.
           </h1>
-          <p className="mt-4 text-caption uppercase tracking-[0.08em] text-surface/85">
-            {count} {count === 1 ? "place" : "places"} in {where}
+          {/* REVOLUT'S HERO HAS THREE THINGS UNDER THE LINE, not one: a
+              sub-paragraph, a pill button, and the count of nothing at all.
+              Ours keeps the count because it is a checkable fact and they
+              have none, and gains the other two. */}
+          <p className="mt-5 max-w-[42ch] text-body text-surface/85">
+            Every one of them visited by somebody from Sabię before it went on here.
           </p>
+          <div className="mt-7 flex flex-wrap items-center gap-5">
+            <Link
+              href="/auth/signup"
+              className="rounded-control bg-action px-7 py-3 text-body font-medium text-action-ink transition-colors hover:bg-action-hover"
+            >
+              Start a trip
+            </Link>
+            <span className="text-caption uppercase tracking-[0.08em] text-surface/85">
+              {count} {count === 1 ? "place" : "places"} in {where}
+            </span>
+          </div>
         </div>
 
         <Link

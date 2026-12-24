@@ -275,6 +275,14 @@
      and made every inline-block on this site 24px wide. */
   --radius-tile: 1.25rem;    /* 20px, Airbnb's figure */
   --radius-control: 9999px;  /* a pill */
+  /* A THIRD, AND ONLY BECAUSE IT DEPICTS A PHYSICAL OBJECT. The phone
+     composited into the hero and the bands is a real iPhone screenshot in a
+     frame drawn here, and an iPhone's corner is about 36px at that width.
+     A tile's 20px reads as a tablet and a pill is not a phone. The gate
+     caught this as an ad-hoc rounded-[2.25rem] before it was named, which
+     is the gate doing its job: the answer to a number it does not
+     recognise is to name the role, never to exempt the file. */
+  --radius-device: 2.25rem;  /* 36px, a phone */
 }
 
 /* ── THE THREE DISPLAY ROLES, AS CLASSES ───────────────────────────────

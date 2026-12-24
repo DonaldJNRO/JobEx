@@ -107,10 +107,11 @@ console.log("\ntwo radii and a circle, measured off the three sites in the brief
 // photo cards at all. Two of the three round their photographs.
 ok(/--radius-tile:\s*1\.25rem/.test(css), "tile is 20px, Airbnb's figure");
 ok(/--radius-control:\s*9999px/.test(css), "and a control is a pill, which is Revolut's commonest shape");
+ok(/--radius-device:\s*2\.25rem/.test(css), "and a device is 36px, because it is depicting a phone");
 // The gate used to scan for Tailwind's own names and would not have noticed
 // a brand new one, which is exactly what rounded-tile is. Allow the two
 // roles and the circle; anything else is somebody choosing a number again.
-const ALLOWED = new Set(["rounded-tile", "rounded-control", "rounded-full"]);
+const ALLOWED = new Set(["rounded-tile", "rounded-control", "rounded-device", "rounded-full"]);
 const adhoc = [];
 for (const f of files) {
   for (const cls of code(f).matchAll(/className=\{?[`"]([^`"]*)[`"]/g)) {

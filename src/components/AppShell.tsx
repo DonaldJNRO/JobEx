@@ -24,7 +24,7 @@ import { usePathname } from "next/navigation";
 import { CalendarCheck, Home, MessageSquare, ShoppingBag, User } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { watchMyTrips } from "@/lib/trips";
-import { showsShell, showsBottomBar, showsFooter } from "@/lib/app-shell";
+import { showsShell, showsBottomBar, showsFooter, showsNavbar } from "@/lib/app-shell";
 
 // FIVE, like the app's bar. A sixth would put six 65px targets on a 390px
 // screen, and Bookings is already one tap away inside Account
@@ -245,7 +245,12 @@ export default function AppShell({
       {/* The rail is fixed, so the page is inset rather than pushed. The
           bottom padding is the phone bar plus the home indicator under it;
           the footer sits inside this, or the bar covers its last rows. */}
-      <div className={show ? "md:pl-56" : undefined}>
+      {/* THE SHARED TOP BAR IS FIXED AND 64px TALL, so every page it covers
+          has to start below it. The front page is the one page it does not
+          cover: its own masthead floats over a full-bleed photograph, and
+          64px of padding there put a cream strip above the picture with the
+          masthead's cream-coloured links sitting on it, invisible. */}
+      <div className={`${showsNavbar(pathname) ? "pt-16" : ""} ${show ? "md:pl-56" : ""}`.trim() || undefined}>
         <div data-chrome={bar ? "body" : undefined} className={bar ? "pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0" : undefined}>
           {children}
           {/* NO FOOTER ON AN APP SURFACE. A feed you scroll for ever does not
