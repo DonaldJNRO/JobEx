@@ -33,6 +33,7 @@ import type { Listing, KnownCity } from "@/lib/listings";
 import { listingSlug, listingPlace, categoryOf, CATEGORY_LABELS, inCity, areaIndexFrom } from "@/lib/listings";
 import { matchesSearch } from "@/lib/listing-search";
 import { pickHero, HERO_SLUGS } from "@/lib/hero-listing";
+import { useReveal } from "@/lib/useReveal";
 import { APP_STORE_URL } from "@/lib/app-links";
 import { getListingImage } from "@/lib/listings";
 import Masthead from "./Masthead";
@@ -59,6 +60,27 @@ export default function Front({
   /** The read failed, as opposed to returning nothing. Not the same thing. */
   failed: boolean;
 }) {
+  // SOMETHING HAS TO MOVE, and on this page nothing did.
+  //
+  // The reveal has been on the listing page since it was written. The front
+  // page was rebuilt from scratch and did not inherit it: measured on the
+  // built page, zero elements animated in on scroll, against eight on a
+  // listing. The same way the rebuild lost the currency conversion and the
+  // signed-in bar.
+  //
+  // This is the mechanism that is already live rather than a second one.
+  // It watches the DOCUMENT with a MutationObserver, so filtering the rows
+  // by city or search term reveals the new ones too, and `.reveal` is
+  // visible by default: the hiding is switched on by a class the hook adds
+  // to <html> once it is running and able to undo it. If the JavaScript
+  // never arrives the page is simply there, which is the rule content has
+  // to follow. prefers-reduced-motion is honoured inside the hook and again
+  // in the stylesheet.
+  //
+  // THE HERO IS DELIBERATELY NOT IN IT. It is above the fold and it is the
+  // largest contentful paint; fading in the one thing a visitor came to see
+  // is how a fast page is made to feel slow.
+  useReveal();
   const [city, setCity] = useState<string | null>(null);
   const [term, setTerm] = useState("");
 

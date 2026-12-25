@@ -18,7 +18,7 @@ const MARKS = [
 
 export default function Credentials() {
   return (
-    <section className="border-b border-line px-gutter py-section sm:px-8">
+    <section className="reveal border-b border-line px-gutter py-section sm:px-8">
       <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-8">
         {MARKS.map((m) => (
           <div key={m.src} className="flex flex-col items-center gap-3">

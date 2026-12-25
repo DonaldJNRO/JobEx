@@ -45,7 +45,7 @@ export default function Band({
     // band whose top edge reaches the top of the viewport puts its heading
     // underneath it: 56px of padding was not enough and "with your crew"
     // was sliced in half. 80px clears the bar with room to spare.
-    <section className="relative isolate flex min-h-[86dvh] flex-col items-center overflow-hidden bg-ink pt-page">
+    <section className="reveal relative isolate flex min-h-[86dvh] flex-col items-center overflow-hidden bg-ink pt-page">
       <Image src={photo} alt={alt} fill sizes="100vw" className="-z-10 object-cover" />
       {/* Two stops rather than four: the words sit at the TOP of this band,
           not the bottom, so the dense end of the scrim is the other way up

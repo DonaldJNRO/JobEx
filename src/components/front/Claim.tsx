@@ -10,7 +10,7 @@ import Link from "next/link";
 
 export default function Claim() {
   return (
-    <section className="bg-ink px-gutter py-page sm:px-8">
+    <section className="reveal bg-ink px-gutter py-page sm:px-8">
       <div className="max-w-[44ch]">
         <p className="t-head text-surface">Nobody goes and looks.</p>
         <p className="t-head mt-2 text-surface/55">We decide by going there.</p>

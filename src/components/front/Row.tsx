@@ -54,7 +54,7 @@ export default function Row({ title, listings }: { title: string; listings: List
     //
     // Written as a line comment, not a JSX one: a {/* */} block here is a
     // second root node beside the <section> and Turbopack refuses the build.
-    <section className="pb-stack pt-section">
+    <section className="reveal pb-stack pt-section">
       <div className="flex items-baseline justify-between gap-6 px-gutter sm:px-8">
         <h2 className="t-head text-ink">{title}</h2>
         <span className="shrink-0 text-caption uppercase tracking-[0.08em] text-ink-muted">
