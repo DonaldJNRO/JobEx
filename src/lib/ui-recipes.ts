@@ -104,7 +104,21 @@ export const PILL = {
     // it is something that is true, so it never takes the action's gold.
     selected: "bg-primary text-white",
   },
-  size: { sm: "px-2.5 py-1 text-caption", md: "px-3.5 py-1.5 text-caption" },
+  /* THREE SIZES, AND THE THIRD IS THE TAPPABLE ONE.
+     sm and md are 24 and 30 pixels tall: labels, counts, a status on a row,
+     things that are read rather than pressed. Both are under the 44px touch
+     minimum, which is correct for a label and wrong for a control.
+     Measured on 25 Dec: the account page's currency and city pickers used md
+     and came out at 30, so 20 of the 28 controls on that page were under the
+     minimum, and those seventeen pills ARE the page on a phone. Airbnb's
+     login runs 40px controls and Grok's 48.
+     ModelStudio had already found this and bolted "h-11 px-5" onto md, which
+     is the second time one local override is the sign a size is missing. */
+  size: {
+    sm: "px-2.5 py-1 text-caption",
+    md: "px-3.5 py-1.5 text-caption",
+    lg: "h-11 px-5 text-body",
+  },
 } as const;
 
 /**

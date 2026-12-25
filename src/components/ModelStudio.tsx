@@ -371,7 +371,7 @@ export default function ModelStudio() {
                 type="button"
                 onClick={() => pickScenario(s)}
                 aria-pressed={scenario === s}
-                className={cx(pillClass({ chosen: scenario === s, size: "md" }), "h-11 px-5")}
+                className={pillClass({ chosen: scenario === s, size: "lg" })}
               >
                 {SCENARIO_LABEL[s]}
               </button>

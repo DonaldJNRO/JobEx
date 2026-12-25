@@ -198,7 +198,7 @@ export default function AccountPage() {
                 type="button"
                 onClick={() => setEditing(true)}
                 aria-label="Edit your profile"
-                className="shrink-0 p-2.5 text-ink-muted hover:bg-surface-sunken"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink-muted hover:bg-surface-sunken"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -260,7 +260,7 @@ export default function AccountPage() {
                 type="button"
                 onClick={() => pickCurrency(c)}
                 aria-pressed={currency === c}
-                className={pillClass({ size: "md", chosen: currency === c })}
+                className={pillClass({ size: "lg", chosen: currency === c })}
               >
                 {symbolForCurrency(c).trim()} {c}
               </button>
@@ -269,7 +269,7 @@ export default function AccountPage() {
               type="button"
               onClick={() => pickCurrency("")}
               aria-pressed={!currency}
-              className={pillClass({ size: "md", chosen: !currency })}
+              className={pillClass({ size: "lg", chosen: !currency })}
             >
               Match my device
             </button>
@@ -291,7 +291,7 @@ export default function AccountPage() {
                   type="button"
                   onClick={() => pickCity(c.id)}
                   aria-pressed={city === c.id}
-                  className={pillClass({ size: "md", chosen: city === c.id })}
+                  className={pillClass({ size: "lg", chosen: city === c.id })}
                 >
                   {c.name}
                 </button>
@@ -300,7 +300,7 @@ export default function AccountPage() {
                 type="button"
                 onClick={() => pickCity(null)}
                 aria-pressed={!city}
-                className={pillClass({ size: "md", chosen: !city })}
+                className={pillClass({ size: "lg", chosen: !city })}
               >
                 Everywhere
               </button>
