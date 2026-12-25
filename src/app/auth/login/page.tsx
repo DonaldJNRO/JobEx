@@ -48,8 +48,13 @@ export default function LoginPage() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-surface flex items-center justify-center px-4">
+  // py-10, because centring alone is not enough on a short screen. The shell
+  // already pads 64px for the fixed bar, but at 320x568 this card is taller
+  // than what is left, and `items-center` on a box that cannot fit resolves
+  // to the content starting at the top: the heading landed at 64px against a
+  // 65px bar, touching it. Vertical padding gives it somewhere to go and the
+  // page scrolls, which is the right answer for a form that does not fit.
+  return (    <div className="min-h-screen bg-surface flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">

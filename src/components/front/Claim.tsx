@@ -16,7 +16,7 @@ export default function Claim() {
         <p className="t-head mt-2 text-surface/55">We decide by going there.</p>
         <Link
           href="/why"
-          className="group mt-8 inline-flex items-center gap-2 text-body text-surface underline-offset-4 hover:underline"
+          className="group mt-8 inline-flex items-center gap-2 py-2.5 text-body text-surface underline-offset-4 hover:underline"
         >
           How we choose what goes on here
           <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>

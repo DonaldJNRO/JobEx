@@ -79,6 +79,53 @@ export function isOurFile(url?: string | null): boolean {
     || u.pathname.startsWith(`/${OUR_BUCKET}/`);
 }
 
+/**
+ * A Scout capture path, which a traveller can never open.
+ *
+ * Captures live under `visits/{id}/` and that prefix is staff-only in the
+ * Storage rules: a signed-out visitor gets 403 AccessDenied and an <img>
+ * pointing at one renders as a broken image. The admin repo states the rule
+ * plainly, "Scout photos cannot be linked as proof, only copied", and the
+ * verification badge solved the same problem by copying the bytes into a
+ * public bucket path rather than linking the capture.
+ *
+ * Found on a phone sweep on 25 Dec 2026: the menu page drew a broken image
+ * on house-43. Measured across the catalogue, 5 of 196 menu photographs sit
+ * on this path, on four listings: jemas-kitchen, thee-midnight-chef,
+ * farm-flavors and house-43. Every one of those four also carries a menu
+ * file, and none of them has a single readable photograph, so dropping
+ * these costs nothing and removes four broken images.
+ *
+ * A RANGE REQUEST DOES NOT TELL YOU THIS. Asking for bytes 0-0 came back
+ * 206, which read as "fine"; a whole GET is 403 with an XML error body.
+ * That is why this is checked by path rather than by fetching.
+ *
+ * Both spellings, because the same object is addressed two ways: a slash on
+ * storage.googleapis.com and an encoded %2F on firebasestorage.
+ */
+function isStaffOnlyCapture(url: string): boolean {
+  let path: string;
+  try {
+    path = new URL(url).pathname;
+  } catch {
+    return false;
+  }
+  // firebasestorage addresses the object after /o/ with its slashes encoded,
+  // so `visits/v-1/x.jpg` arrives as `/o/visits%2Fv-1%2Fx.jpg`. The plain
+  // storage host writes it straight: `/sabie-5a231.appspot.com/visits/...`.
+  // Decoding first means one rule covers both rather than two patterns that
+  // each cover one, which is how the first version of this missed the form
+  // the live data actually uses.
+  const object = path.includes("/o/") ? path.slice(path.indexOf("/o/") + 3) : path;
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(object);
+  } catch {
+    decoded = object;
+  }
+  return decoded.split("/").some((seg) => seg.toLowerCase() === "visits");
+}
+
 /** The photographs of the menu pages, as a clean list of https addresses. */
 export function menuPhotosOf(l: MenuSource): string[] {
   const raw = Array.isArray(l?.menuPhotos) ? l.menuPhotos : [];
@@ -88,7 +135,11 @@ export function menuPhotosOf(l: MenuSource): string[] {
     // what Scout wrote, a { url } map on what Studio wrote.
     const s = typeof p === "string" ? p : (p as { url?: string })?.url;
     const t = String(s || "").trim();
-    if (t.startsWith("https://") && !out.includes(t)) out.push(t);
+    if (!t.startsWith("https://")) continue;
+    // A photograph nobody can open is not a photograph. Rendering it is a
+    // broken image where a menu should be, which is worse than no link.
+    if (isStaffOnlyCapture(t)) continue;
+    if (!out.includes(t)) out.push(t);
   }
   return out;
 }

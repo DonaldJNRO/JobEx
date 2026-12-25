@@ -245,13 +245,29 @@ export default function AboutPage() {
           <h2 className="t-head text-ink text-center mb-10">What people told us</h2>
           <div className={`grid gap-6 ${TESTIMONIALS.length > 2 ?"sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
             {TESTIMONIALS.map((t) => (
-              <figure key={t.name} className="border border-line bg-surface p-6">
+              /* min-w-0 ON THE CARD AND ON THE ROW INSIDE IT, which is what
+                 stops this page scrolling sideways on a small phone.
+                 
+                 A grid item's automatic minimum size is its min-content, and
+                 the row below holds a 40px photograph beside two spans that
+                 carry `truncate`. truncate sets white-space: nowrap, so each
+                 span's min-content is its whole unwrapped line: "Birmingham ·
+                 originally from Nigeria" never wraps. The quote above it has
+                 a min-content of 88px and was never the problem.
+                 
+                 Measured at 320: the card came out 362 wide in a 288 track,
+                 the document went to 378, and because a fixed element sizes
+                 to the layout viewport the nav stretched with it. So the one
+                 figure dragged the whole page, header included, into a
+                 horizontal scroll. The shrink-0 is for the photograph, which
+                 must keep its 40px while everything else gives. */
+              <figure key={t.name} className="min-w-0 border border-line bg-surface p-6">
                 <blockquote className="text-ink leading-relaxed">&ldquo;{t.text}&rdquo;</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3">
+                <figcaption className="mt-5 flex min-w-0 items-center gap-3">
                   {t.photo ? (
-                    <Image src={t.photo} alt="" width={40} height={40} className="object-cover" />
+                    <Image src={t.photo} alt="" width={40} height={40} className="shrink-0 object-cover" />
                   ) : (
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 font-medium text-primary">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 font-medium text-primary">
                       {t.avatar}
                     </span>
                   )}

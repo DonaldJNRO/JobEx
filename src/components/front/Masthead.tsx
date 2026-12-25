@@ -131,7 +131,10 @@ export default function Masthead() {
             </>
           ) : !loading ? (
             <>
-              <Link href="/auth/login" className={`text-body transition-colors ${quiet}`}>
+              {/* Same 44px reach as the Sign up pill beside it. It measured
+                  44x24 on a phone, so the two controls in the same corner
+                  had different hit heights. */}
+              <Link href="/auth/login" className={`-my-2.5 py-2.5 text-body transition-colors ${quiet}`}>
                 Log in
               </Link>
               {/* The one filled thing on the screen, in the action colour, with a

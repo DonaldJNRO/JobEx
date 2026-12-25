@@ -66,7 +66,10 @@ export default function Search({
           value={city ?? ""}
           onChange={(e) => onCity(e.target.value || null)}
           aria-label="Where are you going?"
-          className="-ml-0.5 mt-0.5 w-full appearance-none bg-transparent text-body text-ink outline-none"
+          // py-2 -my-2: the control measured 24px tall inside a pill that is
+          // far bigger, so the touchable part was a third of what it looked
+          // like. The padding is cancelled by the margin, so nothing moves.
+          className="-my-2 -ml-0.5 mt-0.5 w-full appearance-none bg-transparent py-2 text-body text-ink outline-none"
         >
           <option value="">Everywhere</option>
           {cities.map((c) => (

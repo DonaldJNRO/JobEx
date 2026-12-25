@@ -87,7 +87,7 @@ export default async function MenuPage(
     <div className="mx-auto max-w-4xl px-gutter py-10 sm:px-6 lg:px-8">
       <Link
         href={back}
-        className="inline-flex items-center gap-2 text-body text-ink-muted transition-colors hover:text-ink"
+        className="-my-2 inline-flex items-center gap-2 py-2 text-body text-ink-muted transition-colors hover:text-ink"
       >
         <ArrowLeft size={16} aria-hidden="true" />
         Back to {name}
@@ -128,7 +128,7 @@ export default async function MenuPage(
             href={`${back}/menu/file`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-body font-medium text-primary underline underline-offset-4"
+            className="-my-2 inline-block py-2 text-body font-medium text-primary underline underline-offset-4"
           >
             Open the menu
           </a>

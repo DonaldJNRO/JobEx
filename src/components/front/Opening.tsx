@@ -24,25 +24,63 @@ export default function Opening({ listing, count, where }: { listing: Listing; c
   if (!image) return null;
 
   return (
-    <section className="relative h-[86dvh] min-h-[460px] w-full overflow-hidden bg-ink">
+    /* MIN HEIGHT, NOT HEIGHT, and the content is in flow rather than pinned.
+    
+       This was `h-[86dvh]` with the text absolutely positioned at bottom-0.
+       On a tall phone that is the same thing. On an iPhone SE, 320x568, it
+       is not: 86dvh is 488px and the headline, the line under it, the
+       button, the place count and the photo credit need more than that. An
+       absolutely positioned block does not push its parent, so it grew
+       upwards instead, and "We book the" ran straight through the wordmark
+       and the Log in link. Both unreadable, on the first screen of the site,
+       on the smallest phone still sold.
+    
+       So the section sets a minimum and grows past it when the content needs
+       the room, and the content sits in normal flow at the end of a flex
+       column. pt-20 keeps it clear of the 64px masthead on the one screen
+       where they would otherwise meet. */
+    <section className="relative flex min-h-[86dvh] w-full flex-col justify-end overflow-hidden bg-ink pt-20">
       {/* priority: this IS the largest contentful paint. Without it Next
           lazy-loads the one image the first screen is made of. dvh and never
           vh, because a phone's vh is the viewport with the URL bar hidden. */}
       <Image src={image} alt={name} fill priority sizes="100vw" className="object-cover" />
 
-      {/* THE STOPS WERE MEASURED, NOT EYEBALLED. A three-stop Tailwind
-          gradient looked right and sampling the worst pixel behind each run
-          of text said otherwise: 2.45:1 for the statement where large text
-          needs 3.0, and 4.11 and 3.28 for the small lines where they need
-          4.5. A bright object can sit anywhere in a photograph, so the scrim
-          has to beat the worst pixel rather than the average one. Four stops:
-          dense where the words are, gone by halfway, so the sky survives. */}
+      {/* THE STOPS WERE MEASURED, NOT EYEBALLED, and they are measured per
+          layout because the two layouts are not the same picture.
+
+          A bright object can sit anywhere in a photograph, so a scrim has to
+          beat the WORST pixel behind each run of text, not the average. The
+          first version of this was three Tailwind stops that looked right
+          and measured 2.45:1 behind the statement, where large text needs
+          3.0.
+
+          Four stops fixed the desktop. They did not fix a phone, and the
+          sweep on 25 Dec found why: side by side, the words occupy the
+          bottom half of the frame and the scrim is dense there. Stacked on
+          a 320px screen they fill it almost top to bottom, so the headline
+          sits where the gradient has already faded out. Measured behind the
+          headline: 2.24:1 on desktop, 1.71 on an iPhone 15, 1.21 on an
+          iPhone SE. The smallest phone was the worst of the three and it is
+          the one the picture is mostly text on.
+
+          So: the stacked layout gets a scrim that still has weight at the
+          top of the frame, and the side-by-side layout keeps the one that
+          was measured for it, where the sky is doing real work and the
+          words are nowhere near it. */}
       <div
         aria-hidden
-        className="absolute inset-0"
+        className="absolute inset-0 sm:hidden"
         style={{
           backgroundImage:
-            "linear-gradient(to top, rgba(44,44,42,0.94) 0%, rgba(44,44,42,0.80) 22%, rgba(44,44,42,0.34) 46%, rgba(44,44,42,0) 70%)",
+            "linear-gradient(to top, rgba(44,44,42,0.95) 0%, rgba(44,44,42,0.88) 30%, rgba(44,44,42,0.78) 55%, rgba(44,44,42,0.68) 78%, rgba(44,44,42,0.60) 100%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 hidden sm:block"
+        style={{
+          backgroundImage:
+            "linear-gradient(to top, rgba(44,44,42,0.94) 0%, rgba(44,44,42,0.82) 30%, rgba(44,44,42,0.58) 55%, rgba(44,44,42,0.22) 80%, rgba(44,44,42,0) 100%)",
         }}
       />
       <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/45 to-transparent" />
@@ -59,7 +97,7 @@ export default function Opening({ listing, count, where }: { listing: Listing; c
           The app band further down is about the app, so it keeps its phone.
           That one is the product. */}
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 px-gutter pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:px-8 sm:pb-14">
+      <div className="relative flex w-full flex-col gap-6 px-gutter pb-10 sm:flex-row sm:items-end sm:justify-between sm:gap-10 sm:px-8 sm:pb-14">
         <div className="min-w-0">
           {/* Cream, not white. The brand has a white and this is not it. */}
           <h1 className="t-statement max-w-[17ch] text-surface">

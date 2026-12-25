@@ -32,9 +32,14 @@ export default function Base() {
           place. Lagos, Abuja, Jos and London.
         </p>
 
+        {/* -my-2 py-2 GROWS THE TARGET WITHOUT MOVING THE TYPE. Measured on
+            a phone these were 24px tall against Apple's 44px minimum, which
+            on a wrapped two-line row of five links means five chances to hit
+            the wrong one. The negative margin cancels the padding, so the
+            row sits exactly where it did and only the hit area changes. */}
         <nav className="flex flex-wrap gap-x-6 gap-y-2">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="text-body text-ink-muted hover:text-ink">
+            <Link key={l.href} href={l.href} className="-my-2.5 py-2.5 text-body text-ink-muted hover:text-ink">
               {l.label}
             </Link>
           ))}
@@ -43,7 +48,7 @@ export default function Base() {
 
       <div className="mt-10 flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-6">
         <p className="text-caption text-ink-muted">© {new Date().getFullYear()} Sabię</p>
-        <a href="mailto:hello@sabieapp.com" className="text-caption text-ink-muted hover:text-ink">
+        <a href="mailto:hello@sabieapp.com" className="-my-3 py-3 text-caption text-ink-muted hover:text-ink">
           hello@sabieapp.com
         </a>
       </div>

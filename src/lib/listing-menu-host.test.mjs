@@ -87,6 +87,20 @@ ck(menuPhotosOf({ menuPhotos: ["https://x.test/a.jpg", "https://x.test/a.jpg"] }
   "and the same page twice is one page");
 ck(menuPhotosOf({ menuPhotos: ["javascript:alert(1)", "/relative.jpg", null, 7] }).length === 0,
   "nothing that is not an https address gets rendered");
+
+console.log("\nand a Scout capture is dropped, because nobody can open one");
+// visits/{id}/ is staff-only in the Storage rules. A whole GET on this exact
+// URL is 403 AccessDenied; a Range request for one byte answers 206, which
+// is why this is decided by path and not by asking the server.
+ck(menuPhotosOf({ menuPhotos: ["https://storage.googleapis.com/sabie-5a231.appspot.com/visits/v-1788790406118-542730/the-menu"] }).length === 0,
+  "a capture on storage.googleapis.com, which is house-43's broken image");
+ck(menuPhotosOf({ menuPhotos: ["https://firebasestorage.googleapis.com/v0/b/sabie-5a231.appspot.com/o/visits%2Fv-1%2Fx.jpg?alt=media"] }).length === 0,
+  "and the same object addressed with an encoded slash");
+ck(menuPhotosOf({ menuPhotos: ["https://firebasestorage.googleapis.com/v0/b/sabie-5a231.appspot.com/o/users%2Fx%2FmenuPhotos%2Fa.jpg?alt=media"] }).length === 1,
+  "while an ordinary menu photograph still renders");
+// All four affected listings carry a file as well, so they lose nothing.
+ck(menuOf({ menuPdfUrl: OURS, menuPhotos: ["https://storage.googleapis.com/sabie-5a231.appspot.com/visits/v-1/x"] }).photos.length === 0,
+  "so those four fall back to their menu file with no broken image");
 ck(hostOf("https://www.sainte.cafe/menu") === "sainte.cafe", "the www is dropped from a label");
 
 console.log("\nthe route that serves the file keeps the allowlist");
