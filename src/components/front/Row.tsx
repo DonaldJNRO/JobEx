@@ -26,8 +26,23 @@ import {
   type Listing,
 } from "@/lib/listings";
 import { priceLine } from "@/lib/listing-price";
+import { useMoney } from "@/lib/useRates";
 
 export default function Row({ title, listings }: { title: string; listings: Listing[] }) {
+  // THE VISITOR'S OWN MONEY. Every other card on this site has converted
+  // since listing-price.ts was written, and the rebuilt front page quietly
+  // dropped it: priceLine was called with no MoneyContext, so it fell back
+  // to the operator's own currency every time. The founder opened the page
+  // in London and read naira, pounds, dollars and ouguiya down one screen,
+  // which is the exact state the conversion was written to end.
+  //
+  // One module-level promise shared by every row, not a fetch per card. The
+  // rule when it fails is the app's and it is kept: rates not in yet, show
+  // native only, never a zero and never a guess.
+  const money = useMoney();
+
+  // AFTER THE HOOK. An early return above a useMoney() is a hook that runs
+  // on some renders and not others; hooks-above-returns.test.mjs guards it.
   if (listings.length === 0) return null;
 
   return (
@@ -73,7 +88,7 @@ export default function Row({ title, listings }: { title: string; listings: List
                 {l.businessName || l.title || "Listing"}
               </h3>
               <p className="mt-0.5 text-caption text-ink-muted">{getListingLocation(l)}</p>
-              <p className="mt-0.5 text-caption text-ink">{priceLine(l)}</p>
+              <p className="mt-0.5 text-caption text-ink">{priceLine(l, money)}</p>
             </Link>
           );
         })}

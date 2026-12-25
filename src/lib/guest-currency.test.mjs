@@ -89,5 +89,44 @@ for (const [f, label] of [["src/app/cart/page.tsx", "the cart"], ["src/app/booki
   ck(!/symbols: Record<string, string>/.test(live), `${label} keeps no symbol table of its own`);
 }
 
+// A PRICE FUNCTION CALLED WITHOUT THE RATES IS A PRICE IN THE OPERATOR'S
+// MONEY, and nothing above catches it, because there is no hardcoded symbol
+// to find: priceLine picks the right symbol for the wrong currency.
+//
+// This is how the rebuilt front page lost the conversion. front/Row.tsx
+// called `priceLine(l)` with one argument. It read correctly, it passed
+// every test in this file, and the founder opened the page in London and
+// saw naira, pounds, dollars and ouguiya down a single screen. The second
+// argument is the whole feature.
+//
+// So: anything that is not the formatter itself must pass a money context.
+//
+// ONE EXEMPTION, AND IT IS NOT A LOOPHOLE. listing-jsonld.ts emits the
+// structured data a search engine reads, on the server, where there is no
+// visitor and no browser locale. It declares priceCurrency from
+// nativeCurrencyOf beside the figure, so the two agree; converting the
+// amount and not the declaration is the exact mismatch Google penalises,
+// and there is no visitor currency to convert into anyway.
+const NATIVE_ON_PURPOSE = new Set(["listing-jsonld.ts"]);
+
+console.log("\nevery price call carries the visitor's money");
+let priceCalls = 0;
+for (const [dir, files] of roots) {
+  for (const f of files) {
+    if (!/\.(tsx|ts)$/.test(f) || f.endsWith(".test.mjs") || FORMATTERS.has(f)) continue;
+    if (NATIVE_ON_PURPOSE.has(f)) continue;
+    const live = liveOf(readFileSync(`${dir}/${f}`, "utf8"));
+    for (const m of live.matchAll(/\b(priceLine|priceParts|getListingPriceParts)\s*\(([^)]*)\)/g)) {
+      priceCalls++;
+      // Two arguments, at the top level of the call. A bare identifier with
+      // no comma after it is the one-argument form that was the bug.
+      const args = m[2];
+      ck(args.includes(","),
+        `${dir}/${f} calls ${m[1]} with the rates, not just the listing`);
+    }
+  }
+}
+ck(priceCalls > 0, `found ${priceCalls} price calls to check`);
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);
