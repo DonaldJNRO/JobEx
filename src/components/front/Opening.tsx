@@ -43,7 +43,19 @@ export default function Opening({ listing, count, where }: { listing: Listing; c
       {/* priority: this IS the largest contentful paint. Without it Next
           lazy-loads the one image the first screen is made of. dvh and never
           vh, because a phone's vh is the viewport with the URL bar hidden. */}
-      <Image src={image} alt={name} fill priority sizes="100vw" className="object-cover" />
+      {/* THE MASTHEAD READS THIS ELEMENT. It floats with cream-coloured links
+          and a white wordmark, which is only legible while this photograph is
+          the thing behind it. Masthead.tsx measures this rect rather than
+          guessing from the scroll position. Do not remove the attribute. */}
+      <Image
+        src={image}
+        alt={name}
+        fill
+        priority
+        sizes="100vw"
+        data-hero-photo=""
+        className="object-cover"
+      />
 
       {/* THE STOPS WERE MEASURED, NOT EYEBALLED, and they are measured per
           layout because the two layouts are not the same picture.

@@ -17,6 +17,9 @@ import { User } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function Masthead() {
+/** The bar's own height, h-16 plus its hairline. */
+const BAR_H = 65;
+
   const [solid, setSolid] = useState(false);
   // WHO IS LOOKING AT THIS.
   //
@@ -42,16 +45,38 @@ export default function Masthead() {
     // wordmark un-inverted while still over the photograph and went grey on
     // grey for the length of the transition.
     //
-    // Transparent is only correct where nothing is underneath. That is the
-    // top of the page and nowhere else, so the bar takes its own ground as
-    // soon as the page moves. 8px rather than 0 so a rubber-band bounce at
-    // rest does not flicker it.
+    // Transparent is only correct where the PHOTOGRAPH is underneath, and
+    // that is not the same thing as being at the top of the page. This read
+    // scrollY alone and inferred the rest, which was wrong in both
+    // directions on a phone, reported 25 Dec with two photographs:
+    //
+    //   pull the page down past the top and iOS rubber-bands the hero away,
+    //   exposing the cream page behind a bar that is still in its floating
+    //   state. A white wordmark and a cream Log in on cream: the wordmark
+    //   reads as a ghost outline and the link disappears outright. The gold
+    //   Sign up pill survives, which is why it looks like the logo alone is
+    //   broken. Safari's app banner does the same thing by pushing the hero
+    //   down while the bar stays pinned to the viewport.
+    //
+    // So it measures instead of inferring: float only while the photograph
+    // genuinely covers the bar. No photograph on screen, no floating, which
+    // is also the right answer if the image fails to load.
+    //
+    // The 8px rest check stays exactly as it was. The bar still takes its
+    // own ground as soon as the page moves, which is what stopped the
+    // hero's whole stack marching up through it.
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        setSolid(window.scrollY > 8);
+        const atRest = window.scrollY <= 8;
+        const photo = document.querySelector("[data-hero-photo]");
+        const r = photo?.getBoundingClientRect();
+        // BAR_H, not the element's own height: this runs before layout has
+        // settled on a first paint and a zero-height read would float it.
+        const covered = !!r && r.top <= 0 && r.bottom > BAR_H;
+        setSolid(!(atRest && covered));
       });
     };
     onScroll();
