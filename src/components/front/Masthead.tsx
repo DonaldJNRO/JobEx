@@ -5,7 +5,7 @@
  *
  * The shared one is a cream strip with a border under it, sized to sit above
  * a rail. A door needs a bar that floats over a photograph and has no border
- * at all, and that turns solid once the photograph has scrolled past. Bending
+ * at all at the very top, and takes its own ground the moment you scroll. Bending
  * one component into both shapes is how a Navbar ends up with four booleans,
  * so this is a second, smaller thing that does one job.
  */
@@ -18,15 +18,26 @@ export default function Masthead() {
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    // Past the hero, the bar needs its own ground or the wordmark lands on
-    // cream and disappears. One rAF-throttled read, like the rest of the
-    // scroll work on this site.
+    // THE FIRST PIXEL, not three quarters of a screen.
+    //
+    // This bar is fixed and it used to stay transparent until 0.75 of the
+    // viewport had gone by. The hero's whole stack is in that distance, so
+    // on a phone you watched the sub-paragraph, then the gold button, then
+    // the place count, then the photo credit each march up through the bar
+    // in turn and collide with the wordmark and the Log in link. Then the
+    // wordmark un-inverted while still over the photograph and went grey on
+    // grey for the length of the transition.
+    //
+    // Transparent is only correct where nothing is underneath. That is the
+    // top of the page and nowhere else, so the bar takes its own ground as
+    // soon as the page moves. 8px rather than 0 so a rubber-band bounce at
+    // rest does not flicker it.
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        setSolid(window.scrollY > window.innerHeight * 0.75);
+        setSolid(window.scrollY > 8);
       });
     };
     onScroll();
@@ -39,8 +50,8 @@ export default function Masthead() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? "bg-surface" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        solid ? "border-b border-line bg-surface" : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="flex h-16 items-center justify-between px-gutter sm:px-8">
@@ -59,7 +70,7 @@ export default function Masthead() {
             width={157}
             height={84}
             priority
-            className={`h-10 w-auto transition-[filter] duration-300 ${
+            className={`h-10 w-auto transition-[filter] duration-200 ${
               solid ? "" : "brightness-0 invert"
             }`}
           />
