@@ -28,7 +28,7 @@ import {
 import { priceLine } from "@/lib/listing-price";
 import { useMoney } from "@/lib/useRates";
 
-export default function Row({ title, listings }: { title: string; listings: Listing[] }) {
+export default function Row({ id, title, listings }: { id?: string; title: string; listings: Listing[] }) {
   // THE VISITOR'S OWN MONEY. Every other card on this site has converted
   // since listing-price.ts was written, and the rebuilt front page quietly
   // dropped it: priceLine was called with no MoneyContext, so it fell back
@@ -54,7 +54,9 @@ export default function Row({ title, listings }: { title: string; listings: List
     //
     // Written as a line comment, not a JSX one: a {/* */} block here is a
     // second root node beside the <section> and Turbopack refuses the build.
-    <section className="reveal pb-stack pt-section">
+    // id and scroll-mt: /?category=food has to land ON the row's heading,
+    // not with it tucked under the 64px masthead.
+    <section id={id} className="reveal scroll-mt-20 pb-stack pt-section">
       <div className="flex items-baseline justify-between gap-6 px-gutter sm:px-8">
         <h2 className="t-head text-ink">{title}</h2>
         <span className="shrink-0 text-caption uppercase tracking-[0.08em] text-ink-muted">

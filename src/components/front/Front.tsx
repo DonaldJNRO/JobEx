@@ -28,12 +28,13 @@
  * arrive as props, read once on the server, so every row is in the markup.
  */
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useCallback } from "react";
 import type { Listing, KnownCity } from "@/lib/listings";
 import { listingSlug, listingPlace, categoryOf, CATEGORY_LABELS, inCity, areaIndexFrom } from "@/lib/listings";
 import { matchesSearch } from "@/lib/listing-search";
 import { pickHero, HERO_SLUGS } from "@/lib/hero-listing";
 import { useReveal } from "@/lib/useReveal";
+import { DEFAULT_CITY_ID } from "@/lib/listing-place";
 import { APP_STORE_URL } from "@/lib/app-links";
 import { getListingImage } from "@/lib/listings";
 import Masthead from "./Masthead";
@@ -49,6 +50,11 @@ import Base from "./Base";
 // the highest price and the best photographs, Food & Drink last because it
 // is the biggest and would otherwise bury the rest.
 const ROWS = ["stays", "experiences", "events", "food"] as const;
+
+/** Where the chosen city is kept, the same key the app's feed used. */
+const CITY_KEY = "sabie.city";
+/** A deliberate "all of them", stored rather than absent. */
+const EVERYWHERE = "__all__";
 
 export default function Front({
   listings,
@@ -81,8 +87,62 @@ export default function Front({
   // largest contentful paint; fading in the one thing a visitor came to see
   // is how a fast page is made to feel slow.
   useReveal();
-  const [city, setCity] = useState<string | null>(null);
+
+  // LAGOS, AND THE CHOICE IS REMEMBERED. Both were in the old feed and the
+  // rebuild dropped both: this opened on `null`, which is every city at
+  // once, for everybody, every visit.
+  //
+  // The reason it was Lagos is written down in the page it replaced: the
+  // app opens on a city and the website opened on all of them, so the two
+  // front doors sold different products. The saved choice still wins, and
+  // "Everywhere" is itself a real saved choice, stored as a sentinel rather
+  // than by clearing the key, or somebody who deliberately asked to see
+  // everything would be put back in Lagos on their next visit.
+  //
+  // DEFAULT_CITY_ID on the first render, not null, so the first paint is
+  // already the right feed rather than the whole catalogue narrowing a beat
+  // later. localStorage is read in an effect because it does not exist on
+  // the server and reading it during render makes the markup differ.
+  const [city, setCity] = useState<string | null>(DEFAULT_CITY_ID);
   const [term, setTerm] = useState("");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(CITY_KEY);
+      if (saved === EVERYWHERE) { setCity(null); return; }
+      if (saved) setCity(saved);
+    } catch {
+      // A private window cannot remember, so it keeps the default rather
+      // than falling through to the whole catalogue.
+    }
+  }, []);
+
+  const chooseCity = useCallback((id: string | null) => {
+    setCity(id);
+    try {
+      window.localStorage.setItem(CITY_KEY, id ?? EVERYWHERE);
+    } catch {
+      // Not being able to remember is not a reason to not change the feed.
+    }
+  }, []);
+
+  // THE CATEGORY A LINK ASKED FOR. /explore?category=stays is a 307 to
+  // /?category=stays, carried deliberately so an old bookmark, a sitemap
+  // entry or a category link the previous home page emitted still lands on
+  // what it names. This page ignored the parameter entirely, so every one
+  // of those links arrived at an unfiltered page and the redirect's whole
+  // purpose was lost. The row is a known id, so an unknown value is simply
+  // ignored rather than scrolling to nothing.
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("category");
+    if (!want || !(ROWS as readonly string[]).includes(want)) return;
+    // After paint, and after the reveal has had a frame: scrolling to a
+    // section that is still at opacity 0 lands on a blank screen.
+    const t = window.setTimeout(() => {
+      document.getElementById(`row-${want}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 300);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const hero = useMemo(() => pickHero(listings, listingSlug), [listings]);
 
@@ -136,7 +196,7 @@ export default function Front({
           hero in the way it sits here instead, which is the same position
           relative to the first thing you read. */}
       <div id="find" className="scroll-mt-24 px-gutter py-section sm:px-8">
-        <Search cities={cities} city={city} onCity={setCity} term={term} onTerm={setTerm} />
+        <Search cities={cities} city={city} onCity={chooseCity} term={term} onTerm={setTerm} />
       </div>
 
       {failed ? (
@@ -156,7 +216,7 @@ export default function Front({
           </p>
         </section>
       ) : (
-        rows.map((r) => <Row key={r.id} title={r.title} listings={r.items} />)
+        rows.map((r) => <Row key={r.id} id={`row-${r.id}`} title={r.title} listings={r.items} />)
       )}
 
       {/* THREE MORE BANDS, which is what the page was short of. Revolut
