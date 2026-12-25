@@ -70,6 +70,30 @@ export const CARD_FIELDS = [
   "businessName", "title", "slug",
   "imageUrls", "coverImage", "coverAspectRatio",
   "customPrice", "pricingUnit", "currency", "priceOnRequest",
+  // THE PRICE A STAY ACTUALLY HAS, and the reason twenty cards said
+  // "Price on request" above a listing page reading "from ₦80,000".
+  //
+  // Measured against the live data on 25 Dec 2026, over 107 public
+  // listings: 34 carry a customPrice, 46 carry a menu, 7 have genuinely
+  // no price of any kind, and the remaining 20 are priced somewhere this
+  // mask could not see. Nineteen of those are stays whose rates live in
+  // the roomTypesData summary (Jaemul homes, sixteen rooms from
+  // ₦135,000; Cherry Luxury Apartment, which the founder opened and
+  // found "from £84.36" on) and one is priced on a service tier.
+  //
+  // listing-price.ts has read all three of these since it was written.
+  // It was never the card's rule that was wrong, only what the card was
+  // given, which is why this looked like a pricing bug and was a field
+  // mask.
+  //
+  // `country` comes too, because nativeCurrencyOf falls back to it when
+  // a listing carries no `currency`, and its fallback after that is GBP:
+  // without the country a naira price can be drawn with a pound sign.
+  "roomTypesData", "country",
+  // Trimmed to bare prices by toCard before any of it reaches a browser,
+  // because services alone are 152 KB across the catalogue and a card
+  // draws one number from them. See trimPrices.
+  "services", "packages",
   // WHAT THE CARD SAYS WHERE THERE IS NO PRICE. Every live café has no
   // price at all and 46 of the 51 have a menu, so noPriceLabel sends a
   // visitor to the menu rather than telling them to ask. Leave these out of
@@ -151,6 +175,36 @@ function firstImage(l: Listing): string | undefined {
  * so MasonryFeed and ListingCard read it exactly as they read a client-fetched
  * one and nothing downstream had to change.
  */
+/**
+ * A service or package stripped to the only thing a card reads: its price.
+ *
+ * `services` is 152 KB across the catalogue and `packages` another 27 KB,
+ * all of it names, descriptions, durations, day rules and tier labels that
+ * the listing page renders and a card never does. priceParts walks exactly
+ * two keys of it, `price` and `tiers[].price`, so that is what travels.
+ *
+ * Shaped as the same structure rather than as a list of numbers, so
+ * listing-price.ts keeps its one implementation and nothing had to learn a
+ * second input: a trimmed row satisfies PriceableListing as it stands.
+ */
+function trimPrices(rows: unknown): { price?: unknown; tiers?: { price?: unknown }[] }[] | undefined {
+  if (!Array.isArray(rows) || rows.length === 0) return undefined;
+  const out = rows.map((r) => {
+    const row = (r ?? {}) as { price?: unknown; tiers?: unknown };
+    const tiers = Array.isArray(row.tiers)
+      ? row.tiers.map((t) => ({ price: (t as { price?: unknown })?.price })).filter((t) => t.price !== undefined)
+      : undefined;
+    const kept: { price?: unknown; tiers?: { price?: unknown }[] } = {};
+    if (row.price !== undefined) kept.price = row.price;
+    if (tiers && tiers.length) kept.tiers = tiers;
+    return kept;
+  });
+  // Rows with no price at all are not a price, and an empty object per row
+  // is still an array entry the page has to serialise.
+  const priced = out.filter((r) => r.price !== undefined || r.tiers);
+  return priced.length ? priced : undefined;
+}
+
 function toCard(l: Listing): Listing {
   const img = firstImage(l);
   const card = { ...l } as Record<string, unknown>;
@@ -167,6 +221,15 @@ function toCard(l: Listing): Listing {
   if (Array.isArray(photos) && photos.length) card.menuPhotos = [photos[0]];
   const menu = (l as { menu?: unknown[] }).menu;
   if (Array.isArray(menu) && menu.length) card.menu = [true];
+  // PRICES ONLY. The mask now asks for services and packages so that the
+  // twenty listings priced in them stop saying "Price on request", and
+  // priceParts reads two keys out of each row. Sending the rest would put
+  // 179 KB of descriptions and day rules into the HTML of a page that
+  // prints one number per card.
+  const services = trimPrices((l as { services?: unknown }).services);
+  if (services) card.services = services; else delete card.services;
+  const packages = trimPrices((l as { packages?: unknown }).packages);
+  if (packages) card.packages = packages; else delete card.packages;
   return card as unknown as Listing;
 }
 

@@ -74,6 +74,54 @@ for (const f of ["menuPdfUrl", "menuPhotos", "menu"]) {
   ok(CARD_FIELDS.includes(f), `the mask asks for ${f}`);
 }
 
+// ── 2b. THE MASK CARRIES EVERY FIELD A PRICE IS READ FROM ──────────────────
+//
+// Derived from PriceableListing rather than listed by hand, because listing
+// by hand is exactly how this broke twice.
+//
+// First time: noPriceLabel learned to say "See the menu", the three menu
+// fields were not in the mask, and all 51 cafés carried on saying "Price on
+// request". A fix that passed its own unit test and changed nothing on the
+// screen.
+//
+// Second time, found by the founder on 25 Dec 2026: he opened Cherry Luxury
+// Apartment from a card reading "Price on request" and its own page said
+// "from £84.36". roomTypesData, services and packages were all absent from
+// the mask, so twenty of the 107 public listings, nineteen of them stays
+// with real room rates up to ₦135,000, said they had no price. The rule in
+// listing-price.ts had read all three since the day it was written. It was
+// never the rule that was wrong, only what the card was handed.
+//
+// So: any field the price rule declares, the mask must fetch. Adding a
+// source of prices to PriceableListing now fails here until the mask knows.
+console.log("\nthe mask carries every field a price can come from");
+const PRICE_SRC = readFileSync("src/lib/listing-price.ts", "utf8");
+const iface = (PRICE_SRC.match(/export interface PriceableListing \{([\s\S]*?)\n\}/) || [])[1] || "";
+// Top-level keys only: a line that starts at two spaces and ends in ?: or :.
+// Nested keys inside an inline object type are indented further.
+const priceFields = [...iface.matchAll(/^ {2}([A-Za-z][A-Za-z0-9_]*)\??:/gm)].map((m) => m[1]);
+ok(priceFields.length >= 8, `PriceableListing still declares its fields (${priceFields.length} found)`);
+for (const f of priceFields) {
+  ok(CARD_FIELDS.includes(f), `the mask asks for ${f}, which a price is read from`);
+}
+// nativeCurrencyOf falls back to country and then to GBP, so a missing
+// country draws a naira figure with a pound sign in front of it.
+ok(CARD_FIELDS.includes("country"), "the mask asks for country, which picks the currency symbol");
+
+// ── 2c. and the big ones are trimmed before they reach a browser ───────────
+//
+// services is 152 KB across the catalogue and packages another 27 KB, all of
+// it names, descriptions, durations and day rules that a card never draws.
+// The mask fetches them for the price; toCard keeps the price and drops the
+// rest, the same bargain already struck for menuPhotos and imageUrls.
+console.log("\nand trims them to the price before the page serialises them");
+ok(/function trimPrices\(/.test(SERVER), "toCard has a trimmer for the priced rows");
+for (const f of ["services", "packages"]) {
+  ok(new RegExp(`card\\.${f} = `).test(SERVER), `toCard rewrites ${f} rather than passing it through`);
+}
+ok(!/card\.roomTypesData/.test(SERVER),
+  "roomTypesData is passed whole, which is right: it is 2.6 KB for the lot");
+
 // ── 3. the two role lists cannot drift ──────────────────────────────────────
 //
 // A role in listings.ts and not here is a whole category missing from the
