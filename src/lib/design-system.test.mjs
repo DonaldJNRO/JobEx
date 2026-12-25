@@ -99,22 +99,28 @@ console.log("\ntwo weights");
 const heavy = (all.match(/(?<![\w-])font-(semibold|bold|extrabold|black)(?![\w-])/g) || []);
 ok(heavy.length === 0, heavy.length ? `${heavy.length} elements still above 500 (${heavy[0]})` : "400 and 500, and nothing else");
 
-console.log("\none radius, and it is zero");
-// 157 uses across eleven shapes: full, xl, lg, 2xl, 3xl, bare, and five
-// partials. Aman's property tiles measure 0px.
-const corners = [];
-// INSIDE CLASS STRINGS ONLY. Written without that, this failed on correct
-// code: ModelStudio's own page copy reads "nothing is rounded to flatter
-// us", and a scan of the whole file reads prose as markup.
-const CORNER = /(?<![\w-])rounded(?:-(?:sm|md|lg|xl|2xl|3xl|t|b|l|r|tl|tr|bl|br)(?:-(?:sm|md|lg|xl|2xl|3xl))?|-\[[^\]]+\])?(?![\w-])/g;
+console.log("\ntwo radii and a circle, measured off the three sites in the brief");
+// THIS ASSERTED ZERO AND THAT WAS WRONG. The figure came from Aman, which
+// does measure 0px and was never one of the three. Measured at 1440 in a
+// real browser: Airbnb 20px 128 times with its PHOTOGRAPHS at 20px, Revolut
+// pill 48 times with its photographs at 22.5px, SpaceX 2px ten times and no
+// photo cards at all. Two of the three round their photographs.
+ok(/--radius-tile:\s*1\.25rem/.test(css), "tile is 20px, Airbnb's figure");
+ok(/--radius-control:\s*9999px/.test(css), "and a control is a pill, which is Revolut's commonest shape");
+ok(/--radius-device:\s*2\.25rem/.test(css), "and a device is 36px, because it is depicting a phone");
+// The gate used to scan for Tailwind's own names and would not have noticed
+// a brand new one, which is exactly what rounded-tile is. Allow the two
+// roles and the circle; anything else is somebody choosing a number again.
+const ALLOWED = new Set(["rounded-tile", "rounded-control", "rounded-device", "rounded-full"]);
+const adhoc = [];
 for (const f of files) {
   for (const cls of code(f).matchAll(/className=\{?[`"]([^`"]*)[`"]/g)) {
-    for (const m of cls[1].matchAll(CORNER)) corners.push(`${f.replace("src/", "")}: ${m[0]}`);
+    for (const m of cls[1].matchAll(/(?<![\w-])rounded(?:-[\w[\]./%-]+)?(?![\w-])/g)) {
+      if (!ALLOWED.has(m[0])) adhoc.push(`${f.replace("src/", "")}: ${m[0]}`);
+    }
   }
 }
-ok(corners.length === 0, corners.length ? `${corners.length} corners left, e.g. ${corners[0]}` : "every corner is square");
-// The one exception is a shape, not a softened corner.
-ok(/rounded-full/.test(all), "except a true circle, which survives for avatars and round icon buttons");
+ok(adhoc.length === 0, adhoc.length ? `${adhoc.length} ad-hoc radii, e.g. ${adhoc[0]}` : "and nothing picks its own corner");
 
 console.log("\nand the chrome is told apart by ink, not by size");
 // There is no 14px any more, so a nav label and a sentence are both 16 and

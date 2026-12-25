@@ -100,8 +100,15 @@ for (const [name, cls] of Object.entries(BUTTON.size)) {
 }
 ok(px(BUTTON.size.sm) >= 36, `sm is ${px(BUTTON.size.sm)}px, allowed inside a row only`);
 
-console.log("\nno radius at all, which is the one radius");
-// THIS SECTION USED TO ASSERT THE OPPOSITE, and it was right at the time.
+console.log("\ntwo radii: one for things you press, one for things with content in");
+// THIS SECTION HAS BEEN WRONG IN BOTH DIRECTIONS NOW, which is worth
+// recording. It first asserted three radii for three objects, then zero for
+// everything, and the zero came from Aman, a site that was never part of the
+// brief. Measured at 1440 in a real browser, Airbnb rounds at 20px 128 times
+// with its photographs at 20px, and a pill is the commonest shape on
+// Revolut's entire page. Two radii, named by role.
+//
+// The original note, which is still the reason the map exists at all:
 // Nineteen button treatments existed partly because a pill and a button were
 // the same shape, rounded-full on seven and rounded-xl on nine, so the fix
 // then was to give the three kinds of object three distinct radii and hold
@@ -111,10 +118,12 @@ console.log("\nno radius at all, which is the one radius");
 // The map survives empty so every call site still names which kind of object
 // it is building. See design-system.test.mjs, which fails on the first corner
 // that comes back anywhere in the markup.
-const radii = new Set(Object.values(BUTTON.variant).concat([BUTTON.base]).flatMap((c) => c.match(/rounded-[a-z0-9]+/g) || []));
-ok(radii.size === 0, radii.size ? `buttons still carry ${[...radii].join(", ")}` : "no button carries a corner");
-ok(RADIUS.control === "" && RADIUS.pill === "" && RADIUS.card === "",
-  "and the three kinds of object agree, because there is nothing to disagree about");
+const radii = new Set(Object.values(BUTTON.variant).concat([BUTTON.base]).flatMap((c) => c.match(/rounded-[a-z0-9-]+/g) || []));
+ok(radii.size === 1, radii.size === 1 ? `one shape for a button: ${[...radii][0]}` : `buttons carry ${radii.size} shapes`);
+ok(RADIUS.control === "rounded-control" && RADIUS.pill === "rounded-control",
+  "a button and a pill are the same shape, because both are things you press");
+ok(RADIUS.card === "rounded-tile",
+  "and a card is the other one, because it has content inside it rather than a label on it");
 
 console.log("\none focus treatment, shared by every primitive");
 for (const [name, cls] of Object.entries({ button: BUTTON.base, input: FIELD.input, textarea: FIELD.textarea, row: ROW.interactive })) {

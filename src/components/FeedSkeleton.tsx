@@ -54,7 +54,7 @@ export default function FeedSkeleton() {
               {/* SQUARE, because the tile it stands in for is square now. A
                   rounded placeholder replaced by a square photograph is a
                   visible swap on every tile at once. */}
-              <div className="bg-surface-sunken" style={{ aspectRatio: `1 / ${ratio}` }} />
+              <div className="rounded-tile bg-surface-sunken" style={{ aspectRatio: `1 / ${ratio}` }} />
               {/* ListingCard's caption, line for line. */}
               <div className="pt-3">
                 <div className="font-medium text-body leading-snug">

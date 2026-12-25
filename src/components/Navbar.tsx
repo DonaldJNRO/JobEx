@@ -5,6 +5,7 @@ import { cx, BUTTON } from "@/lib/ui-recipes";
 import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { showsNavbar } from "@/lib/app-shell";
 import { Menu, X, User } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -30,6 +31,12 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { user, userProfile, loading } = useAuth();
   const pathname = usePathname();
+
+  // THE FRONT PAGE HAS ITS OWN MASTHEAD. This bar is the app's: a cream
+  // strip with a border under it, sized to sit above a rail. The door needs
+  // one that floats over a photograph with no border at all, so it supplies
+  // its own rather than this being bent into two shapes.
+  if (!showsNavbar(pathname)) return null;
 
   return (
     /* SOLID. It was bg-surface/80 with a blur, and over a scrolling row of

@@ -32,9 +32,30 @@ export function isChatRoute(pathname: string): boolean {
   return (pathname || "") === "/trips";
 }
 
-/** The rail, on every app surface. */
+/**
+ * THE FRONT PAGE BRINGS ITS OWN EVERYTHING.
+ *
+ * `/` used to be an app surface: the 224px icon rail down its left side, the
+ * shared Navbar above it, the shared Footer under it. Airbnb, SpaceX,
+ * Revolut and Aman were each loaded in a browser and measured, and not one
+ * of them has a rail on its home page. More to the point, a door should not
+ * be assembled out of the furniture from the rooms behind it.
+ *
+ * So the root layout's chrome stands down here entirely, no rail, no top
+ * bar, no bottom bar, no footer, and src/components/front/ supplies all four
+ * itself. The rail is still right for /cart and /bookings, where somebody is
+ * inside the product doing a job.
+ */
+export function isFrontPage(pathname: string): boolean {
+  // Exactly "/", not the `|| "/"` normalisation the other helpers use: an
+  // unknown or empty pathname should get the full shell, not the door's
+  // chrome, which is the safer failure.
+  return pathname === "/";
+}
+
+/** The rail, on every app surface except the front page. */
 export function showsShell(pathname: string): boolean {
-  return !isMarketingRoute(pathname);
+  return !isMarketingRoute(pathname) && !isFrontPage(pathname);
 }
 
 /** A listing: the page carries its own price and action at the bottom. */
@@ -54,10 +75,16 @@ export function isListingRoute(pathname: string): boolean {
  * stacked would also push the real one up off the thumb.
  */
 export function showsBottomBar(pathname: string): boolean {
+  if (isFrontPage(pathname)) return false;
   return showsShell(pathname) && !isChatRoute(pathname) && !isListingRoute(pathname);
 }
 
-/** The footer, on the website pages only. */
+/** The shared footer, on the website pages only. The front page has its own. */
 export function showsFooter(pathname: string): boolean {
-  return isMarketingRoute(pathname);
+  return isMarketingRoute(pathname) && !isFrontPage(pathname);
+}
+
+/** The shared top bar, everywhere but the front page. */
+export function showsNavbar(pathname: string): boolean {
+  return !isFrontPage(pathname);
 }

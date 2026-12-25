@@ -32,9 +32,14 @@ export const RADIUS = {
      measure 0px. The comment above describes the problem this map was built
      to fix, three radii for three objects, and that problem is solved by
      having one. */
-  control: "",
-  pill: "",
-  card: "",
+  /* MEASURED, NOT ZERO. These were emptied when the system said one radius
+     and it was zero, which came from Aman. Aman is not one of the three
+     sites this is a mix of, and of those three Airbnb rounds at 20px 128
+     times with its photographs at 20px, and Revolut's commonest shape on
+     the whole page is a pill. */
+  control: "rounded-control",
+  pill: "rounded-control",
+  card: "rounded-tile",
 } as const;
 
 // DISABLED IS NOT OPTIONAL. Thirteen of twenty-one buttons had no disabled

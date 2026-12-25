@@ -186,7 +186,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               surfaces get a rail and a bottom bar, the marketing and legal
               pages stay a plain website. See src/components/AppShell.tsx. */}
           <AppShell footer={<Footer />}>
-            <main className="pt-16">{children}</main>
+            {/* THE 64px USED TO BE HERE, and it left a cream strip above the
+                front page's full-bleed hero, with the masthead's cream links
+                invisible on it. This file is a Server Component so it cannot
+                know the route; AppShell can, and the padding is for the
+                shared top bar, which is AppShell's business anyway. */}
+            <main>{children}</main>
           </AppShell>
         </AuthProvider>
       </body>
