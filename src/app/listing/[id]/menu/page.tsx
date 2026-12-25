@@ -84,7 +84,7 @@ export default async function MenuPage(
   const back = `/listing/${slug || id}`;
 
   return (
-    <div className="mx-auto max-w-4xl px-gutter py-10 sm:px-6 lg:px-8">
+    <div className="column-centred max-w-4xl px-gutter py-10 sm:px-6 lg:px-8">
       <Link
         href={back}
         className="-my-2 inline-flex items-center gap-2 py-2 text-body text-ink-muted transition-colors hover:text-ink"

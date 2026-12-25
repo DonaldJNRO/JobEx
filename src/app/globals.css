@@ -381,6 +381,33 @@
   .t-title-held { font-size: var(--text-title); line-height: 1.06; }
 }
 
+@layer components {
+  /* CENTRED ON THE WINDOW, NOT ON THE SPACE BESIDE THE RAIL.
+     The rail is fixed at 224px and AppShell clears it with md:pl-56, so a
+     column with mx-auto centres itself in what is LEFT of the window. Its
+     middle lands 112px right of the window's middle, which at 1440 is a
+     wide empty band down the left of a page that looks centred until you
+     measure it.
+     mx-auto gives a left margin of (parent - column) / 2. This gives the
+     same thing minus half the rail, which puts the column's middle exactly
+     on the window's middle, and floors at 0 so it can never slide under the
+     rail on a narrow laptop. Below md there is no rail and the floor makes
+     it a no-op, so a phone is untouched.
+     The column width is read from the Tailwind class that SETS the width,
+     rather than repeated here, because a repeated number is a number that
+     drifts. column-centred.test.mjs holds every user to one of these three. */
+  .column-centred { margin-inline: auto; }
+  @media (min-width: 768px) {
+    .column-centred {
+      margin-left: max(0px, calc(50% - var(--column) / 2 - 7rem));
+      margin-right: auto;
+    }
+    .column-centred.max-w-2xl { --column: 42rem; }
+    .column-centred.max-w-3xl { --column: 48rem; }
+    .column-centred.max-w-4xl { --column: 56rem; }
+  }
+}
+
 @layer base {
   /* FOCUS, WHICH THIS SITE DID NOT HAVE. `focus-visible` appeared ZERO times
      in 5,900 lines, and the one treatment that did exist was

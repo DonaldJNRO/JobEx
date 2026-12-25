@@ -133,7 +133,7 @@ export default function AccountPage() {
 
   return (
     <main className="min-h-screen bg-surface">
-      <div className="mx-auto max-w-2xl px-gutter py-section sm:px-8">
+      <div className="column-centred max-w-2xl px-gutter py-section sm:px-8">
         {/* THE TITLE ROLE, HELD AT THE 32 STEP RATHER THAN LET UP TO 56.
             A page of settings is one you came to adjust, not one you arrive
             at, so the title does not announce itself. The modifier is

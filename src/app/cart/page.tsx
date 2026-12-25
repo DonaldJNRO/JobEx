@@ -92,7 +92,7 @@ function CartContents() {
 
   return (
     <main className="min-h-screen bg-surface">
-      <div className="mx-auto max-w-2xl px-4 py-8">
+      <div className="column-centred max-w-2xl px-4 py-8">
         <h1 className="t-head text-ink">My trip</h1>
 
         {trips === null && (
@@ -243,7 +243,7 @@ export default function CartPage() {
     <Suspense
       fallback={
         <main className="min-h-screen bg-surface">
-          <div className="mx-auto max-w-2xl px-4 py-8">
+          <div className="column-centred max-w-2xl px-4 py-8">
             <h1 className="t-head text-ink">My trip</h1>
             <div className="mt-8 space-y-3" aria-busy="true">
               {[0, 1].map((i) => <Skeleton key={i} className="h-28" />)}

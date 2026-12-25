@@ -85,7 +85,7 @@ export default function BookingsPage() {
 
   return (
     <div className="min-h-screen bg-surface">
-      <div className="mx-auto max-w-3xl px-4 py-section">
+      <div className="column-centred max-w-3xl px-4 py-section">
         <header className="mb-8">
           <h1 className="t-head text-ink">My bookings</h1>
           <p className="mt-1.5 text-body text-ink-muted">
