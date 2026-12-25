@@ -366,6 +366,19 @@
     .t-title     { font-size: var(--text-hero); line-height: 1.04; }
     .t-head      { font-size: var(--text-title); line-height: 1.15; }
   }
+
+  /* A PAGE TITLE THAT DOES NOT GROW. Worn WITH t-title, never instead of it:
+     the role keeps the display face, the 500 weight, the tracking and the
+     balanced wrap, and this only holds the size at the 32 step the role
+     already gives on a phone.
+     It is for a page you came to ADJUST rather than one you arrive at. The
+     account page is the case: 56px over a column of settings pickers reads
+     as an announcement, and measured on 25 Dec Airbnb's largest text is 26
+     and Grok's 28, so ours was more than double both.
+     This sits after the 640px block on purpose. Both selectors are one
+     class, so source order is what decides, and a modifier written above
+     the step it overrides would silently lose. */
+  .t-title-held { font-size: var(--text-title); line-height: 1.06; }
 }
 
 @layer base {

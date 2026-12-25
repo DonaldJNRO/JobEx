@@ -59,5 +59,19 @@ ok(gutters >= 7, `${gutters} page gutters use it`);
 const rhythm = files.reduce((n, f) => n + (readFileSync(f, "utf8").match(/py-(section|page)/g) || []).length, 0);
 ok(rhythm >= 9, `${rhythm} sections use the rhythm tokens`);
 
+console.log("\nand the account title is held at the settings size on purpose");
+// t-title steps 32 -> 56 above 640, which is right for a page you arrive at
+// and wrong for a page of settings. The t-title-held modifier keeps it at 32,
+// and it is the ONE deliberate exception, so it is easy to mistake for a
+// mistake and "fix" back. Measured 25 Dec: 32 at 393, 768 and 1440.
+const acct = readFileSync("src/app/account/page.tsx", "utf8");
+ok(/<h1 className="t-title t-title-held text-ink">/.test(acct),
+  "the account h1 wears the role and the held modifier");
+ok(!/<h1 className="t-title text-ink">/.test(acct),
+  "and is not back on the role's own 56 step");
+// Nobody else does this. If a second page wants it, it earns a role.
+const pinned = files.filter((f) => /t-title-held/.test(readFileSync(f, "utf8")));
+ok(pinned.length === 1, `exactly one page pins the title (${pinned.length})`);
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);

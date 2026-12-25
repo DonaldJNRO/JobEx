@@ -13,7 +13,9 @@
 //
 //   the title        t-head, which is the SECTION size. Every other page
 //                    titles itself with t-title. The name of the page was
-//                    set smaller than a heading inside it.
+//                    set smaller than a heading inside it. Now t-title, but
+//                    pinned to 32 at every width rather than stepping up to
+//                    56 above 640: see the note at the h1.
 //   its headings     left alone. I tried t-head on them and it was worse:
 //                    the role renders 32px above 640, so two settings
 //                    labels ended up shouting over the three destinations
@@ -132,10 +134,14 @@ export default function AccountPage() {
   return (
     <main className="min-h-screen bg-surface">
       <div className="mx-auto max-w-2xl px-gutter py-section sm:px-8">
-        {/* t-title, like every other page on the site. This was t-head, the
-            SECTION size, so the name of the page was set smaller than the
-            headings inside it. */}
-        <h1 className="t-title text-ink">Account</h1>
+        {/* THE TITLE ROLE, HELD AT THE 32 STEP RATHER THAN LET UP TO 56.
+            A page of settings is one you came to adjust, not one you arrive
+            at, so the title does not announce itself. The modifier is
+            t-title-held and it is defined in globals.css beside the role;
+            writing the size here as a utility would re-open a decision the
+            system has already taken, which is what design-system.test.mjs
+            forbids, and it caught exactly that on the first attempt. */}
+        <h1 className="t-title t-title-held text-ink">Account</h1>
 
         {/* WHO YOU ARE, and the first thing on the page you can change. */}
         <section className={`mt-stack ${cardClass({ tone: "outline" })}`}>
