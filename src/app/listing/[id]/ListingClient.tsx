@@ -5,7 +5,7 @@ import { cardClass } from "@/lib/ui-recipes";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, ChevronLeft, ChevronRight, ChevronDown, Wifi, Car, Coffee, Waves, Shield, ArrowRight, Download, Globe, Clock, Users, Check } from "lucide-react";
+import { MapPin, ChevronLeft, ChevronRight, ChevronDown, Wifi, Car, Coffee, Waves, Shield, ArrowRight, BookOpen, Globe, Clock, Users, Check } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { mapFor } from "@/lib/listing-map";
 import { resolveListing, getListingPrice, getListingPriceParts, getListingLocation, getListingType, getCategoryLabel, visitedBySabie, Listing } from "@/lib/listings";
@@ -17,6 +17,7 @@ import { fetchBookingDecision, ASK, type BookingDecision } from "@/lib/booking-d
 import ProfileServices, { hasPickableList } from "@/components/ProfileServices";
 import RoomList from "@/components/RoomList";
 import { offersOf } from "@/lib/shop-window";
+import { menuOf } from "@/lib/listing-menu";
 import { resolveProfileSections, CTA_LABEL } from "@/lib/profile-sections";
 import type { ListingSnapshot } from "@/lib/listing-snapshot";
 import BookingRequest from "@/components/BookingRequest";
@@ -207,6 +208,10 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
   // said once, by whichever surface wants to style it.
   const priceBits = getListingPriceParts(listing, money);
   const location = getListingLocation(listing);
+  // Ours to show on a page of our own, or the operator's own website. See
+  // src/lib/listing-menu.ts: `menuPdfUrl` holds either, and four live
+  // listings hold the second.
+  const menu = menuOf(listing as Parameters<typeof menuOf>[0]);
   const placeMap = mapFor(listing as unknown as Record<string, unknown>, location || "");
   const category = getCategoryLabel(listing.role);
   const amenities = listing.selectedAmenities || listing.amenities || [];
@@ -730,18 +735,47 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                 as sectionRouter.js so the two surfaces cannot disagree about
                 the same business. */}
 
-            {/* The menu, where there is one. On 50% of listings and read by
-                nothing until now, which for a restaurant is the single most
-                useful thing on the document. */}
-            {listing.menuPdfUrl && (
+            {/* THE MENU, AND WHOSE IT IS.
+            
+                This was `listing.menuPdfUrl &&` and a bare anchor at that
+                string, opened in a new tab. Two things were wrong with it.
+            
+                First, the address. For most listings the string is a file
+                in our own bucket, so a visitor who tapped "See the menu"
+                landed on a page whose address bar read
+                firebasestorage.googleapis.com, with nothing of ours around
+                it and no way back. It now goes to /listing/<slug>/menu,
+                which serves the same bytes under our own name.
+            
+                Second, the condition. hasMenu counts photographs, so
+                thirteen listings with menu photographs and no file had
+                cards promising "See the menu" and a page with no menu on
+                it. menuOf reads both, so those thirteen have one now.
+            
+                And four operators put their own website in that field
+                rather than a file. Those keep leaving the site, with the
+                host on the label so nobody is surprised by where they
+                land: wrapping sainte.cafe in our chrome would be a worse
+                bug than the one being fixed. */}
+            {menu.kind === "ours" && (
+              <div className="reveal">
+                <Link
+                  href={`/listing/${slug || id}/menu`}
+                  className="inline-flex items-center gap-2.5 text-body font-medium text-primary hover:underline underline-offset-4"
+                >
+                  <BookOpen size={16} /> See the menu
+                </Link>
+              </div>
+            )}
+            {menu.kind === "theirs" && (
               <div className="reveal">
                 <a
-                  href={listing.menuPdfUrl}
+                  href={menu.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-body font-medium text-primary hover:underline underline-offset-4"
                 >
-                  <Download size={16} /> See the menu
+                  <Globe size={16} /> See the menu on {menu.host}
                 </a>
               </div>
             )}
