@@ -5,7 +5,7 @@ import { cx, BUTTON } from "@/lib/ui-recipes";
 import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { showsNavbar } from "@/lib/app-shell";
+import { showsNavbar, showsShell } from "@/lib/app-shell";
 import { Menu, X, User } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -48,7 +48,28 @@ export default function Navbar() {
        it, because a blur behind an opaque layer renders nothing and costs
        the same. */
     <nav className="fixed top-0 left-0 right-0 z-50 bg-surface border-b border-line">
-      <div className="max-w-6xl mx-auto px-gutter sm:px-6 lg:px-8">
+      {/* TWO GRIDS, AND THE BAR HAS TO PICK THE RIGHT ONE.
+          
+          This was always `max-w-6xl mx-auto`, which centres the bar's
+          contents in the window. On a marketing page that is correct: the
+          page body is centred in the same box, so the wordmark lines up with
+          the first line of text under it.
+          
+          On any page with the rail it is wrong, and visibly so. The rail
+          takes the left 224px and the body is inset behind it, so nothing
+          below the bar is centred in the window any more. On a 1440 screen
+          the wordmark landed at x=176: not the window edge, not the rail's
+          icon column at 28, not the content column at 476. It floated in
+          dead space over the sidebar, lined up with nothing on the page.
+          That is what the founder photographed.
+          
+          So with a rail the bar runs full width and indents to 28px, which
+          is the rail's own icon column (px-3 on the nav, pl-4 on the link),
+          putting the wordmark directly above Home. On a phone there is no
+          rail, so it falls back to the page gutter the content uses. */}
+      <div className={showsShell(pathname)
+        ? "px-gutter md:px-7"
+        : "max-w-6xl mx-auto px-gutter sm:px-6 lg:px-8"}>
         <div data-chrome="top" className="flex items-center justify-between h-16">
           {/* Logo */}
           {/* THE WORDMARK ALREADY CONTAINS THE BEE, in the bowl of the b. It is

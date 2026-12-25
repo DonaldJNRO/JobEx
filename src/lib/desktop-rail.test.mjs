@@ -88,5 +88,33 @@ for (const href of [...TABS, ...RAIL_ONLY, ...RAIL_PAGES]) {
 console.log("\nand a short laptop can still reach the bottom of it");
 ck(/overflow-y-auto/.test(live), "the rail scrolls rather than clipping when it runs out of height");
 
+// ── THE BAR ABOVE IT HAS TO SHARE ITS LEFT EDGE ───────────────────────────
+//
+// The Navbar centred its contents in a max-w-6xl box, always. On a marketing
+// page that is right, because the body is centred in the same box. On any
+// page carrying the rail it is wrong: the rail takes the left 224px and the
+// body is inset behind it, so nothing under the bar is centred in the window
+// any more.
+//
+// Measured at 1440x900 before the fix: the wordmark sat at x=176. The window
+// edge is 0, the rail's icon column is 28, the content column is 476. It
+// lined up with none of them and floated in dead space over the sidebar,
+// which is what the founder photographed and read as the chrome being in two
+// unrelated pieces.
+//
+// After: 28 on every page with a rail, directly above Home. The front page
+// keeps its own masthead at the page gutter and the marketing pages keep the
+// centred box their own text uses.
+console.log("\nthe bar and the rail share one left edge");
+const NAV = readFileSync("src/components/Navbar.tsx", "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .split("\n").filter((l) => !l.trimStart().startsWith("//")).join("\n");
+ck(/showsShell\(pathname\)/.test(NAV),
+  "the bar asks whether this page has a rail before choosing a grid");
+ck(/\?\s*"px-gutter md:px-7"/.test(NAV),
+  "with a rail it runs full width and indents to the rail's own icon column");
+ck(/max-w-6xl mx-auto/.test(NAV),
+  "and without one it keeps the centred box the page body uses");
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);
