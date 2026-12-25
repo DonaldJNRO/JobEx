@@ -109,42 +109,30 @@ export default async function MenuPage(
       </p>
 
       {menu.file && (
-        <div className="mt-8">
-          {/* SERVED FROM OUR OWN ADDRESS. ./file streams the bytes out of the
-              bucket under this domain, so neither the frame nor the link
-              below it puts firebasestorage in front of anybody.
+        <p className="mt-8">
+          {/* A LINK, NOT A VIEWER. This used to embed the document in
+              the page, and that was more than was asked for:
+              "I didn't say like open it inside the web, like open it on a
+              new browser. It should not just show Firebase." The ask was
+              about the ADDRESS, not about where the document is rendered.
 
-              An <object> rather than an <iframe>: its children are the
-              fallback, rendered by any browser that will not display the
-              document inline, which on a phone is a real possibility rather
-              than a theoretical one. */}
-          <object
-            data={`${back}/menu/file`}
-            type="application/pdf"
-            aria-label={`${name} menu`}
-            className="h-[75dvh] min-h-[420px] w-full rounded-tile border border-line bg-surface-sunken"
-          >
-            <div className="p-8 text-center">
-              <p className="text-body text-ink">
-                This menu will not display here on your browser.
-              </p>
-              <a
-                href={`${back}/menu/file`}
-                className="mt-3 inline-block text-body font-medium text-primary underline underline-offset-4"
-              >
-                Open it in a new tab
-              </a>
-            </div>
-          </object>
+              So the browser's own viewer opens it, in its own tab, exactly
+              as it always did. The only thing that changed is that ./file
+              streams the bytes out of the bucket under this domain, so the
+              address bar says sabieapp.com.
+
+              A listing whose menu is a single file does not reach this page
+              at all now: the listing links straight at ./menu/file. This
+              branch is for the six that have a file AND photographs. */}
           <a
             href={`${back}/menu/file`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-block text-caption text-ink-muted underline underline-offset-4 hover:text-ink"
+            className="text-body font-medium text-primary underline underline-offset-4"
           >
-            Open the menu on its own
+            Open the menu
           </a>
-        </div>
+        </p>
       )}
 
       {menu.site && (

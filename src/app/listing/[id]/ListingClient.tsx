@@ -759,12 +759,31 @@ export default function ListingClient({ snapshot }: { snapshot?: ListingSnapshot
                 bug than the one being fixed. */}
             {menu.kind === "ours" && (
               <div className="reveal">
-                <Link
-                  href={`/listing/${slug || id}/menu`}
+                {/* A NEW TAB, THE SAME AS BEFORE. The only thing wrong with
+                    the old link was the address it went to: "I didn't say
+                    like open it inside the web, like open it on a new
+                    browser. It should not just show Firebase."
+
+                    So a menu that is one document opens as one document, in
+                    the browser's own viewer, in its own tab. ./menu/file
+                    streams the same bytes out of the bucket under this
+                    domain, so the address bar reads sabieapp.com and
+                    nothing else changes.
+
+                    Photographs cannot be one document, and several images
+                    need somewhere to be. Those, and the six listings with a
+                    file AND photographs, go to ./menu, which is a page of
+                    ours rather than a viewer. */}
+                <a
+                  href={menu.file && menu.photos.length === 0
+                    ? `/listing/${slug || id}/menu/file`
+                    : `/listing/${slug || id}/menu`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-body font-medium text-primary hover:underline underline-offset-4"
                 >
                   <BookOpen size={16} /> See the menu
-                </Link>
+                </a>
               </div>
             )}
             {menu.kind === "theirs" && (

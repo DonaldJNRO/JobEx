@@ -102,9 +102,15 @@ ck(!/NextResponse\.redirect/.test(ROUTE),
 
 console.log("\nand nothing links at the bucket any more");
 const CLIENT = live("src/app/listing/[id]/ListingClient.tsx");
+const PAGE_EARLY = live("src/app/listing/[id]/menu/page.tsx");
 ck(!/href=\{listing\.menuPdfUrl\}/.test(CLIENT),
   "the listing page no longer sends anybody straight to storage");
-ck(/\/menu`/.test(CLIENT), "it links to our own menu page");
+ck(/\/menu\/file`/.test(CLIENT),
+  "a menu that is one document opens as that document, under our own domain");
+ck(/target="_blank"/.test(CLIENT),
+  "in its own tab, which is what it always did and all that was asked for");
+ck(!/<object/.test(PAGE_EARLY),
+  "and nothing embeds the document in a page of ours: the ask was about the address");
 ck(/menu\.kind === "theirs"/.test(CLIENT),
   "and an operator's own website is still a link out, labelled with its host");
 
