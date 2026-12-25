@@ -41,7 +41,7 @@ export interface Listing {
    *
    * 59 of 61 carry one and 58 of those agree exactly with their `likes`
    * subcollection, so a count on a card costs no extra read. Three spellings
-   * exist in the wild; see likeCountOf in listing-likes.ts, which also bounds
+   * exist in the wild; the card no longer draws a like count, but the bound
    * the figure because one listing claims 1,000,002.
    */
   likesCount?: number;

@@ -28,7 +28,7 @@ const code = (f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").rep
 
 const LISTINGS = code("src/lib/listings.ts");
 const HOME = code("src/app/page.tsx");
-const FEED = code("src/components/HomeFeed.tsx");
+const FEED = code("src/components/front/Front.tsx");
 const SERVER = code("src/lib/catalogue-server.ts");
 
 // THE READ MOVED TO THE SERVER, and the rule moved with it. The home page no
@@ -53,9 +53,13 @@ ok(/isPublicListing/.test(fn), "while still hiding founder, test and hidden list
 const PAGE_SIZE = Number((SERVER.match(/pageSize=(\d+)/) || [])[1]);
 ok(PAGE_SIZE >= 300, `the per-role page size leaves room (${PAGE_SIZE})`);
 
-console.log("\nand the browser's retry still reads everything too");
+console.log("\nand a failed read is still a failure, not an empty city");
 ok(/export async function getPublicCatalogue/.test(LISTINGS), "there is a catalogue read that does not sample");
-ok(/getPublicCatalogue\(\)/.test(FEED), "and the retry after a failed read uses it");
+// The old feed fetched again from the browser when the server read failed.
+// The front page is handed `failed` by the server and says so, which is the
+// rule failure-is-not-empty.test.mjs holds the whole site to: an outage is a
+// fact about us and an empty marketplace is a fact about the data.
+ok(/failed/.test(FEED), "and the page is told when the read failed rather than rendering nothing");
 const cbody = LISTINGS.slice(LISTINGS.indexOf("export async function getPublicCatalogue"));
 const cfn = cbody.slice(0, cbody.indexOf("\n}"));
 ok(/getAllListings\(\)/.test(cfn), "it goes through getAllListings, which has no limit()");

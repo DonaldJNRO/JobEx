@@ -172,8 +172,10 @@ function firstImage(l: Listing): string | undefined {
  * Keep the card's fields and drop the rest of the gallery.
  *
  * Shaped as a `Listing` on purpose rather than as some new CardListing type,
- * so MasonryFeed and ListingCard read it exactly as they read a client-fetched
- * one and nothing downstream had to change.
+ * so the feed and its cards read it exactly as they read a client-fetched one
+ * and nothing downstream had to change. The masonry pair this was written for
+ * has since been replaced by src/components/front/Row.tsx, which reads the
+ * same shape.
  */
 /**
  * A service or package stripped to the only thing a card reads: its price.

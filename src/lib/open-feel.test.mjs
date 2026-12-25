@@ -43,7 +43,7 @@ ok(/aspect-\[4\/3\]/.test(L) && /sm:aspect-\[2\.5\/1\]/.test(L), "and loading.ts
 ok(!/aspect-\[2\.2\/1\]/.test(CLIENT), "the mismatched 2.2/1 placeholder is gone");
 
 console.log("\nthe card answers the finger");
-const CARD = readFileSync("src/components/ListingCard.tsx", "utf8");
+const CARD = readFileSync("src/components/front/Row.tsx", "utf8");
 ok(/active:scale-/.test(CARD), "a press state, so the tap is acknowledged before the server is");
 ok(/transition-transform/.test(CARD), "and it is animated rather than snapping");
 

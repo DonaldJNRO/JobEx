@@ -154,7 +154,7 @@ ok(/opener\.focus/.test(OVERLAY), "and goes back to whatever opened it");
 ok(/document\.contains\(opener\)/.test(OVERLAY), "unless that thing is gone, which it is after a booking");
 // It bit twice on one page, so the sweep is part of the guard: every
 // full-screen layer goes through the same door.
-for (const f of ["src/components/CityPicker.tsx", "src/components/RoomGallery.tsx"]) {
+for (const f of ["src/components/RoomGallery.tsx"]) {
   const src = readFileSync(f, "utf8");
   if (!/fixed inset-0/.test(src)) continue;
   ok(/<Overlay>/.test(src), `${f.split("/").pop()} covers the screen rather than its own section`);

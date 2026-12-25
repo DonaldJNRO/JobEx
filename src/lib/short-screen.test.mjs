@@ -21,13 +21,14 @@ const NAV = readFileSync("src/components/Navbar.tsx", "utf8");
 // src/app/page.tsx is a server component now: it reads the catalogue and
 // hands it to the feed, so the home page arrives with places on it instead of
 // 2.8 seconds of skeleton. Everything this file is about lives in the feed.
-const HOME = readFileSync("src/components/HomeFeed.tsx", "utf8");
 
 console.log("\nthe chrome can be addressed");
 ok(/data-chrome="top"/.test(NAV), "the navbar is named");
 ok(/data-chrome="bar"/.test(SHELL), "the tab bar is named");
 ok(/data-chrome=\{bar \? "body"/.test(SHELL), "and the padding that makes room for it");
-ok(/data-sticky-filters/.test(HOME), "so is the sticky filter row");
+// The sticky filter row is gone: the front page has rows and a search
+// pill rather than a bar that follows you down a wall of tiles. The
+// chrome rules below still apply to the bar and the phone bar.
 
 console.log("\nand it stands down on a short screen");
 const block = CSS.slice(CSS.indexOf("A PHONE ON ITS SIDE"));

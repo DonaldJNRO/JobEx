@@ -68,17 +68,22 @@ for (const f of files) {
     `${f} does not draw the bee on its own, because the wordmark is already above it`);
 }
 
-// ── 2. and the one icon that is allowed is allowed for a reason ────────────
+// ── 2. and the app icon is now drawn by nothing either ────────────────────
 //
-// sabie-app-icon.png is the same bee, and AppStrip draws it beside the words
-// "Get the app". That is a picture OF the iOS app, the way an App Store badge
-// is, rather than the brand mark placed beside the brand wordmark. It is
-// named here so the exemption is a decision somebody made rather than a gap
-// in the sweep, and so a second use of it has to come back and change this.
-console.log("\nand the app icon is used in exactly one place, on purpose");
+// sabie-app-icon.png is the same bee. AppStrip drew it beside the words "Get
+// the app", which was a defensible exemption: a picture OF the iOS app, the
+// way an App Store badge is, rather than the brand mark placed beside the
+// brand wordmark. AppStrip was part of the feed the front page replaced and
+// has been deleted, so the exemption has no user and the rule now holds
+// without one.
+//
+// Zero rather than one, deliberately. If a surface needs to show the app
+// icon again the case has to be made here first, which is the same bargain
+// the exemption was under when it existed.
+console.log("\nand the app icon is drawn by nothing either");
 const appIconUsers = files.filter((f) => live(readFileSync(f, "utf8")).includes("sabie-app-icon"));
-ck(appIconUsers.length === 1 && appIconUsers[0].endsWith("AppStrip.tsx"),
-  `only AppStrip draws the app icon, beside "Get the app" (${appIconUsers.join(", ") || "none"})`);
+ck(appIconUsers.length === 0,
+  `nothing draws the standalone app icon (${appIconUsers.join(", ") || "none"})`);
 
 // ── 3. the auth pages, named, because they are where it broke ──────────────
 console.log("\nthe two pages it was broken on");

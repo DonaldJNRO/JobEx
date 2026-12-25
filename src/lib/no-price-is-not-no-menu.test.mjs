@@ -70,8 +70,9 @@ const priced = { customPrice: { price: 150000 }, currency: "NGN", menuPdfUrl: "h
 ck(/150,000/.test(priceLine(priced)), "a listing with a real price still prints the price, menu or not");
 
 console.log("\nand both surfaces go through the one rule");
-const CARD = readFileSync(new URL("../components/ListingCard.tsx", import.meta.url), "utf8");
-ck(/noPriceLabel\(listing\)/.test(CARD), "the card asks for the label rather than typing it");
+const CARD = readFileSync(new URL("../components/front/Row.tsx", import.meta.url), "utf8");
+ck(/priceLine\(l, money\)/.test(CARD),
+  "the card goes through priceLine, which picks the label and converts the money");
 ck(!/>Price on request</.test(CARD), "and no longer carries its own copy of the words");
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");

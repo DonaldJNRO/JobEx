@@ -18,7 +18,7 @@ const ok = (cond, label) => {
 };
 
 const CONFIG = readFileSync("next.config.ts", "utf8");
-const CARD = readFileSync("src/components/ListingCard.tsx", "utf8");
+const CARD = readFileSync("src/components/front/Row.tsx", "utf8");
 const PAGE = readFileSync("src/app/listing/[id]/ListingClient.tsx", "utf8");
 const LOADING = readFileSync("src/app/listing/[id]/loading.tsx", "utf8");
 const CSS = readFileSync("src/app/globals.css", "utf8");

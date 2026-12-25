@@ -9,8 +9,10 @@
  * browser and measured and not one has a rail on its home page.
  *
  * Nothing under src/components/front imports a component that existed
- * before it. The shared Navbar, AppShell, Footer, HomeFeed, MasonryFeed,
- * ListingCard, FeedSkeleton, CityPicker and AppStrip are all absent here;
+ * before it. The shared Navbar, AppShell and Footer stand down here, and
+ * the masonry feed, its card, its skeleton, its city picker and its app
+ * strip have since been deleted outright, because this page was the only
+ * thing that rendered them;
  * lib/ is shared, because that is the data layer and it encodes real bugs
  * about prices, slugs and currency units that would only be rediscovered.
  *

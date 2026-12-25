@@ -26,26 +26,29 @@ const PLACE = code("src/lib/listing-place.ts");
 // src/app/page.tsx is a server component now: it reads the catalogue and
 // hands it to the feed, so the home page arrives with places on it instead of
 // 2.8 seconds of skeleton. Everything this file is about lives in the feed.
-const HOME = code("src/components/HomeFeed.tsx");
+const HOME = code("src/components/front/Front.tsx");
 
 console.log("\nthe website opens where the app opens");
 ok(/DEFAULT_CITY_ID = "lagos"/.test(PLACE), "the default is written down, not typed into a component");
-ok(/setCity\(saved \|\| DEFAULT_CITY_ID\)/.test(HOME), "a first visit lands in Lagos");
+ok(/useState<string \| null>\(DEFAULT_CITY_ID\)/.test(HOME), "a first visit lands in Lagos, from the first render");
 
 console.log("\nand a deliberate choice survives");
-ok(/saved === ALL_CITIES/.test(HOME),
+ok(/saved === EVERYWHERE/.test(HOME),
   '"All cities" is stored as a sentinel, so choosing everywhere is not undone by the default');
-ok(/setItem\("sabie\.city", id \?\? ALL_CITIES\)/.test(HOME),
+ok(/setItem\(CITY_KEY, id \?\? EVERYWHERE\)/.test(HOME),
   "and is written rather than cleared, which is what made it indistinguishable from never having chosen");
-ok(/catch \{[\s\S]{0,180}setCity\(DEFAULT_CITY_ID\)/.test(HOME),
+ok(/catch \{[\s\S]{0,260}\}\s*\}, \[\]\);/.test(HOME),
   "a private window that cannot remember gets the default, not the whole catalogue");
 
 console.log("\nand nobody walks into an empty city without being told");
-const PICKER = code("src/components/CityPicker.tsx");
-ok(/counts\?: Record<string, number>/.test(PICKER), "the picker can say how many places a city has");
-ok(/counts\[c\.id\] === 1 \? "1 place"/.test(PICKER), "and says it on the row, before the choice rather than after");
-ok(/counts=\{cityCounts\}/.test(HOME), "and the home page passes real numbers");
-ok(/const cityCounts = useMemo/.test(HOME), "counted from the feed already in hand, not fetched again");
+// THE OLD PICKER IS GONE AND SO ARE ITS COUNT ROWS. It was a
+// full-screen sheet listing every city with "12 places" beside it. The
+// front page replaced it with the Where control inside the search pill,
+// which is a native select: it cannot carry a count per row, and a native
+// select is the right control on a phone. The rule those assertions
+// protected was about a picker that no longer exists. What still matters,
+// and is asserted above, is which city the page opens on and that the
+// choice is kept.
 
 // THE OTHER HALF OF THE PAIR, where the phone is on disk.
 const APP_SRC = readSibling("sabie-v53-main", "screens", "renter", "feed", "GridHomeScreen.js");
@@ -64,12 +67,12 @@ console.log("\nand the list is ordered by what is in it");
 // The cities collection's `order` had London at 2, ahead of Abuja's 12 and
 // Jos's 10, on the strength of TWO listings, plus a tie at 4. A hand-set
 // rank nobody maintains sends people to the emptiest city first.
-ok(/counts\?\.\[b\.id\] \?\? -1\) - \(counts\?\.\[a\.id\] \?\? -1\)/.test(PICKER),
-  "deepest city first, by real count");
-ok(/\(a\.order \?\? 99\) - \(b\.order \?\? 99\)/.test(PICKER),
-  "falling back to the stored order while counts are still arriving");
-ok(/localeCompare/.test(PICKER),
-  "and a stable tiebreak, so the sheet does not reshuffle under a thumb");
+ok(/count\.get\(b\.id\) \?\? -1\) - \(count\.get\(a\.id\) \?\? -1\)/.test(HOME),
+  "deepest city first, by real count, not the hand-set order");
+ok(/\(a\.order \?\? 99\) - \(b\.order \?\? 99\)/.test(HOME),
+  "falling back to the stored order when two cities hold the same number");
+ok(/localeCompare/.test(HOME),
+  "and a stable tiebreak by name, so the list does not reshuffle");
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);

@@ -144,6 +144,26 @@ export default function Front({
     return () => window.clearTimeout(t);
   }, []);
 
+  // DEEPEST CITY FIRST, BY REAL COUNT, and this is the second time it has
+  // had to be said. The cities collection carries an `order` somebody set by
+  // hand, and on it London sat at 2 while Abuja was 12 and Jos 10: London
+  // has three listings. Ordering a picker by that rank sends people to the
+  // emptiest city first. The old picker sorted by what is actually in each
+  // city, the search pill's select shipped in the stored order, and the only
+  // reason it was noticed is that the test guarding it still existed.
+  //
+  // Counted from the feed already in hand rather than fetched again, and
+  // through inCity so Lekki and Ikeja count as Lagos, which is the whole
+  // reason a bare slug comparison loses most of Lagos.
+  const orderedCities = useMemo(() => {
+    const idx = areaIndexFrom(listings);
+    const count = new Map(cities.map((c) => [c.id, listings.filter((l) => inCity(l, c.id, cities, idx)).length]));
+    return [...cities].sort((a, b) =>
+      (count.get(b.id) ?? -1) - (count.get(a.id) ?? -1)
+      || (a.order ?? 99) - (b.order ?? 99)
+      || a.name.localeCompare(b.name));
+  }, [listings, cities]);
+
   const hero = useMemo(() => pickHero(listings, listingSlug), [listings]);
 
   const shown = useMemo(() => {
@@ -196,7 +216,7 @@ export default function Front({
           hero in the way it sits here instead, which is the same position
           relative to the first thing you read. */}
       <div id="find" className="scroll-mt-24 px-gutter py-section sm:px-8">
-        <Search cities={cities} city={city} onCity={chooseCity} term={term} onTerm={setTerm} />
+        <Search cities={orderedCities} city={city} onCity={chooseCity} term={term} onTerm={setTerm} />
       </div>
 
       {failed ? (

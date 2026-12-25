@@ -33,7 +33,7 @@ const code = (f) => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").rep
 
 const SERVER = code("src/lib/catalogue-server.ts");
 const PAGE = code("src/app/page.tsx");
-const FEED = code("src/components/HomeFeed.tsx");
+const FEED = code("src/components/front/Front.tsx");
 const LISTINGS = code("src/lib/listings.ts");
 
 // ── 1. the page is a server component, and the feed is handed its data ──────
@@ -41,8 +41,12 @@ console.log("\nthe page reads on the server and the feed is given the answer");
 ok(!/"use client"/.test(PAGE), "app/page.tsx is not a client component");
 ok(/getCatalogueOnServer/.test(PAGE), "it reads the catalogue on the server");
 ok(/"use client"/.test(FEED), "the feed still runs in the browser, where the filtering happens");
-ok(/initialListings/.test(FEED) && /useState<Listing\[\]>\(initialListings\)/.test(FEED),
-  "and starts from what the server sent rather than an empty array");
+// The front page takes the catalogue as a prop and never holds it in state:
+// the filtering is derived with useMemo from what the server sent. That is a
+// stronger version of the same rule, because there is no second copy that
+// could drift from the first.
+ok(/listings: Listing\[\]/.test(FEED) && !/useState<Listing\[\]>/.test(FEED),
+  "and works from what the server sent rather than keeping its own copy");
 
 // THE WHOLE POINT, in one assertion. A useEffect that calls the catalogue on
 // mount puts the 4,544 KB back and makes the server read pure overhead.

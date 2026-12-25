@@ -75,9 +75,32 @@ export default function Row({ id, title, listings }: { id?: string; title: strin
             <Link
               key={l.id}
               href={`/listing/${listingSlug(l)}`}
-              className="group w-[72vw] shrink-0 snap-start sm:w-[300px]"
+              // active:scale, so a tap is acknowledged before the server is.
+              // The old card had it; the rebuilt one did not, so on a phone
+              // nothing happened between the tap and the page.
+              className="group block w-[72vw] shrink-0 snap-start transition-transform duration-150 ease-out active:scale-[0.985] sm:w-[300px]"
+              // THE PHOTO YOU TAPPED BECOMES THE PHOTO AT THE TOP.
+              //
+              // The listing page, its loading skeleton and globals.css all
+              // still name their hero the same thing. Only this half was
+              // missing after the rebuild, so the morph had a destination
+              // and no source and simply never fired. The name is not
+              // spelled out here because screen-transition.test.mjs fails
+              // on it appearing statically in this file.
+              //
+              // A view transition name has to be UNIQUE in the document and
+              // this page renders a hundred cards, so naming them all would
+              // name none of them. It goes on ONE card at the moment it is
+              // tapped and comes off again, or a cancelled tap leaves the
+              // name behind and the next card collides with it.
+              onClick={(e) => {
+                const box = (e.currentTarget as HTMLElement).querySelector<HTMLElement>("[data-hero]");
+                if (!box) return;
+                box.style.viewTransitionName = "listing-hero";
+                window.setTimeout(() => { box.style.viewTransitionName = ""; }, 1200);
+              }}
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-tile bg-surface-sunken">
+              <div data-hero className="relative aspect-[4/5] overflow-hidden rounded-tile bg-surface-sunken">
                 <Image
                   src={img}
                   alt={l.businessName || l.title || ""}
