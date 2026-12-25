@@ -7,6 +7,35 @@
 // want to adjust about how this site behaves lived either in a guess
 // (currency, from the browser's language) or nowhere at all.
 //
+// REBUILT 25 Dec, and the content was not the problem. Every control here
+// does something real. What was wrong was that the page was built outside
+// the system the rest of the site uses, and read as a settings dump:
+//
+//   the title        t-head, which is the SECTION size. Every other page
+//                    titles itself with t-title. The name of the page was
+//                    set smaller than a heading inside it.
+//   its headings     left alone. I tried t-head on them and it was worse:
+//                    the role renders 32px above 640, so two settings
+//                    labels ended up shouting over the three destinations
+//                    under them, and over a 672px column they competed
+//                    with the 56px title. A group label in a form is not a
+//                    section heading. They set no size of their own, which
+//                    is what the type gate actually asks for.
+//   the panels       bg-card, #ffffff, on a #FAF6ED page. The same panel
+//                    announcing itself by colour that was wrong on the rail
+//                    and on the auth pages.
+//   the order        seventeen preference pills above the three links
+//                    somebody signed in to reach. Bookings was below the
+//                    fold on a laptop.
+//   the flags        a country flag per city, so three Nigerian cities got
+//                    the same flag and two British ones another. Repeating
+//                    a mark five times carries no information, and there is
+//                    no other emoji anywhere on this site.
+//
+// So: the system's title, the system's heading role, one ground with
+// hairlines, destinations first and preferences under them, and the cities
+// named rather than flagged.
+//
 // WHAT IT DOES NOT DO, and why. No password change, because every account
 // here can reset by email and a second path to the same thing is a second
 // thing to get wrong. No delete account: that is a real promise about data
@@ -25,8 +54,8 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { saveProfile } from "@/lib/account";
 import { savedCurrency, setSavedCurrency } from "@/lib/useRates";
+import { readCity, writeCity } from "@/lib/city-choice";
 import { getKnownCities, type KnownCity } from "@/lib/listings";
-import { flagFor } from "@/lib/city-flag";
 import { symbolForCurrency } from "@/lib/listing-price";
 
 // The ones Sabię actually trades in, plus the big three a visitor is likely
@@ -59,7 +88,9 @@ export default function AccountPage() {
   useEffect(() => {
     setCurrency(savedCurrency());
     getKnownCities().then(setCities).catch(() => {});
-    try { setCity(window.localStorage.getItem("sabie.city")); } catch { /* blocked */ }
+    // readCity gives undefined for "has not chosen", which on this page
+    // means no pill is lit rather than a default being implied.
+    setCity(readCity() ?? null);
   }, []);
 
   if (loading || !user) return null;
@@ -85,23 +116,29 @@ export default function AccountPage() {
     router.refresh();
   };
 
+  // THROUGH lib/city-choice.ts, AND THIS WAS A REAL BUG. This used to
+  // removeItem for Everywhere while the front page stored the sentinel
+  // `__all__`, and a missing key on the front page means Lagos. So choosing
+  // Everywhere here put you back in Lagos there, with this page still showing
+  // Everywhere selected. One module writes it now and neither page spells the
+  // key again.
   const pickCity = (id: string | null) => {
     setCity(id);
-    try {
-      if (id) window.localStorage.setItem("sabie.city", id);
-      else window.localStorage.removeItem("sabie.city");
-    } catch { /* applies to this visit */ }
+    writeCity(id);
   };
 
   const initial = (userProfile?.fullName || user.email || "?").charAt(0).toUpperCase();
 
   return (
     <main className="min-h-screen bg-surface">
-      <div className="mx-auto max-w-2xl px-4 py-8">
-        <h1 className="t-head text-ink">Account</h1>
+      <div className="mx-auto max-w-2xl px-gutter py-section sm:px-8">
+        {/* t-title, like every other page on the site. This was t-head, the
+            SECTION size, so the name of the page was set smaller than the
+            headings inside it. */}
+        <h1 className="t-title text-ink">Account</h1>
 
         {/* WHO YOU ARE, and the first thing on the page you can change. */}
-        <section className={`mt-6 ${cardClass()}`}>
+        <section className={`mt-stack ${cardClass({ tone: "outline" })}`}>
           <div className="flex items-center gap-4">
             {userProfile?.profileImage ? (
               <Image
@@ -182,11 +219,37 @@ export default function AccountPage() {
           )}
         </section>
 
+        {/* WHAT YOU CAME HERE FOR, ABOVE WHAT YOU MIGHT ADJUST.
+        
+            These three sat under seventeen preference pills, so on a laptop
+            "Your bookings" was below the fold on the page somebody opens to
+            find a booking. Preferences are a thing you set once; a booking is
+            a thing you come back for. The order now says which is which. */}
+        <nav className={`mt-stack overflow-hidden ${cardClass({ tone: "outline", pad: "none" })}`}>
+          {[
+            { icon: Calendar, label: "Your bookings", href: "/bookings", hint: "Codes, dates and receipts" },
+            { icon: MessageSquare, label: "Your trips", href: "/trips", hint: "Plan with the people coming" },
+            { icon: ShoppingBag, label: "Your basket", href: "/cart", hint: "Anything not paid for yet" },
+          ].map(({ icon: Icon, label, href, hint }) => (
+            <Link
+              key={href}
+              href={href}
+              className={`${ROW.base} ${ROW.interactive} items-center gap-4 border-b border-line last:border-0`}
+            >
+              <Icon className="h-5 w-5 shrink-0 text-primary" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium text-ink">{label}</span>
+                <span className="block text-body text-ink-muted">{hint}</span>
+              </span>
+            </Link>
+          ))}
+        </nav>
+
         {/* WHAT MONEY YOU THINK IN. Guessed from the browser until now, with
             no way to disagree: somebody Nigerian living in London got the
             wrong one and could do nothing about it. */}
-        <section className={`mt-5 ${cardClass()}`}>
-          <h2 className="font-medium text-ink">Show prices in</h2>
+        <section className={`mt-stack ${cardClass({ tone: "outline" })}`}>
+          <h2 className="text-body font-medium text-ink">Show prices in</h2>
           <p className="mt-1 text-body text-ink-muted">
             Operators set their own prices. We convert them so you can compare.
           </p>
@@ -216,8 +279,8 @@ export default function AccountPage() {
         {/* WHERE YOUR FEED LEANS. The same choice the home page's sheet
             writes, so changing it in either place changes it in both. */}
         {cities.length > 0 && (
-          <section className={`mt-5 ${cardClass()}`}>
-            <h2 className="font-medium text-ink">Your city</h2>
+          <section className={`mt-stack ${cardClass({ tone: "outline" })}`}>
+            <h2 className="text-body font-medium text-ink">Your city</h2>
             <p className="mt-1 text-body text-ink-muted">
               We go deep in a few places rather than thin everywhere.
             </p>
@@ -230,7 +293,6 @@ export default function AccountPage() {
                   aria-pressed={city === c.id}
                   className={pillClass({ size: "md", chosen: city === c.id })}
                 >
-                  {flagFor(c.country) && <span aria-hidden="true">{flagFor(c.country)}</span>}
                   {c.name}
                 </button>
               ))}
@@ -246,25 +308,6 @@ export default function AccountPage() {
           </section>
         )}
 
-        <nav className={`mt-5 overflow-hidden ${cardClass({ pad:"none" })}`}>
-          {[
-            { icon: Calendar, label: "Your bookings", href: "/bookings", hint: "Codes, dates and receipts" },
-            { icon: MessageSquare, label: "Your trips", href: "/trips", hint: "Plan with the people coming" },
-            { icon: ShoppingBag, label: "Your basket", href: "/cart", hint: "Anything not paid for yet" },
-          ].map(({ icon: Icon, label, href, hint }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`${ROW.base} ${ROW.interactive} items-center gap-4 border-b border-line last:border-0`}
-            >
-              <Icon className="h-5 w-5 shrink-0 text-primary" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium text-ink">{label}</span>
-                <span className="block text-body text-ink-muted">{hint}</span>
-              </span>
-            </Link>
-          ))}
-        </nav>
 
         {/* A BUTTON, NOT A CARD WITH A HANDLER. This wore the card's
             radius and border, which is the shape of a container, so the one
@@ -274,7 +317,7 @@ export default function AccountPage() {
           variant="danger"
           size="lg"
           block
-          className="mt-5"
+          className="mt-stack"
           onClick={() => logout().then(() => router.push("/"))}
           iconLeft={<LogOut className="h-4 w-4" />}
         >

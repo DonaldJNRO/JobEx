@@ -35,6 +35,7 @@ import { matchesSearch } from "@/lib/listing-search";
 import { pickHero, HERO_SLUGS } from "@/lib/hero-listing";
 import { useReveal } from "@/lib/useReveal";
 import { DEFAULT_CITY_ID } from "@/lib/listing-place";
+import { readCity, writeCity } from "@/lib/city-choice";
 import { APP_STORE_URL } from "@/lib/app-links";
 import { getListingImage } from "@/lib/listings";
 import Masthead from "./Masthead";
@@ -50,11 +51,6 @@ import Base from "./Base";
 // the highest price and the best photographs, Food & Drink last because it
 // is the biggest and would otherwise bury the rest.
 const ROWS = ["stays", "experiences", "events", "food"] as const;
-
-/** Where the chosen city is kept, the same key the app's feed used. */
-const CITY_KEY = "sabie.city";
-/** A deliberate "all of them", stored rather than absent. */
-const EVERYWHERE = "__all__";
 
 export default function Front({
   listings,
@@ -106,24 +102,18 @@ export default function Front({
   const [city, setCity] = useState<string | null>(DEFAULT_CITY_ID);
   const [term, setTerm] = useState("");
 
+  // undefined means nobody has chosen, and the default above stands. null is
+  // a deliberate everywhere. Both spellings live in lib/city-choice.ts,
+  // because this page and the account page disagreed about them for a while
+  // and each read correct on its own.
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(CITY_KEY);
-      if (saved === EVERYWHERE) { setCity(null); return; }
-      if (saved) setCity(saved);
-    } catch {
-      // A private window cannot remember, so it keeps the default rather
-      // than falling through to the whole catalogue.
-    }
+    const saved = readCity();
+    if (saved !== undefined) setCity(saved);
   }, []);
 
   const chooseCity = useCallback((id: string | null) => {
     setCity(id);
-    try {
-      window.localStorage.setItem(CITY_KEY, id ?? EVERYWHERE);
-    } catch {
-      // Not being able to remember is not a reason to not change the feed.
-    }
+    writeCity(id);
   }, []);
 
   // THE CATEGORY A LINK ASKED FOR. /explore?category=stays is a 307 to

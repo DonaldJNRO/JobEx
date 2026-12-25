@@ -32,13 +32,24 @@ console.log("\nthe website opens where the app opens");
 ok(/DEFAULT_CITY_ID = "lagos"/.test(PLACE), "the default is written down, not typed into a component");
 ok(/useState<string \| null>\(DEFAULT_CITY_ID\)/.test(HOME), "a first visit lands in Lagos, from the first render");
 
-console.log("\nand a deliberate choice survives");
-ok(/saved === EVERYWHERE/.test(HOME),
+// THE STORAGE RULE MOVED OUT, and this test moved with it rather than being
+// loosened. The account page writes the same key, and for a while it cleared
+// it for Everywhere while this page stored a sentinel, so a choice made in
+// one place meant something else in the other. Both now go through
+// lib/city-choice.ts, and city-choice.test.mjs owns the three states and the
+// private-window case. What belongs HERE is that the front page delegates
+// rather than keeping a second opinion.
+console.log("\nand a deliberate choice survives, through the one module that owns it");
+const CHOICE = code("src/lib/city-choice.ts");
+ok(/from "@\/lib\/city-choice"/.test(HOME), "the front page reads the choice through the shared module");
+ok(/readCity\(\)/.test(HOME) && /writeCity\(/.test(HOME), "both directions, not just the read");
+ok(!/"sabie\.city"/.test(HOME), "and does not spell the key itself, which is how the two drifted");
+ok(/EVERYWHERE = "__all__"/.test(CHOICE),
   '"All cities" is stored as a sentinel, so choosing everywhere is not undone by the default');
-ok(/setItem\(CITY_KEY, id \?\? EVERYWHERE\)/.test(HOME),
+ok(/setItem\(CITY_KEY, id \?\? EVERYWHERE\)/.test(CHOICE),
   "and is written rather than cleared, which is what made it indistinguishable from never having chosen");
-ok(/catch \{[\s\S]{0,260}\}\s*\}, \[\]\);/.test(HOME),
-  "a private window that cannot remember gets the default, not the whole catalogue");
+ok(/catch \{\s*return undefined;/.test(CHOICE),
+  "a private window that cannot remember reads as never-chosen, so the default stands");
 
 console.log("\nand nobody walks into an empty city without being told");
 // THE OLD PICKER IS GONE AND SO ARE ITS COUNT ROWS. It was a
