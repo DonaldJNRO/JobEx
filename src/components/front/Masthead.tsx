@@ -87,6 +87,10 @@ export default function Masthead() {
             width={157}
             height={84}
             priority
+            // The other half of the pair. See the note in Navbar.tsx: the
+            // shared name is what stops a navigation painting this cream
+            // mark on top of that ink one for 160ms.
+            style={{ viewTransitionName: "sabie-mark" }}
             className={`h-10 w-auto transition-[filter] duration-200 ${
               solid ? "" : "brightness-0 invert"
             }`}

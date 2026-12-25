@@ -147,5 +147,41 @@ ok(/max-h-\[42dvh\] min-h-\[30dvh\] min-w-0 flex-1/.test(GALLERY),
 ok(!/object-contain/.test(GALLERY), "and fills it, rather than fitting inside it between bars");
 ok(/shrink-0 overflow-y-auto/.test(GALLERY), "the body takes only what it needs, or the two split the screen");
 
+// ── THE WORDMARK IS ONE ELEMENT ACROSS A NAVIGATION ───────────────────────
+//
+// The root transition composites both pages: the old fades out over 160ms
+// while the new fades in and slides up 18px. While every page shared one bar
+// that was invisible, because both snapshots drew the mark in the same place.
+// The front page has its own bar now, with the mark at 32 instead of 28 and
+// inverted to cream over a photograph, so a navigation painted two marks a
+// few pixels apart, one white over one ink. Reported as "when I scroll it's
+// like in two different positions, the white one is over the black one".
+//
+// A shared view-transition-name pairs them, so the browser morphs one into
+// the other and only ever paints one.
+console.log("\nthe wordmark is one element across a navigation");
+const NAV = readFileSync("src/components/Navbar.tsx", "utf8");
+const MAST = readFileSync("src/components/front/Masthead.tsx", "utf8");
+const MARK = 'viewTransitionName: "sabie-mark"';
+ok(NAV.includes(MARK), "the shared bar names its wordmark");
+ok(MAST.includes(MARK), "and the front page's bar gives it the same name");
+ok(/::view-transition-group\(sabie-mark\)/.test(CSS),
+  "and the stylesheet gives that pair its own timing");
+
+// A DUPLICATE NAME IS WORSE THAN NO NAME: two elements sharing one
+// view-transition-name in a single document makes the browser abort the whole
+// transition, so the morph on the listing photo would go with it. Exactly one
+// of these two bars renders on any route, which showsNavbar decides, and
+// nothing else may take the name. The footer draws the same wordmark and must
+// stay unnamed.
+const FOOT = readFileSync("src/components/Footer.tsx", "utf8");
+ok(!FOOT.includes(MARK), "the footer's wordmark stays unnamed, or the pair becomes a trio");
+let claims = 0;
+for (const f of ["src/components/Navbar.tsx", "src/components/front/Masthead.tsx",
+                 "src/components/Footer.tsx", "src/app/sources/page.tsx"]) {
+  if (readFileSync(f, "utf8").includes(MARK)) claims++;
+}
+ok(claims === 2, `exactly two surfaces claim the name (${claims})`);
+
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);

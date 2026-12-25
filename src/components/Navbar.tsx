@@ -95,6 +95,28 @@ export default function Navbar() {
               width={157}
               height={84}
               priority
+              // ONE MARK ACROSS A NAVIGATION, NOT TWO.
+              //
+              // The root view transition paints the outgoing page and the
+              // incoming one together: ::view-transition-old(root) fades out
+              // over 160ms while ::view-transition-new(root) fades in AND
+              // slides up 18px. So for a sixth of a second there are two
+              // complete pages on screen, offset.
+              //
+              // That was invisible while every page used this one bar, because
+              // the two snapshots put the wordmark in the same place. The
+              // front page now has its own bar: its mark sits at 32 rather
+              // than 28 and is inverted to cream over the photograph. Two
+              // marks, four pixels and up to eighteen apart, one white and one
+              // ink. The founder's words: "when I scroll it's like in two
+              // different positions, the white one is over the black one".
+              //
+              // A shared name makes the browser pair them and morph one into
+              // the other instead of painting both. Safe because exactly one
+              // of these two bars renders on any route; showsNavbar guarantees
+              // it. The footer's wordmark is deliberately NOT named: a
+              // duplicate name in one document breaks the whole transition.
+              style={{ viewTransitionName: "sabie-mark" }}
               className="h-10 w-auto"
             />
           </Link>

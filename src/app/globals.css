@@ -752,6 +752,22 @@ input[type="date"], input[type="time"], select {
   to   { opacity: 0; }
 }
 
+/* THE WORDMARK IS ONE ELEMENT, even across two different bars.
+   Named in Navbar.tsx and front/Masthead.tsx, so the browser morphs the mark
+   from one position to the other rather than compositing both pages' copies
+   of it while the root slides. Shorter than the root slide on purpose: the
+   brand should settle before the page does, not ride in with it. */
+::view-transition-group(sabie-mark) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* The two captures cross-fade inside that group, which is what turns cream
+   over a photograph into ink on cream without a flash of both. */
+::view-transition-old(sabie-mark),
+::view-transition-new(sabie-mark) {
+  animation-duration: 200ms;
+}
+
 ::view-transition-new(root) {
   animation: sabie-screen-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -770,7 +786,8 @@ input[type="date"], input[type="time"], select {
     animation: none !important;
   }
   ::view-transition-group(listing-hero),
-  ::view-transition-group(room-hero) {
+  ::view-transition-group(room-hero),
+  ::view-transition-group(sabie-mark) {
     animation-duration: 200ms;
   }
 }
