@@ -250,7 +250,17 @@ export default function AppShell({
           cover: its own masthead floats over a full-bleed photograph, and
           64px of padding there put a cream strip above the picture with the
           masthead's cream-coloured links sitting on it, invisible. */}
-      <div className={`${showsNavbar(pathname) ? "pt-16" : ""} ${show ? "md:pl-56" : ""}`.trim() || undefined}>
+      {/* WHAT THE LAYOUT THINKS THE ROUTE IS, written where a fetch can read
+          it. On 25 Dec the shared chrome rendered on top of the front page's
+          own on the live site and nowhere else, which means usePathname()
+          returns something there that it never returns locally. Normalising
+          falsy values did not fix it, so the value is a path and is not "/",
+          and there is no way to learn which from here without asking the
+          page. It costs one attribute and it would have saved an hour. */}
+      <div
+        data-path={pathname === undefined ? "undefined" : pathname === null ? "null" : String(pathname)}
+        className={`${showsNavbar(pathname) ? "pt-16" : ""} ${show ? "md:pl-56" : ""}`.trim() || undefined}
+      >
         <div data-chrome={bar ? "body" : undefined} className={bar ? "pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0" : undefined}>
           {children}
           {/* NO FOOTER ON AN APP SURFACE. A feed you scroll for ever does not
