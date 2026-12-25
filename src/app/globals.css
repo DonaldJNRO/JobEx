@@ -393,6 +393,14 @@
      on the window's middle, and floors at 0 so it can never slide under the
      rail on a narrow laptop. Below md there is no rail and the floor makes
      it a no-op, so a phone is untouched.
+     IT CENTRES WITH MARGIN ALONE, AND THAT IS THE POINT. Measured at seven
+     widths on 25 Dec: dead centre from 1120 up, 48px off at 1024 and 112 at
+     768. Those two do not reach centre because the column is already at or
+     under its maximum there, and the only way to centre it would be to make
+     it narrower. Asked directly, the founder chose the full-width column on
+     a tablet over a centred pinched one, so this rule sets no width, no
+     max-width and no padding, and column-centred.test.mjs holds it to that.
+     A future measurement showing 1024 off by 48 is this decision, not a bug.
      The column width is read from the Tailwind class that SETS the width,
      rather than repeated here, because a repeated number is a number that
      drifts. column-centred.test.mjs holds every user to one of these three. */

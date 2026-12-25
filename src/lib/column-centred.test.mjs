@@ -27,6 +27,21 @@ ok("and floors at 0 so it can never slide under the rail",
   /max\(0px,/.test(css));
 ok("it only applies where the rail exists", /@media \(min-width: 768px\)[\s\S]{0,400}\.column-centred \{/.test(css));
 
+/* THE TABLET DECISION, HELD IN PLACE.
+   At 768 and 1024 the column cannot reach the window's middle, because it
+   is already at or under its maximum and the only way to centre it is to
+   make it narrower. Asked directly, the founder chose the full-width
+   column over a centred pinched one. So this centres with margin ALONE:
+   the moment the rule grows a width, a max-width or a padding, it has
+   started paying for centring with column width, which is the thing that
+   was decided against. */
+const rules = [...css.matchAll(/\.column-centred[^{]*\{([^}]*)\}/g)].map((m) => m[1]);
+ok("the utility has rules to inspect", rules.length >= 2);
+ok("it never buys centring with column width",
+  !rules.some((r) => /(^|;|\s)(max-)?width\s*:/.test(r)));
+ok("and never with padding either",
+  !rules.some((r) => /(^|;|\s)padding(-inline|-left|-right)?\s*:/.test(r)));
+
 /* THE DRIFT THIS EXISTS TO CATCH: a page changes max-w-2xl to max-w-3xl and
    the shift stays sized for the old column, so the page is off-centre again
    with nothing visibly wrong in the markup. */
