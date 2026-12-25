@@ -70,9 +70,25 @@ ok(!showsFooter("/"), "nor the shared footer");
 ok(!showsBottomBar("/"), "nor the phone bar");
 ok(!showsNavbar("/"), "nor the shared top bar");
 ok(showsNavbar("/cart"), "but every other surface still has one");
-// An unknown path is NOT the front page. isFrontPage compares exactly, so
-// an empty pathname still gets the whole shell, which is the safer failure.
-ok(showsShell("") === true, "empty string");
+// AN UNKNOWN PATH READS AS THE FRONT PAGE, AND THIS ASSERTION USED TO SAY
+// THE OPPOSITE. It asserted showsShell("") === true and called the full
+// shell the safer failure. On 25 Dec production showed it is not: `/` is the
+// one page with `revalidate`, Vercel re-renders it on a timer, usePathname()
+// did not come back as "/" in that render, and the cached HTML carried the
+// shared rail, top bar and phone bar on top of the chrome the front page
+// brings itself. Two wordmarks, four pixels apart, for five minutes at a
+// time. A missing rail is a page you can still use; two mastheads is not.
+ok(showsShell("") === false, "an unknown path stands the shell down");
+ok(!showsNavbar(""), "and the shared top bar with it");
+ok(!showsBottomBar(""), "and the phone bar");
+ok(showsShell("/cart"), "a path it DOES know still gets the shell");
+// Falsy was the likely shape, but it was never confirmed, and a bare token
+// would have slipped through a `|| "/"` normalisation and turned the whole
+// shell back on. Nothing without a leading slash is a route.
+for (const junk of ["index", "undefined", "null", "home"]) {
+  ok(!showsShell(junk), `"${junk}" is not a path, so it turns no chrome on`);
+}
+ok(showsShell("/index"), "but /index IS a path, so it is left alone");
 ok(isChatRoute("") === false, "empty string is not a chat");
 ok(typeof showsShell("/trips/a/b") === "boolean", "a deeper trips path still answers");
 ok(showsShell("/trips/abc/settings"), "a hypothetical trip sub-page would keep the shell");

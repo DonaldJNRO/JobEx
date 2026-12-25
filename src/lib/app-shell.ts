@@ -47,9 +47,34 @@ export function isChatRoute(pathname: string): boolean {
  * inside the product doing a job.
  */
 export function isFrontPage(pathname: string): boolean {
-  // Exactly "/", not the `|| "/"` normalisation the other helpers use: an
-  // unknown or empty pathname should get the full shell, not the door's
-  // chrome, which is the safer failure.
+  // IT NORMALISES LIKE THE OTHERS, AND IT DID NOT USED TO.
+  //
+  // This compared exactly, with a comment calling the full shell "the safer
+  // failure" for an unknown or empty pathname. Production disproved that on
+  // 25 Dec. `/` is the one page with `revalidate`, so Vercel re-renders it
+  // every five minutes and caches the result, and in that re-render
+  // usePathname() does not come back as "/". isMarketingRoute normalises and
+  // said "not marketing"; this one did not and said "not the front page". So
+  // all three of showsShell, showsNavbar and showsBottomBar turned on, the
+  // shared chrome rendered on top of the chrome the front page brings
+  // itself, and the cached HTML served for the next five minutes carried a
+  // rail, a top bar, a phone bar and TWO wordmarks, one white over the
+  // photograph and one dark on cream, four pixels apart.
+  //
+  // Measured: the live page was 362,410 bytes against the same build's own
+  // prerender at 354,095, and the extra 8KB was exactly the shell. It
+  // survived hydration with no console error, because the browser agreed
+  // with the server: both had a pathname that was not "/".
+  //
+  // So the failure was never safe. A missing rail is a page you can still
+  // use; two mastheads is a page that looks broken. Unknown now reads as the
+  // front page, the shell stands down, and hydration puts any real route's
+  // chrome back a moment later.
+  // Anything that is not a path cannot be a route, so it is never a reason
+  // to turn chrome ON. That covers null, "" and any bare token a renderer
+  // might hand over. A value that genuinely looks like another path is left
+  // alone, because that is a real route and its chrome is real.
+  if (!pathname || !pathname.startsWith("/")) return true;
   return pathname === "/";
 }
 
