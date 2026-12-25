@@ -13,9 +13,23 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { User } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Masthead() {
   const [solid, setSolid] = useState(false);
+  // WHO IS LOOKING AT THIS.
+  //
+  // This bar was written from scratch for the front page and it never asked.
+  // It rendered Log in and Sign up to everybody, so somebody who had just
+  // created an account came back to the home page and was invited to create
+  // another one. The shared Navbar has read auth since it was written; this
+  // one is the second bar on the site and it did not inherit that.
+  //
+  // `loading` matters as much as `user`: rendering the signed-out pair while
+  // Firebase is still answering, then swapping it for a name, is a worse
+  // flicker than a beat of nothing. Same rule the Navbar uses.
+  const { user, userProfile, loading } = useAuth();
 
   useEffect(() => {
     // THE FIRST PIXEL, not three quarters of a screen.
@@ -48,6 +62,9 @@ export default function Masthead() {
     };
   }, []);
 
+  // Cream over the photograph, ink once the bar has its own ground.
+  const quiet = solid ? "text-ink-muted hover:text-ink" : "text-surface/80 hover:text-surface";
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
@@ -77,30 +94,56 @@ export default function Masthead() {
         </Link>
 
         <nav className="flex items-center gap-6">
-          <Link
-            href="/how-it-works"
-            className={`hidden text-body transition-colors sm:block ${
-              solid ? "text-ink-muted hover:text-ink" : "text-surface/80 hover:text-surface"
-            }`}
-          >
+          {/* One class for every quiet link in this bar, because each one has
+              to flip from cream over the photograph to ink over the solid
+              bar, and three hand-written copies of that is how one of them
+              ends up invisible on the hero. */}
+          <Link href="/how-it-works" className={`hidden text-body transition-colors sm:block ${quiet}`}>
             How it works
           </Link>
-          <Link
-            href="/auth/login"
-            className={`text-body transition-colors ${
-              solid ? "text-ink-muted hover:text-ink" : "text-surface/80 hover:text-surface"
-            }`}
-          >
-            Log in
-          </Link>
-          {/* The one filled thing on the screen, in the action colour, with a
-              charcoal label. Never white on gold: that measures 2.01:1. */}
-          <Link
-            href="/auth/signup"
-            className="rounded-control bg-action px-5 py-2.5 text-body font-medium text-action-ink transition-colors hover:bg-action-hover"
-          >
-            Sign up
-          </Link>
+
+          {!loading && user ? (
+            <>
+              {/* THE SAME DESTINATIONS THE SHARED BAR OFFERS, so the two
+                  agree about what a signed-in person can reach. Hidden on a
+                  phone, where the hero has no room for five controls and
+                  the bottom bar carries them anyway. */}
+              <Link href="/trips" className={`hidden text-body transition-colors sm:block ${quiet}`}>
+                Trips
+              </Link>
+              <Link href="/bookings" className={`hidden text-body transition-colors sm:block ${quiet}`}>
+                Bookings
+              </Link>
+              <Link
+                href="/account"
+                className={`flex items-center gap-2.5 text-body font-medium transition-colors ${quiet}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`flex h-8 w-8 items-center justify-center rounded-control transition-colors ${
+                    solid ? "bg-surface-sunken text-ink" : "bg-surface/25 text-surface"
+                  }`}
+                >
+                  <User size={16} strokeWidth={1.5} />
+                </span>
+                {userProfile?.fullName?.split(" ")[0] || "Account"}
+              </Link>
+            </>
+          ) : !loading ? (
+            <>
+              <Link href="/auth/login" className={`text-body transition-colors ${quiet}`}>
+                Log in
+              </Link>
+              {/* The one filled thing on the screen, in the action colour, with a
+                  charcoal label. Never white on gold: that measures 2.01:1. */}
+              <Link
+                href="/auth/signup"
+                className="rounded-control bg-action px-5 py-2.5 text-body font-medium text-action-ink transition-colors hover:bg-action-hover"
+              >
+                Sign up
+              </Link>
+            </>
+          ) : null}
         </nav>
       </div>
     </header>
