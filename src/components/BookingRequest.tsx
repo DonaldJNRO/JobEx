@@ -15,13 +15,13 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { X, Check, Loader2, AlertTriangle, ChevronDown, MapPin } from "lucide-react";
+import { X, Check, Loader2, AlertTriangle, ChevronDown, MapPin, Minus, Plus } from "lucide-react";
 import { sendBookingRequest, BookingError } from "@/lib/book";
 import { offersOf, slotsFor, policyLines, addressOf, type Offer } from "@/lib/shop-window";
 import { offerTotal } from "@/lib/offer-total";
 import { breakdownOf, feeLabel, TRAVELLER_FEE_PERCENT } from "@/lib/traveller-fee";
 import { nightsBetween } from "@/lib/stay";
-import { slotChoices, hasSlots } from "@/lib/slots";
+import { slotChoices, hasSlots, clockSlots } from "@/lib/slots";
 import { useAuth } from "@/contexts/AuthContext";
 import { addToTrip } from "@/lib/cart";
 import { fetchBookingDecision, ASK, type BookingDecision } from "@/lib/booking-decision";
@@ -173,10 +173,23 @@ export default function BookingRequest({
   }, [open, onClose]);
 
   const chosen: Offer | undefined = offers.find((o) => o.name === offer);
-  // The operator's own hours for the thing being booked. Empty for the 32 of
-  // 49 listings that have not set any, and the field below then asks in plain
-  // words instead of inventing a grid nobody agreed to.
-  const slots = slotsFor(listing, offer);
+  // The operator's own hours for the thing being booked, or a plain clock
+  // where they have set none.
+  //
+  // ONE CONTROL, NOT TWO. 32 of 49 listings carry no timeSlots, and this
+  // field used to fall back to a bare native clock field. Safari
+  // draws an empty one of those as a blank rounded box: no placeholder, no
+  // hh:mm, nothing. The founder opened the sheet on an apartment and said
+  // "I cannot pick the time, the picker sucks", which is a fair description
+  // of a control that looks like nothing.
+  //
+  // Falling back HERE rather than in the markup means availability,
+  // the greyed-out past times, the days a service does not run, the effect
+  // that clears a time that has stopped being takeable, all of it already
+  // works for both cases, and the second branch of the field goes away
+  // rather than being fixed.
+  const operatorSlots = slotsFor(listing, offer);
+  const slots = operatorSlots.length ? operatorSlots : clockSlots();
   // WHICH OF THOSE TIMES CAN STILL BE TAKEN. shop-window's slotsFor lists
   // the operator's times and stays the only place that does; this decides
   // availability, which is the part nothing did. The service's own days and
@@ -717,60 +730,54 @@ export default function BookingRequest({
                   an hour by message. */}
               <label className="block min-w-0">
                 <span className="block text-body font-medium text-ink mb-1.5">Time</span>
-                {slots.length > 0 ? (
-                  // THE DAY DECIDES THE HOURS, so it cannot be asked for
-                  // second. Which slots are open depends on the date: a
-                  // Saturday-only experience runs none on a Tuesday, and
-                  // today's 10am has gone while tomorrow's has not. The
-                  // control offered a list before it could know any of
-                  // that, and let somebody pick 10pm for no day at all.
-                  <select
-                    required
-                    disabled={!date}
-                    value={time}
-                    onChange={(e) => setTime(e.target.value)}
-                    className={`${fieldClass()} disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-faint`}
-                  >
-                    <option value="">{date ? "Pick a time" : "Pick a date first"}</option>
-                    {/* EVERY SLOT, WITH THE GONE ONES DISABLED. A list that
-                        silently shortens as the day goes on reads as a
-                        service losing its times; a greyed row reads as a
-                        time that has gone. 27 services also carry the days
-                        they run, which nothing had ever read, so a
-                        Saturday-only experience accepted a Tuesday. */}
-                    {takeable.map((c) => (
-                      <option key={c.slot} value={c.slot} disabled={!c.available}>
-                        {c.slot}
-                      </option>
-                    ))}
-                  </select>
-                ) : (
-                  // THE SAME HINT THE DATE GOT, AND DID NOT. An empty
-                  // <input type="time"> renders as NOTHING on iOS: no
-                  // placeholder, no hh:mm, just a box. So a filled date sat
-                  // beside a blank rectangle and the pair read as broken. I
-                  // fixed this for the date this morning and left its
-                  // neighbour, which is the same miss as the squashed
-                  // fields one component over.
-                  <span className="relative block w-full min-w-0">
-                    <input
-                      type="time"
-                      required
-                      value={time}
-                      data-empty={time ? undefined : "true"}
-                      onChange={(e) => setTime(e.target.value)}
-                      className={fieldClass()}
-                    />
-                    {!time && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint"
-                      >
-                        Add a time
-                      </span>
-                    )}
-                  </span>
-                )}
+                {/* THE DAY DECIDES THE HOURS, so it cannot be asked for
+                    second. Which slots are open depends on the date: a
+                    Saturday-only experience runs none on a Tuesday, and
+                    today's 10am has gone while tomorrow's has not. The
+                    control offered a list before it could know any of
+                    that, and let somebody pick 10pm for no day at all.
+
+                    THE SAME LIST WHETHER OR NOT THE OPERATOR SET ONE. This
+                    was two controls: a select for the 17 listings with
+                    timeSlots, and a bare native clock field for the other
+                    32, which Safari draws as an empty box with nothing in
+                    it at all. slots falls back to clockSlots() above, so
+                    there is one control here and it is the one that
+                    works. booking-sheet-ui.test.mjs fails on a native
+                    clock field appearing in this file again, which is why
+                    this comment does not spell one out. */}
+                {/* OUR CHEVRON, the same as the offer dropdown above. A
+                    select with the browser's own arrow is the one control
+                    on a form that refuses to match the others, and without
+                    any arrow at all this field reads as a text box you are
+                    meant to type into, which is the thing being fixed. */}
+                <div className="relative">
+                <select
+                  required
+                  disabled={!date}
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  className={`${fieldClass({ trailing: true })} appearance-none disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-faint`}
+                >
+                  <option value="">{date ? "Pick a time" : "Pick a date first"}</option>
+                  {/* EVERY SLOT, WITH THE GONE ONES DISABLED. A list that
+                      silently shortens as the day goes on reads as a
+                      service losing its times; a greyed row reads as a
+                      time that has gone. 27 services also carry the days
+                      they run, which nothing had ever read, so a
+                      Saturday-only experience accepted a Tuesday. */}
+                  {takeable.map((c) => (
+                    <option key={c.slot} value={c.slot} disabled={!c.available}>
+                      {c.slot}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  size={18}
+                  aria-hidden="true"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-faint pointer-events-none"
+                />
+                </div>
               </label>
             </div>
 
@@ -804,19 +811,62 @@ export default function BookingRequest({
                 permanently 1: every per-person offer was quoted and charged
                 for one person, and a party of four had no way to say so.
                 Mine, from wrapping the steps. */}
-            <label className="block mb-4">
-              <span className="block text-body font-medium text-ink mb-1.5">How many</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={99}
-                required
-                value={guests}
-                onChange={(e) => setGuests(Math.max(1, Number(e.target.value) || 1))}
-                className={fieldClass()}
-              />
-            </label>
+            {/* A STEPPER, NOT A SPINNER.
+                
+                This was `<input type="number">`, whose increment arrows
+                Safari draws about eight pixels tall and stacks inside the
+                right-hand edge of the box. Adding a second guest meant
+                hitting a four-pixel half of a control that is itself under
+                the Apple minimum, or selecting the text and typing over
+                it. Nobody counts a party by keyboard.
+
+                The field stays a real number input, centred between the
+                two buttons with its own arrows suppressed, so a party of
+                fourteen is still one thing you type rather than thirteen
+                taps. The buttons are 44px, which is the iOS target, and
+                they are what almost everybody will use.
+
+                A group rather than a label, because a <label> wrapping
+                three controls has no one thing to label; the heading above
+                names the group instead. */}
+            <div className="mb-4" role="group" aria-labelledby="guest-count-label">
+              <span id="guest-count-label" className="block text-body font-medium text-ink mb-1.5">
+                How many
+              </span>
+              <div className={`${fieldClass()} flex items-center justify-between !px-1.5`}>
+                <button
+                  type="button"
+                  aria-label="One fewer"
+                  disabled={guests <= 1}
+                  onClick={() => setGuests((n) => Math.max(1, n - 1))}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink transition-colors hover:bg-surface-sunken disabled:cursor-not-allowed disabled:text-ink-faint disabled:hover:bg-transparent"
+                >
+                  <Minus className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                </button>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  aria-label="How many"
+                  min={1}
+                  max={99}
+                  required
+                  value={guests}
+                  onChange={(e) => setGuests(Math.max(1, Math.min(99, Number(e.target.value) || 1)))}
+                  // The native arrows off on both engines: Firefox reads
+                  // appearance, WebKit and Blink need the pseudo-element.
+                  className="w-full min-w-0 border-0 bg-transparent p-0 text-center text-body font-medium tabular-nums text-ink outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+                <button
+                  type="button"
+                  aria-label="One more"
+                  disabled={guests >= 99}
+                  onClick={() => setGuests((n) => Math.min(99, n + 1))}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink transition-colors hover:bg-surface-sunken disabled:cursor-not-allowed disabled:text-ink-faint disabled:hover:bg-transparent"
+                >
+                  <Plus className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                </button>
+              </div>
+            </div>
 
             </>)}
 

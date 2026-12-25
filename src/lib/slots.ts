@@ -120,3 +120,44 @@ export function nextRunningDay(from: string, rules: SlotRules, limit = 14): stri
   }
   return null;
 }
+
+/**
+ * A clock, for the listings whose operator never set one.
+ *
+ * 32 of 49 listings carry no timeSlots at all, and for those the booking
+ * sheet fell back to a bare `<input type="time">`. On macOS and iOS Safari
+ * an empty one of those draws as a blank rounded box: no placeholder, no
+ * hh:mm, no visible affordance. The founder's words for it were "I cannot
+ * pick the time, the picker sucks", and he is describing a control that
+ * genuinely looks like nothing.
+ *
+ * So the field becomes the same control in both cases: a list you choose
+ * from. Where the operator set their hours you get their hours, and where
+ * they did not you get a plain clock.
+ *
+ * THE WHOLE DAY, not an invented shop window. This function exists
+ * precisely because nobody told us when the place is open, so trimming it
+ * to "sensible hours" would be inventing the one fact we are missing, and
+ * a 23:00 bar or a 6am airport run would have no bookable time at all.
+ * Forty-eight entries is a long native select and a native select scrolls.
+ *
+ * THE OPERATOR'S OWN FORMAT, "7:00 AM", which is how Studio writes a slot
+ * and therefore what the other branch of this field already sends. A
+ * request carrying "14:30" from one listing and "2:30 PM" from the next is
+ * two spellings of a time in one inbox, and slots.ts's own header is about
+ * exactly that: reformatting is how a slot stops matching what the operator
+ * sees.
+ */
+export function clockSlots(stepMinutes = 30): string[] {
+  const step = Number.isFinite(stepMinutes) && stepMinutes > 0 ? Math.floor(stepMinutes) : 30;
+  const out: string[] = [];
+  for (let m = 0; m < 24 * 60; m += step) {
+    const h24 = Math.floor(m / 60);
+    const mins = m % 60;
+    const suffix = h24 < 12 ? "AM" : "PM";
+    // 0 is 12 AM and 12 is 12 PM. The modulo alone gives "0:00 AM".
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    out.push(`${h12}:${String(mins).padStart(2, "0")} ${suffix}`);
+  }
+  return out;
+}

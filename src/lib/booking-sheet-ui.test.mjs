@@ -33,12 +33,37 @@ ck(/buildDisplayPrice\(\{[\s\S]{0,200}selectedCurrency: to/.test(SHEET),
 // draws nothing at all, so it read as broken beside "Pick a time".
 ck(/data-empty=\{date \? undefined : "true"\}/.test(SHEET),
   "an empty date input is marked as empty");
-// BOTH CONTROLS, not just the date. An empty time input is blank on iOS
-// too, and a filled date beside a blank rectangle reads as broken. I fixed
-// the date this morning and left its neighbour.
 ck(/input\[type="date"\]\[data-empty="true"\]::-webkit-datetime-edit,\s*\n?input\[type="time"\]\[data-empty="true"\]::-webkit-datetime-edit \{ opacity: 0/.test(CSS),
   "so the native placeholder is hidden and both platforms match");
-ck(/Add a time/.test(SHEET), "and the time field says what it wants, as the date does");
+
+// ── AND THE TIME FIELD IS NOT AN INPUT AT ALL ───────────────────────────
+// It used to be two controls: a select where the operator had set
+// timeSlots, and a bare `<input type="time">` for the 32 of 49 listings
+// that had not. The rule above was the patch for the second one, a hint
+// drawn over a box Safari renders as nothing, and it was still a box with
+// nothing in it. "I cannot pick the time, the picker sucks."
+//
+// slots now falls back to clockSlots(), so there is one control, it is a
+// list, and its own empty option carries the hint. Nothing can draw a bare
+// clock input in this sheet again.
+ck(!/type="time"/.test(SHEET),
+  "the sheet has no bare time input left, on any branch");
+ck(/clockSlots\(\)/.test(SHEET),
+  "an operator who set no hours gets a generated clock, not a blank box");
+ck(/<option value="">\{date \? "Pick a time" : "Pick a date first"\}<\/option>/.test(SHEET),
+  "and the list says what it wants, in its own first row");
+
+// ── HOW MANY IS A STEPPER ───────────────────────────────────────────────
+// `<input type="number">` alone put the only way to add a guest inside
+// Safari's eight-pixel spinner, stacked two to a box. The buttons are the
+// iOS 44px target, and the input stays in the middle so a party of
+// fourteen is typed rather than tapped thirteen times.
+ck(/aria-label="One more"/.test(SHEET) && /aria-label="One fewer"/.test(SHEET),
+  "the guest count has a plus and a minus, each named");
+ck(/\[&::-webkit-inner-spin-button\]:appearance-none/.test(SHEET),
+  "and the native spinner is gone, so there is one way to change the number");
+ck(/role="group" aria-labelledby="guest-count-label"/.test(SHEET),
+  "the three controls are a named group, not a label wrapping three things");
 ck(/Pick a date/.test(SHEET), "and the form draws its own hint, like the Time field does");
 ck(/pointer-events-none/.test(SHEET),
   "which does not swallow the tap that opens the native picker");
