@@ -22,14 +22,42 @@
 // bar. It is reached by direct link only and appears in no navigation.
 export const MARKETING_PREFIXES = ["/about", "/contact", "/terms", "/privacy", "/blog", "/auth", "/sources"];
 
+/**
+ * THE ROUTE A HELPER SHOULD REASON ABOUT, which is not always what the
+ * router hands over.
+ *
+ * On 25 Dec the shared chrome rendered on top of the front page's own, on
+ * the live site and nowhere else. `/` is the only page with `revalidate`,
+ * so Vercel re-renders it every five minutes, and in THAT render
+ * usePathname() returns "/index", the name of the prerender output file,
+ * not the route. Not null, not "": a path, and not "/". So isFrontPage said
+ * no, showsShell, showsNavbar and showsBottomBar all said yes, and the HTML
+ * cached for the next five minutes carried a rail, a top bar, a phone bar
+ * and two wordmarks four pixels apart.
+ *
+ * It was not inferred. A first fix normalised falsy values, shipped, and
+ * did not work, which is what ruled those out. The value was then written
+ * into a data attribute and read off the live page.
+ *
+ * Every helper goes through this, so there is one idea of what the route is
+ * rather than four. Anything that is not a path cannot be a route, so it
+ * reads as the front page: chrome that is not certain stays off, because a
+ * missing rail is a page you can still use and two mastheads is not.
+ */
+function routeOf(pathname: string): string {
+  if (!pathname || !pathname.startsWith("/")) return "/";
+  if (pathname === "/index") return "/";
+  return pathname;
+}
+
 export function isMarketingRoute(pathname: string): boolean {
-  const p = pathname || "/";
+  const p = routeOf(pathname);
   return MARKETING_PREFIXES.some((m) => p === m || p.startsWith(m + "/"));
 }
 
 /** The trips screen: two panes, full height, its own composer. */
 export function isChatRoute(pathname: string): boolean {
-  return (pathname || "") === "/trips";
+  return routeOf(pathname) === "/trips";
 }
 
 /**
@@ -70,12 +98,7 @@ export function isFrontPage(pathname: string): boolean {
   // use; two mastheads is a page that looks broken. Unknown now reads as the
   // front page, the shell stands down, and hydration puts any real route's
   // chrome back a moment later.
-  // Anything that is not a path cannot be a route, so it is never a reason
-  // to turn chrome ON. That covers null, "" and any bare token a renderer
-  // might hand over. A value that genuinely looks like another path is left
-  // alone, because that is a real route and its chrome is real.
-  if (!pathname || !pathname.startsWith("/")) return true;
-  return pathname === "/";
+  return routeOf(pathname) === "/";
 }
 
 /** The rail, on every app surface except the front page. */
@@ -85,7 +108,7 @@ export function showsShell(pathname: string): boolean {
 
 /** A listing: the page carries its own price and action at the bottom. */
 export function isListingRoute(pathname: string): boolean {
-  const p = pathname || "";
+  const p = routeOf(pathname);
   return p === "/listing" || p.startsWith("/listing/");
 }
 

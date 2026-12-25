@@ -88,7 +88,13 @@ ok(showsShell("/cart"), "a path it DOES know still gets the shell");
 for (const junk of ["index", "undefined", "null", "home"]) {
   ok(!showsShell(junk), `"${junk}" is not a path, so it turns no chrome on`);
 }
-ok(showsShell("/index"), "but /index IS a path, so it is left alone");
+// /index IS THE FRONT PAGE, and this line used to assert the opposite.
+// Vercel hands the layout the prerender output file name on its five-minute
+// re-render of "/". Read off the live page on 25 Dec, not guessed.
+ok(!showsShell("/index"), "/index is what Vercel calls the front page");
+ok(!showsNavbar("/index"), "so it takes no shared top bar either");
+ok(!showsBottomBar("/index"), "nor the phone bar");
+ok(!showsFooter("/index"), "nor the shared footer");
 ok(isChatRoute("") === false, "empty string is not a chat");
 ok(typeof showsShell("/trips/a/b") === "boolean", "a deeper trips path still answers");
 ok(showsShell("/trips/abc/settings"), "a hypothetical trip sub-page would keep the shell");
