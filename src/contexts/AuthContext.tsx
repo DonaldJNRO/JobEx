@@ -39,6 +39,11 @@ interface AuthContextType {
   signup: (email: string, password: string, name: string) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
+  /** Re-read the profile doc. The account page calls this after setting a
+   *  photograph, so the bar at the top of the page shows the new one without
+   *  a reload. The profile is fetched once at sign in, not subscribed to, so
+   *  nothing else would notice the change. */
+  refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -68,6 +73,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     } catch {}
   }, []);
+
+  const refreshProfile = useCallback(async () => {
+    const uid = auth.currentUser?.uid;
+    if (uid) await fetchProfile(uid);
+  }, [fetchProfile]);
 
   // One place that writes the user doc, so the popup route, the redirect
   // route and signup cannot disagree about its shape.
@@ -209,7 +219,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, userProfile, loading, login, signup, loginWithGoogle, logout }}>
+    <AuthContext.Provider value={{ user, userProfile, loading, login, signup, loginWithGoogle, logout, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );

@@ -51,12 +51,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
-  Calendar, MessageSquare, ShoppingBag, LogOut, Check, Loader2, Pencil,
+  Calendar, MessageSquare, ShoppingBag, LogOut, Check, Loader2, Pencil, Camera,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { saveProfile } from "@/lib/account";
 import { savedCurrency, setSavedCurrency } from "@/lib/useRates";
 import { readCity, writeCity } from "@/lib/city-choice";
+import { ACCEPT, photoProblem, uploadProfilePhoto } from "@/lib/profile-photo";
 import { getKnownCities, type KnownCity } from "@/lib/listings";
 import { symbolForCurrency } from "@/lib/listing-price";
 
@@ -66,7 +67,7 @@ import { symbolForCurrency } from "@/lib/listing-price";
 const CURRENCIES = ["NGN", "GBP", "USD", "EUR", "GHS", "KES", "ZAR", "CAD"];
 
 export default function AccountPage() {
-  const { user, userProfile, loading, logout } = useAuth();
+  const { user, userProfile, loading, logout, refreshProfile } = useAuth();
   const router = useRouter();
 
   const [editing, setEditing] = useState(false);
@@ -77,6 +78,8 @@ export default function AccountPage() {
   const [currency, setCurrency] = useState("");
   const [cities, setCities] = useState<KnownCity[]>([]);
   const [city, setCity] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [photoError, setPhotoError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!loading && !user) router.push("/auth/login");
@@ -129,6 +132,36 @@ export default function AccountPage() {
     writeCity(id);
   };
 
+  /* SET YOUR OWN PICTURE.
+     The file is checked before anything is sent, because a 12MB HEIC from an
+     iPhone would otherwise upload in full and then fail, or worse succeed and
+     render nowhere but Safari. The error goes on the page rather than into an
+     alert: it is about the thing you just pressed and it belongs beside it.
+     The input is cleared afterwards so choosing the SAME file twice, which is
+     what you do after a failure, fires change again. */
+  const onPickPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    e.target.value = "";
+    if (!file) return;
+    const problem = photoProblem(file);
+    if (problem) {
+      setPhotoError(problem);
+      return;
+    }
+    setPhotoError(null);
+    setUploading(true);
+    try {
+      await uploadProfilePhoto(user.uid, file);
+      await refreshProfile();
+    } catch {
+      // The reason is almost always the network or a permission, and neither
+      // is something a person can act on differently.
+      setPhotoError("That did not save. Check your connection and try again.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const initial = (userProfile?.fullName || user.email || "?").charAt(0).toUpperCase();
 
   return (
@@ -146,19 +179,57 @@ export default function AccountPage() {
         {/* WHO YOU ARE, and the first thing on the page you can change. */}
         <section className={`mt-stack ${cardClass({ tone: "outline" })}`}>
           <div className="flex items-center gap-4">
-            {userProfile?.profileImage ? (
-              <Image
-                src={userProfile.profileImage}
-                alt=""
-                width={64}
-                height={64}
-                className="h-16 w-16 rounded-full object-cover"
+            {/* THE PICTURE IS A CONTROL, because until now it was only ever
+                a readout. The site could show a photograph and never let you
+                set one, so a Google account had a face by accident and an
+                email account had a letter and nowhere to go.
+                A label wrapping a hidden input, not a button that pokes at a
+                ref: it is focusable, it reads as "Change your picture" to a
+                screen reader, and the 64px circle is its own 64px target. */}
+            <label
+              className="group relative h-16 w-16 shrink-0 cursor-pointer rounded-full"
+              aria-label="Change your picture"
+            >
+              <input
+                type="file"
+                accept={ACCEPT}
+                className="sr-only"
+                disabled={uploading}
+                onChange={onPickPhoto}
               />
-            ) : (
-              <span className="t-head flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                {initial}
+              {userProfile?.profileImage ? (
+                <Image
+                  src={userProfile.profileImage}
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 rounded-full object-cover"
+                />
+              ) : (
+                <span className="t-head flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  {initial}
+                </span>
+              )}
+              {/* THE DARKENING IS FOR A MOUSE. It only appears on hover or
+                  focus, and a phone has neither, so on the device this was
+                  reported from the circle would have gone on looking like a
+                  readout. */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center rounded-full bg-ink/55 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+              >
+                {uploading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Camera className="h-5 w-5" />}
               </span>
-            )}
+              {/* SO THE BADGE IS ALWAYS THERE. It is the one mark on this page
+                  that says the picture is something you can change, and it is
+                  the same pattern every app that lets you set one uses. */}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-line bg-card text-ink-muted shadow-sm"
+              >
+                {uploading ? <Loader2 className="h-3 w-3 animate-spin" /> : <Camera className="h-3 w-3" />}
+              </span>
+            </label>
 
             {editing ? (
               <div className="min-w-0 flex-1 space-y-2">
@@ -210,6 +281,15 @@ export default function AccountPage() {
               </button>
             )}
           </div>
+
+          {/* WHY THE PICTURE DID NOT SAVE, beside the picture. role="alert" so
+              it is announced: the control that failed is a 64px circle whose
+              only other feedback is a spinner that has stopped. */}
+          {photoError && (
+            <p role="alert" className="mt-3 text-body text-alarm-ink">
+              {photoError}
+            </p>
+          )}
 
           {saved && (
             <p className="mt-3 inline-flex items-center gap-1.5 text-body text-settled-ink">
