@@ -201,7 +201,12 @@ export default function ReportForm() {
           type="file"
           accept="image/png,image/jpeg,image/webp,image/heic,image/heif,video/mp4,video/quicktime,video/webm"
           multiple
-          className="block w-full text-caption text-ink-body file:mr-3 file:border file:border-line file:bg-surface file:px-3 file:py-2 file:text-caption file:font-medium file:text-ink"
+          /*
+            The browser's own control, wearing the system's button. Left
+            alone it is the one square object on a page of pills, and it
+            is also the control people are most likely to miss.
+          */
+          className="block w-full text-caption text-ink-body file:mr-3 file:min-h-11 file:rounded-control file:border file:border-line file:bg-surface file:px-4 file:text-caption file:font-medium file:text-ink"
           onChange={(e) => addFiles(e.target.files)}
         />
         <p className="mt-1.5 text-caption text-ink-muted">

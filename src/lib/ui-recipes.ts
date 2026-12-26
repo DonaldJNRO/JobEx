@@ -197,7 +197,19 @@ export const FIELD = {
   ),
   textarea: cx(
     "w-full min-w-0 px-3 py-2.5 text-body text-ink resize-none",
-    RADIUS.control,
+    /*
+      THE TILE RADIUS, NOT THE CONTROL ONE. `--radius-control` is 9999px,
+      which is a pill, and a pill is right for the 48px objects it was
+      chosen for. A textarea is a control that is 142px tall, and at that
+      height 9999px stops being a pill and becomes a lozenge whose curve
+      eats the first character of the first line. MEASURED on /contact and
+      on /report: height 142px, radius 9999px.
+
+      This is the one place the system's "one radius per meaning" rule
+      needed a fourth answer, because `control` quietly means "a control of
+      control height" and a textarea is the only control that is not.
+    */
+    RADIUS.card,
     "bg-card border border-line placeholder:text-ink-faint",
     FOCUS,
   ),
@@ -232,9 +244,11 @@ export const FIELD = {
 export function fieldClass(opts: { icon?: boolean; trailing?: boolean; invalid?: boolean; area?: boolean } = {}): string {
   return cx(
     "w-full min-w-0 text-ink placeholder:text-ink-faint bg-card",
-    RADIUS.control,
     "border",
     opts.invalid ? "border-alarm-line" : "border-line",
+    /* Same reason as FIELD.textarea above: at 142px tall the pill is a
+       lozenge, so a text area takes the tile radius. */
+    opts.area ? RADIUS.card : RADIUS.control,
     opts.area ? "px-3 py-2.5 resize-none" : "h-12",
     !opts.area && (opts.icon ? "pl-11" : "pl-3"),
     !opts.area && (opts.trailing ? "pr-12" : "pr-3"),
