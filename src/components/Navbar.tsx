@@ -155,7 +155,18 @@ export default function Navbar() {
               </Link>
               <Link href="/account" className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
                 {userProfile?.profileImage ? (
-                  <Image src={userProfile.profileImage} alt="" width={32} height={32} className="border border-line" />
+                  // ROUND, AND CROPPED. This carried neither, so a photograph that
+                  // was not already square came out stretched, in a bordered
+                  // SQUARE, directly beside the circular fallback it replaces.
+                  // Found 26 Dec while fixing the front bar, which drew no
+                  // photograph at all.
+                  <Image
+                    src={userProfile.profileImage}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 rounded-full border border-line object-cover"
+                  />
                 ) : (
                   <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
                     <User size={16} className="text-primary" />

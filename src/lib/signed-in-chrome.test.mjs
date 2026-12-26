@@ -85,6 +85,21 @@ for (const [f, label] of [
     `${label} waits for the answer before deciding`);
   ck(/\/account/.test(src), `${label} takes a signed-in person to their account`);
   ck(/\/bookings/.test(src), `${label} offers bookings`);
+
+  /* YOUR OWN FACE, IN BOTH BARS.
+     AuthContext resolves profileImage from the app's own field and from the
+     Google account's photoURL. The account page rendered it and the Navbar
+     rendered it; the FRONT page's masthead drew a generic person icon
+     whatever was there, so the one surface you land on after signing in was
+     the one that never showed you yourself. Reported 26 Dec.
+     The Navbar had its own half of it: the photograph carried neither a
+     radius nor a crop, so anything not already square came out stretched,
+     in a bordered square, beside the circular fallback it replaces. */
+  ck(/profileImage \?/.test(src), `${label} renders the photograph when there is one`);
+  ck(/<User/.test(src), `${label} still falls back to the icon when there is not`);
+  const avatar = src.replace(/\s+/g, " ").match(/profileImage \?[\s\S]{0,400}?\/>/);
+  ck(!!avatar && /rounded-(full|control)/.test(avatar[0]), `${label} crops the photograph round`);
+  ck(!!avatar && /object-cover/.test(avatar[0]), `${label} covers rather than stretches it`);
 }
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");

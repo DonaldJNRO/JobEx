@@ -147,13 +147,36 @@ const BAR_H = 65;
                 href="/account"
                 className={`flex items-center gap-2.5 text-body font-medium transition-colors ${quiet}`}
               >
+                {/* YOUR FACE, IF WE HAVE IT. AuthContext resolves
+                    profileImage from the app's own field and from the Google
+                    account's photoURL, and the shared Navbar and the account
+                    page both render it. This bar did not: it drew a generic
+                    person icon whatever was there, so the front page, which
+                    is where you land after signing in, was the one surface
+                    that never showed you yourself. Reported 26 Dec.
+                    The tint is dropped when there is a photograph, because a
+                    cream wash over a face is a veil, not a background. */}
                 <span
                   aria-hidden="true"
-                  className={`flex h-8 w-8 items-center justify-center rounded-control transition-colors ${
-                    solid ? "bg-surface-sunken text-ink" : "bg-surface/25 text-surface"
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-control transition-colors ${
+                    userProfile?.profileImage
+                      ? ""
+                      : solid
+                        ? "bg-surface-sunken text-ink"
+                        : "bg-surface/25 text-surface"
                   }`}
                 >
-                  <User size={16} strokeWidth={1.5} />
+                  {userProfile?.profileImage ? (
+                    <Image
+                      src={userProfile.profileImage}
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="h-8 w-8 rounded-control object-cover"
+                    />
+                  ) : (
+                    <User size={16} strokeWidth={1.5} />
+                  )}
                 </span>
                 {userProfile?.fullName?.split(" ")[0] || "Account"}
               </Link>
