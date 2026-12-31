@@ -93,6 +93,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ...(u.photoURL ? { profileImage: u.photoURL } : {}),
       createdAt: serverTimestamp(),
       role: ["user"],
+      /* WHERE THEY SIGNED UP, WHICH DECIDES THE WELCOME EMAIL THEY GET.
+         onNewUserWelcome in sabie-v53-main/functions reads this field. With
+         no source it treats the account as a MOBILE signup, and the mobile
+         welcome's button is the App Store, on the stated grounds that
+         somebody who signed up inside the app already has the app. Somebody
+         who just made an account here, very possibly on a laptop, does not,
+         and was being sent to a dead end.
+         The value is exactly "web". The operator sources start "web_studio"
+         and the function matches those on a prefix, so anything looser here
+         would hand every Studio signup the traveller letter. */
+      source: "web",
     });
   }, []);
 
